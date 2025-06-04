@@ -1,0 +1,34 @@
+{
+  "cust_20250602132101_0": {
+    "id": "cust_20250602132101_0",
+    "email": "mystic.seeker@example.com",
+    "name": "Mystic Seeker",
+    "type": "returning",
+    "total_orders": 3,
+    "total_spent": 191.9676,
+    "created_at": "2025-06-02T13:21:01.458037",
+    "shipping_address": {
+      "street": "777 Enlightenment Way",
+      "city": "Denver",
+      "state": "CO",
+      "zip": "80202"
+    },
+    "metadata": {}
+  },
+  "cust_20250602133450_1": {
+    "id": "cust_20250602133450_1",
+    "email": "sacred.seeker@mysticonnect.com",
+    "name": "Sacred Seeker",
+    "type": "returning",
+    "total_orders": 2,
+    "total_spent": 187.98319999999998,
+    "created_at": "2025-06-02T13:34:50.915935",
+    "shipping_address": {
+      "street": "333 Enlightenment Path",
+      "city": "Denver",
+      "state": "CO",
+      "zip": "80202"
+    },
+    "metadata": {}
+  }
+}

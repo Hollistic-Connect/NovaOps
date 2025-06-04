@@ -1,0 +1,137 @@
+{
+  "timestamp": "2025-06-02T13:49:04.584199",
+  "modules_tested": {
+    "task": {
+      "available": true,
+      "category": "task"
+    },
+    "finance": {
+      "available": true,
+      "category": "finance"
+    },
+    "legal": {
+      "available": true,
+      "category": "legal"
+    },
+    "comms": {
+      "available": true,
+      "category": "communication"
+    },
+    "gmail": {
+      "available": true,
+      "category": "communication"
+    },
+    "strategy": {
+      "available": true,
+      "category": "strategy"
+    },
+    "intel": {
+      "available": true,
+      "category": "intelligence"
+    },
+    "brand": {
+      "available": true,
+      "category": "brand"
+    },
+    "diagnostics": {
+      "available": true,
+      "category": "health"
+    },
+    "team": {
+      "available": true,
+      "category": "team"
+    },
+    "spiritual": {
+      "available": true,
+      "category": "spiritual"
+    },
+    "healing": {
+      "available": true,
+      "category": "healing"
+    },
+    "investor": {
+      "available": true,
+      "category": "investor"
+    },
+    "order": {
+      "available": true,
+      "category": "order"
+    },
+    "purchase": {
+      "available": true,
+      "category": "purchase"
+    },
+    "mystiverse": {
+      "available": true,
+      "category": "mystiverse"
+    },
+    "anonova": {
+      "available": true,
+      "category": "consciousness"
+    },
+    "lore": {
+      "available": true,
+      "category": "history"
+    },
+    "war": {
+      "available": true,
+      "category": "strategy"
+    }
+  },
+  "workflows_tested": {
+    "morning_briefing": {
+      "success": true,
+      "data_keys": [
+        "date",
+        "sections"
+      ]
+    },
+    "investor_outreach": {
+      "success": true,
+      "data_keys": [
+        "steps"
+      ]
+    },
+    "team_wellness_check": {
+      "success": true,
+      "data_keys": [
+        "assessments"
+      ]
+    },
+    "strategic_review": {
+      "success": true,
+      "data_keys": [
+        "review_date",
+        "strategic_drift",
+        "strategic_metrics",
+        "synergy_opportunities",
+        "historical_context"
+      ]
+    },
+    "customer_onboarding": {
+      "success": true,
+      "data_keys": [
+        "customer",
+        "steps"
+      ]
+    },
+    "crisis_response": {
+      "success": true,
+      "data_keys": [
+        "crisis_type",
+        "responses"
+      ]
+    }
+  },
+  "errors": [],
+  "summary": {
+    "total_modules": 19,
+    "available_modules": 19,
+    "availability_rate": 100.0,
+    "nlp_success_rate": 100.0,
+    "workflow_success_rate": 100.0,
+    "scenario_success_rate": 100.0,
+    "overall_health": 100.0,
+    "health_status": "Excellent"
+  }
+}

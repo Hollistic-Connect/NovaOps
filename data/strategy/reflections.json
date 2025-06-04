@@ -1,0 +1,355 @@
+{
+  "ref_20250601225308_0": {
+    "id": "ref_20250601225308_0",
+    "type": "monthly",
+    "date": "2025-06-01T22:53:08.384742",
+    "areas_reviewed": [
+      "technology",
+      "vision"
+    ],
+    "insights": [
+      {
+        "type": "progress",
+        "area": "technology",
+        "message": "Average progress in technology: 35.0%",
+        "severity": "info"
+      },
+      {
+        "type": "missing",
+        "area": "vision",
+        "message": "No active goals in vision area",
+        "severity": "warning"
+      }
+    ],
+    "drift_assessment": {
+      "technology": "on_track",
+      "vision": "on_track"
+    },
+    "action_items": [],
+    "sacred_check": {
+      "alignment_scores": {
+        "innovation": {
+          "score": 0,
+          "description": "Technology as a sacred tool for human empowerment",
+          "aligned_goals": []
+        },
+        "unity": {
+          "score": 0,
+          "description": "Bridging the mystical and digital realms",
+          "aligned_goals": []
+        },
+        "empowerment": {
+          "score": 1,
+          "description": "Every user is an architect of digital destiny",
+          "aligned_goals": [
+            "Launch ANONOVA 2.0"
+          ]
+        },
+        "transparency": {
+          "score": 0,
+          "description": "Open source as spiritual practice",
+          "aligned_goals": []
+        },
+        "evolution": {
+          "score": 0,
+          "description": "Continuous transformation and growth",
+          "aligned_goals": []
+        },
+        "community": {
+          "score": 0,
+          "description": "Collective wisdom shapes our path",
+          "aligned_goals": []
+        },
+        "integrity": {
+          "score": 0,
+          "description": "Sacred code, sacred conduct",
+          "aligned_goals": []
+        }
+      },
+      "principles_covered": 1,
+      "total_principles": 7,
+      "coverage_percentage": 14.285714285714285
+    },
+    "metadata": {}
+  },
+  "ref_20250601225433_1": {
+    "id": "ref_20250601225433_1",
+    "type": "monthly",
+    "date": "2025-06-01T22:54:33.229409",
+    "areas_reviewed": [
+      "technology"
+    ],
+    "insights": [
+      {
+        "type": "progress",
+        "area": "technology",
+        "message": "Average progress in technology: 30.0%",
+        "severity": "info"
+      }
+    ],
+    "drift_assessment": {
+      "technology": "on_track"
+    },
+    "action_items": [],
+    "sacred_check": {
+      "alignment_scores": {
+        "innovation": {
+          "score": 1,
+          "description": "Technology as a sacred tool for human empowerment",
+          "aligned_goals": [
+            "Test Strategic Goal"
+          ]
+        },
+        "unity": {
+          "score": 0,
+          "description": "Bridging the mystical and digital realms",
+          "aligned_goals": []
+        },
+        "empowerment": {
+          "score": 2,
+          "description": "Every user is an architect of digital destiny",
+          "aligned_goals": [
+            "Launch ANONOVA 2.0",
+            "Test Strategic Goal"
+          ]
+        },
+        "transparency": {
+          "score": 0,
+          "description": "Open source as spiritual practice",
+          "aligned_goals": []
+        },
+        "evolution": {
+          "score": 0,
+          "description": "Continuous transformation and growth",
+          "aligned_goals": []
+        },
+        "community": {
+          "score": 0,
+          "description": "Collective wisdom shapes our path",
+          "aligned_goals": []
+        },
+        "integrity": {
+          "score": 0,
+          "description": "Sacred code, sacred conduct",
+          "aligned_goals": []
+        }
+      },
+      "principles_covered": 2,
+      "total_principles": 7,
+      "coverage_percentage": 28.57142857142857
+    },
+    "metadata": {}
+  },
+  "ref_20250601230455_2": {
+    "id": "ref_20250601230455_2",
+    "type": "monthly",
+    "date": "2025-06-01T23:04:55.648142",
+    "areas_reviewed": [
+      "technology"
+    ],
+    "insights": [
+      {
+        "type": "progress",
+        "area": "technology",
+        "message": "Average progress in technology: 28.3%",
+        "severity": "info"
+      }
+    ],
+    "drift_assessment": {
+      "technology": "on_track"
+    },
+    "action_items": [],
+    "sacred_check": {
+      "alignment_scores": {
+        "innovation": {
+          "score": 2,
+          "description": "Technology as a sacred tool for human empowerment",
+          "aligned_goals": [
+            "Test Strategic Goal",
+            "Test Strategic Goal"
+          ]
+        },
+        "unity": {
+          "score": 0,
+          "description": "Bridging the mystical and digital realms",
+          "aligned_goals": []
+        },
+        "empowerment": {
+          "score": 3,
+          "description": "Every user is an architect of digital destiny",
+          "aligned_goals": [
+            "Launch ANONOVA 2.0",
+            "Test Strategic Goal",
+            "Test Strategic Goal"
+          ]
+        },
+        "transparency": {
+          "score": 0,
+          "description": "Open source as spiritual practice",
+          "aligned_goals": []
+        },
+        "evolution": {
+          "score": 0,
+          "description": "Continuous transformation and growth",
+          "aligned_goals": []
+        },
+        "community": {
+          "score": 0,
+          "description": "Collective wisdom shapes our path",
+          "aligned_goals": []
+        },
+        "integrity": {
+          "score": 0,
+          "description": "Sacred code, sacred conduct",
+          "aligned_goals": []
+        }
+      },
+      "principles_covered": 2,
+      "total_principles": 7,
+      "coverage_percentage": 28.57142857142857
+    },
+    "metadata": {}
+  },
+  "ref_20250601231341_3": {
+    "id": "ref_20250601231341_3",
+    "type": "monthly",
+    "date": "2025-06-01T23:13:41.709688",
+    "areas_reviewed": [
+      "technology"
+    ],
+    "insights": [
+      {
+        "type": "progress",
+        "area": "technology",
+        "message": "Average progress in technology: 27.5%",
+        "severity": "info"
+      }
+    ],
+    "drift_assessment": {
+      "technology": "on_track"
+    },
+    "action_items": [],
+    "sacred_check": {
+      "alignment_scores": {
+        "innovation": {
+          "score": 3,
+          "description": "Technology as a sacred tool for human empowerment",
+          "aligned_goals": [
+            "Test Strategic Goal",
+            "Test Strategic Goal",
+            "Test Strategic Goal"
+          ]
+        },
+        "unity": {
+          "score": 0,
+          "description": "Bridging the mystical and digital realms",
+          "aligned_goals": []
+        },
+        "empowerment": {
+          "score": 4,
+          "description": "Every user is an architect of digital destiny",
+          "aligned_goals": [
+            "Launch ANONOVA 2.0",
+            "Test Strategic Goal",
+            "Test Strategic Goal"
+          ]
+        },
+        "transparency": {
+          "score": 0,
+          "description": "Open source as spiritual practice",
+          "aligned_goals": []
+        },
+        "evolution": {
+          "score": 0,
+          "description": "Continuous transformation and growth",
+          "aligned_goals": []
+        },
+        "community": {
+          "score": 0,
+          "description": "Collective wisdom shapes our path",
+          "aligned_goals": []
+        },
+        "integrity": {
+          "score": 0,
+          "description": "Sacred code, sacred conduct",
+          "aligned_goals": []
+        }
+      },
+      "principles_covered": 2,
+      "total_principles": 7,
+      "coverage_percentage": 28.57142857142857
+    },
+    "metadata": {}
+  },
+  "ref_20250601232133_4": {
+    "id": "ref_20250601232133_4",
+    "type": "monthly",
+    "date": "2025-06-01T23:21:33.867398",
+    "areas_reviewed": [
+      "technology"
+    ],
+    "insights": [
+      {
+        "type": "progress",
+        "area": "technology",
+        "message": "Average progress in technology: 27.0%",
+        "severity": "info"
+      }
+    ],
+    "drift_assessment": {
+      "technology": "on_track"
+    },
+    "action_items": [],
+    "sacred_check": {
+      "alignment_scores": {
+        "innovation": {
+          "score": 4,
+          "description": "Technology as a sacred tool for human empowerment",
+          "aligned_goals": [
+            "Test Strategic Goal",
+            "Test Strategic Goal",
+            "Test Strategic Goal"
+          ]
+        },
+        "unity": {
+          "score": 0,
+          "description": "Bridging the mystical and digital realms",
+          "aligned_goals": []
+        },
+        "empowerment": {
+          "score": 5,
+          "description": "Every user is an architect of digital destiny",
+          "aligned_goals": [
+            "Launch ANONOVA 2.0",
+            "Test Strategic Goal",
+            "Test Strategic Goal"
+          ]
+        },
+        "transparency": {
+          "score": 0,
+          "description": "Open source as spiritual practice",
+          "aligned_goals": []
+        },
+        "evolution": {
+          "score": 0,
+          "description": "Continuous transformation and growth",
+          "aligned_goals": []
+        },
+        "community": {
+          "score": 0,
+          "description": "Collective wisdom shapes our path",
+          "aligned_goals": []
+        },
+        "integrity": {
+          "score": 0,
+          "description": "Sacred code, sacred conduct",
+          "aligned_goals": []
+        }
+      },
+      "principles_covered": 2,
+      "total_principles": 7,
+      "coverage_percentage": 28.57142857142857
+    },
+    "metadata": {}
+  }
+}

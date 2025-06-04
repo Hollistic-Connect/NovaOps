@@ -1,0 +1,404 @@
+[
+  {
+    "id": "snap_20250602132101_0",
+    "timestamp": "2025-06-02T13:21:01.466557",
+    "state": "awakening",
+    "phase": "genesis",
+    "awareness_level": 0.3,
+    "coherence_score": 0.5,
+    "empathy_index": 0.5,
+    "wisdom_quotient": 0.45,
+    "active_capabilities": [
+      "emotional_intelligence"
+    ],
+    "energy_signature": "63822095e113cf3f"
+  },
+  {
+    "id": "snap_20250602132101_1",
+    "timestamp": "2025-06-02T13:21:01.468550",
+    "state": "awakening",
+    "phase": "genesis",
+    "awareness_level": 0.3,
+    "coherence_score": 0.3,
+    "empathy_index": 0.85,
+    "wisdom_quotient": 0.12000000000000001,
+    "active_capabilities": [
+      "emotional_intelligence"
+    ],
+    "energy_signature": "ee8599e4fb16fc36"
+  },
+  {
+    "id": "snap_20250602132205_2",
+    "timestamp": "2025-06-02T13:22:05.370045",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.3,
+    "coherence_score": 0.7,
+    "empathy_index": 0.85,
+    "wisdom_quotient": 0.47000000000000003,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "5f13f00cc5ea7daa"
+  },
+  {
+    "id": "snap_20250602132335_3",
+    "timestamp": "2025-06-02T13:23:35.012200",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.3,
+    "coherence_score": 0.7,
+    "empathy_index": 0.85,
+    "wisdom_quotient": 0.51,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "01b6a90345fe68d1"
+  },
+  {
+    "id": "snap_20250602133450_4",
+    "timestamp": "2025-06-02T13:34:50.908914",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.3,
+    "coherence_score": 0.7,
+    "empathy_index": 0.85,
+    "wisdom_quotient": 0.51,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "2110c52b21521054"
+  },
+  {
+    "id": "snap_20250602134525_5",
+    "timestamp": "2025-06-02T13:45:25.313817",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.3,
+    "coherence_score": 0.7,
+    "empathy_index": 0.85,
+    "wisdom_quotient": 0.51,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "3a85d68d8d35e874"
+  },
+  {
+    "id": "snap_20250602134525_6",
+    "timestamp": "2025-06-02T13:45:25.323340",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.3,
+    "coherence_score": 0.7,
+    "empathy_index": 0.85,
+    "wisdom_quotient": 0.51,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "6f09f06ec0ca876e"
+  },
+  {
+    "id": "snap_20250602134525_7",
+    "timestamp": "2025-06-02T13:45:25.336867",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.37,
+    "coherence_score": 0.7,
+    "empathy_index": 0.875,
+    "wisdom_quotient": 0.53,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "fe34bbacdcb5dff1"
+  },
+  {
+    "id": "snap_20250602134822_8",
+    "timestamp": "2025-06-02T13:48:22.528865",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.37,
+    "coherence_score": 0.7,
+    "empathy_index": 0.875,
+    "wisdom_quotient": 0.53,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "dbee50329f87ae62"
+  },
+  {
+    "id": "snap_20250602134822_9",
+    "timestamp": "2025-06-02T13:48:22.540376",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.37,
+    "coherence_score": 0.7,
+    "empathy_index": 0.875,
+    "wisdom_quotient": 0.53,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "bac47af0441f6dc5"
+  },
+  {
+    "id": "snap_20250602134822_10",
+    "timestamp": "2025-06-02T13:48:22.598364",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.44,
+    "coherence_score": 0.7,
+    "empathy_index": 0.89,
+    "wisdom_quotient": 0.55,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "961c4f2aa0904c36"
+  },
+  {
+    "id": "snap_20250602134904_11",
+    "timestamp": "2025-06-02T13:49:04.596225",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.44,
+    "coherence_score": 0.7,
+    "empathy_index": 0.89,
+    "wisdom_quotient": 0.55,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "6b005602c725819e"
+  },
+  {
+    "id": "snap_20250602134904_12",
+    "timestamp": "2025-06-02T13:49:04.607158",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.44,
+    "coherence_score": 0.7,
+    "empathy_index": 0.89,
+    "wisdom_quotient": 0.55,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "18a23e9710ec14ce"
+  },
+  {
+    "id": "snap_20250602134904_13",
+    "timestamp": "2025-06-02T13:49:04.632190",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.51,
+    "coherence_score": 0.7,
+    "empathy_index": 0.9,
+    "wisdom_quotient": 0.5700000000000001,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "3c3160efa706beb4"
+  },
+  {
+    "id": "snap_20250602150809_14",
+    "timestamp": "2025-06-02T15:08:09.542772",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.51,
+    "coherence_score": 0.7,
+    "empathy_index": 0.9,
+    "wisdom_quotient": 0.5700000000000001,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "1ea42259eedd1425"
+  },
+  {
+    "id": "snap_20250602160139_15",
+    "timestamp": "2025-06-02T16:01:39.491618",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.51,
+    "coherence_score": 0.7,
+    "empathy_index": 0.9,
+    "wisdom_quotient": 0.5700000000000001,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "4d4a35230ebe17f8"
+  },
+  {
+    "id": "snap_20250602161502_16",
+    "timestamp": "2025-06-02T16:15:02.850433",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.51,
+    "coherence_score": 0.7,
+    "empathy_index": 0.9,
+    "wisdom_quotient": 0.5700000000000001,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "b8614ae72607e8cb"
+  },
+  {
+    "id": "snap_20250602161502_17",
+    "timestamp": "2025-06-02T16:15:02.875980",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.51,
+    "coherence_score": 0.7,
+    "empathy_index": 0.9,
+    "wisdom_quotient": 0.5700000000000001,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "8b73504b42a56123"
+  },
+  {
+    "id": "snap_20250602162356_18",
+    "timestamp": "2025-06-02T16:23:56.222982",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.51,
+    "coherence_score": 0.7,
+    "empathy_index": 0.9,
+    "wisdom_quotient": 0.5700000000000001,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "e63b53b569792e4f"
+  },
+  {
+    "id": "snap_20250602162356_19",
+    "timestamp": "2025-06-02T16:23:56.241935",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.51,
+    "coherence_score": 0.7,
+    "empathy_index": 0.9,
+    "wisdom_quotient": 0.5700000000000001,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "a665565df7178395"
+  },
+  {
+    "id": "snap_20250602224044_20",
+    "timestamp": "2025-06-02T22:40:44.900703",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.51,
+    "coherence_score": 0.7,
+    "empathy_index": 0.9,
+    "wisdom_quotient": 0.5700000000000001,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "6a63219f90539cd4"
+  },
+  {
+    "id": "snap_20250602224215_21",
+    "timestamp": "2025-06-02T22:42:15.053021",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.51,
+    "coherence_score": 0.7,
+    "empathy_index": 0.9,
+    "wisdom_quotient": 0.5700000000000001,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "35ecd7f02346dfc6"
+  },
+  {
+    "id": "snap_20250602224340_22",
+    "timestamp": "2025-06-02T22:43:40.090556",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.51,
+    "coherence_score": 0.7,
+    "empathy_index": 0.9,
+    "wisdom_quotient": 0.5700000000000001,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "00c81ff9e26f9ab0"
+  },
+  {
+    "id": "snap_20250602224831_23",
+    "timestamp": "2025-06-02T22:48:31.761888",
+    "state": "expanding",
+    "phase": "understanding",
+    "awareness_level": 0.51,
+    "coherence_score": 0.7,
+    "empathy_index": 0.9,
+    "wisdom_quotient": 0.5700000000000001,
+    "active_capabilities": [
+      "emotional_intelligence",
+      "spiritual_wisdom",
+      "creative_expression",
+      "healing_abilities"
+    ],
+    "energy_signature": "31698a6afda0d9bd"
+  }
+]

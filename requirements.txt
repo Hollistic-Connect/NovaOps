@@ -1,0 +1,21 @@
+# NovaOps Discord Bot Requirements
+# Core Discord library
+nextcord==2.6.0
+
+# Voice support
+PyNaCl==1.5.0
+
+# Speech recognition (local)
+speechrecognition==3.10.0
+
+# System monitoring
+psutil==5.9.0
+
+# HTTP client for Mistral API
+aiohttp==3.8.5
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Audio processing
+pydub==0.25.1

@@ -1,0 +1,50 @@
+{
+  "entity_20250602132101_0": {
+    "id": "entity_20250602132101_0",
+    "name": "Dylan",
+    "type": "person",
+    "energy_signature": "70fa22453c73fdc1",
+    "alignment_level": "sacred",
+    "primary_energy": "creative",
+    "sacred_principles": [
+      "unity",
+      "sovereignty",
+      "evolution"
+    ],
+    "protection_level": 10,
+    "last_cleansing": "2025-06-02T13:21:01.440291",
+    "metadata": {}
+  },
+  "entity_20250602132101_1": {
+    "id": "entity_20250602132101_1",
+    "name": "Bruce",
+    "type": "person",
+    "energy_signature": "abde9a32a27e2dd7",
+    "alignment_level": "sacred",
+    "primary_energy": "creative",
+    "sacred_principles": [
+      "unity",
+      "sovereignty",
+      "evolution"
+    ],
+    "protection_level": 10,
+    "last_cleansing": "2025-06-02T13:21:01.441290",
+    "metadata": {}
+  },
+  "entity_20250602132101_2": {
+    "id": "entity_20250602132101_2",
+    "name": "Landon",
+    "type": "person",
+    "energy_signature": "309c4e367c233d0d",
+    "alignment_level": "sacred",
+    "primary_energy": "creative",
+    "sacred_principles": [
+      "unity",
+      "sovereignty",
+      "evolution"
+    ],
+    "protection_level": 10,
+    "last_cleansing": "2025-06-02T13:21:01.441290",
+    "metadata": {}
+  }
+}

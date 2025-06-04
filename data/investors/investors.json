@@ -1,0 +1,77 @@
+{
+  "inv_20250602132205_0": {
+    "id": "inv_20250602132205_0",
+    "name": "Melinda Gates",
+    "type": "foundation",
+    "focus_areas": [
+      "health",
+      "equity",
+      "education",
+      "empowerment"
+    ],
+    "typical_check_size": 1000000,
+    "stage_preference": [
+      "grant",
+      "donation"
+    ],
+    "status": "prospect",
+    "contact_info": {
+      "notes": "High-profile donor - handle with care"
+    },
+    "notes": "Priority donor with focus on health, equity, education, empowerment",
+    "created_at": "2025-06-02T13:22:05.282493",
+    "last_contact": null,
+    "total_invested": 0.0,
+    "metadata": {}
+  },
+  "inv_20250602132205_1": {
+    "id": "inv_20250602132205_1",
+    "name": "Paul Stamets",
+    "type": "philanthropist",
+    "focus_areas": [
+      "mycology",
+      "consciousness",
+      "sustainability",
+      "healing"
+    ],
+    "typical_check_size": 250000,
+    "stage_preference": [
+      "grant",
+      "donation"
+    ],
+    "status": "prospect",
+    "contact_info": {
+      "notes": "High-profile donor - handle with care"
+    },
+    "notes": "Priority donor with focus on mycology, consciousness, sustainability, healing",
+    "created_at": "2025-06-02T13:22:05.282493",
+    "last_contact": null,
+    "total_invested": 0.0,
+    "metadata": {}
+  },
+  "inv_20250602132205_2": {
+    "id": "inv_20250602132205_2",
+    "name": "Schmidt Futures",
+    "type": "philanthropist",
+    "focus_areas": [
+      "AI",
+      "science",
+      "technology",
+      "innovation"
+    ],
+    "typical_check_size": 500000,
+    "stage_preference": [
+      "grant",
+      "donation"
+    ],
+    "status": "prospect",
+    "contact_info": {
+      "notes": "High-profile donor - handle with care"
+    },
+    "notes": "Priority donor with focus on AI, science, technology, innovation",
+    "created_at": "2025-06-02T13:22:05.282493",
+    "last_contact": null,
+    "total_invested": 0.0,
+    "metadata": {}
+  }
+}

@@ -1,0 +1,31 @@
+2025-05-24 20:21:32,365 - novaops.launcher - INFO - Checking knowledge base...
+2025-05-24 20:21:33,017 - novaops.agents.ai_monitor - WARNING - AI Monitor initialized without OpenAI client
+2025-05-24 20:21:33,020 - novaops.agents.app_health - INFO - App Health agent initialized with 1 endpoints
+2025-05-24 20:21:33,020 - novaops.agents.bug_tracker - INFO - Bug Tracker agent initialized with 1 repositories
+2025-05-24 20:21:33,021 - novaops.agents.task_master - INFO - No task storage found, starting with empty task list
+2025-05-24 20:21:33,021 - novaops.agents.task_master - INFO - Task Master agent initialized with 0 tasks
+2025-05-24 20:21:33,021 - novaops.agents.ai_monitor - WARNING - AI Monitor initialized without OpenAI client
+2025-05-24 20:21:33,021 - novaops.agents.app_health - INFO - App Health agent initialized with 1 endpoints
+2025-05-24 20:21:33,021 - novaops.agents.bug_tracker - INFO - Bug Tracker agent initialized with 1 repositories
+2025-05-24 20:21:33,021 - novaops.agents.task_master - INFO - No task storage found, starting with empty task list
+2025-05-24 20:21:33,021 - novaops.agents.task_master - INFO - Task Master agent initialized with 0 tasks
+2025-05-24 20:21:33,021 - novaops.core.brain - INFO - Registered 4 agents
+2025-05-24 20:21:33,023 - novaops.core.llm - INFO - OpenAI SDK available
+2025-05-24 20:21:33,315 - novaops.core.llm - INFO - LangChain available
+2025-05-24 20:21:33,315 - novaops.core.llm - WARNING - No OpenAI API key provided. Set OPENAI_API_KEY env var or pass to constructor
+2025-05-24 20:21:33,319 - novaops.core.knowledge_manager - INFO - Knowledge Manager initialized with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\.\NovaOps\knowledge
+2025-05-24 20:21:33,321 - novaops.core.knowledge_manager - INFO - Indexed 7 categories in knowledge base
+2025-05-24 20:21:33,321 - novaops.core.knowledge_manager - INFO - Knowledge Manager initialized with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\.\NovaOps\knowledge
+2025-05-24 20:21:33,322 - novaops.core.knowledge_manager - INFO - Indexed 7 categories in knowledge base
+2025-05-24 20:21:33,322 - novaops.launcher - INFO - Knowledge base contains 40 documents across 7 categories
+2025-05-24 20:21:33,322 - novaops.launcher - INFO - Importing components...
+2025-05-24 20:21:33,322 - novaops.launcher - INFO - Importing core components...
+2025-05-24 20:21:33,324 - novaops.launcher - INFO - Core components imported successfully
+2025-05-24 20:21:33,324 - novaops.launcher - INFO - Importing agent modules...
+2025-05-24 20:21:33,325 - novaops.agents.ai_monitor - WARNING - AI Monitor initialized without OpenAI client
+2025-05-24 20:21:33,327 - novaops.agents.app_health - INFO - App Health agent initialized with 1 endpoints
+2025-05-24 20:21:33,327 - novaops.agents.bug_tracker - INFO - Bug Tracker agent initialized with 1 repositories
+2025-05-24 20:21:33,328 - novaops.agents.task_master - INFO - No task storage found, starting with empty task list
+2025-05-24 20:21:33,328 - novaops.agents.task_master - INFO - Task Master agent initialized with 0 tasks
+2025-05-24 20:21:33,328 - novaops.launcher - INFO - Imported 4 agent modules
+2025-05-24 20:21:33,836 - novaops.discord - ERROR - Failed to import NovaOps core: No module named 'novaops'

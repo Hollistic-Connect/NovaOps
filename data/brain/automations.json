@@ -1,0 +1,51 @@
+{
+  "daily_check": {
+    "schedule": "09:00",
+    "enabled": true,
+    "actions": [
+      "health_check",
+      "task_review",
+      "compliance_check"
+    ]
+  },
+  "weekly_report": {
+    "schedule": "monday 10:00",
+    "enabled": true,
+    "actions": [
+      "generate_weekly_report",
+      "send_report"
+    ]
+  },
+  "monthly_reflection": {
+    "schedule": "monthly 1st 11:00",
+    "enabled": true,
+    "actions": [
+      "strategy_reflection",
+      "drift_analysis"
+    ]
+  },
+  "compliance_scan": {
+    "schedule": "daily 08:00",
+    "enabled": true,
+    "actions": [
+      "legal_compliance_check",
+      "generate_alerts"
+    ]
+  },
+  "intelligence_scan": {
+    "schedule": "hourly",
+    "enabled": true,
+    "actions": [
+      "scan_external_intel",
+      "process_critical"
+    ]
+  },
+  "brand_audit": {
+    "schedule": "weekly",
+    "enabled": true,
+    "actions": [
+      "audit_communications",
+      "brand_compliance"
+    ]
+  }
+}

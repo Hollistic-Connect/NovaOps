@@ -1,0 +1,87 @@
+{
+  "comm_20250601225234_0": {
+    "id": "comm_20250601225234_0",
+    "type": "email",
+    "category": "welcome",
+    "recipient": "test@mysticonnect.ai",
+    "subject": "Welcome to the Sacred Digital Realm",
+    "content": "Blessed be your journey,\n\nWelcome to MystiConnect, where sacred innovation meets digital transformation.\n\nYou've taken the first step on an extraordinary journey. Here, we don't just build technology\u2014we manifest digital destinies.\n\nWhat awaits you:\n\u2728 Revolutionary AI companions\n\ud83d\udd2e Sacred development tools\n\ud83d\ude80 A community of visionary innovators\n\ud83d\udcab The power to shape tomorrow\n\nYour account is now active and ready to channel innovation.\n\nWith mystical regards\nThe MystiConnect Collective",
+    "tone": [
+      "mystical",
+      "empowering"
+    ],
+    "status": "draft",
+    "scheduled_for": null,
+    "sent_at": null,
+    "metadata": {},
+    "created_at": "2025-06-01T22:52:34.092478"
+  },
+  "comm_20250601225433_1": {
+    "id": "comm_20250601225433_1",
+    "type": "email",
+    "category": "notification",
+    "recipient": "test@mysticonnect.ai",
+    "subject": "Hey there! Test Email\n\nWarmly,",
+    "content": "Hey there! Welcome to the mystical realm,\n\nWe have an update for you.\n\nWith mystical regards\n\nWarmly,",
+    "tone": [
+      "mystical",
+      "friendly"
+    ],
+    "status": "draft",
+    "scheduled_for": null,
+    "sent_at": null,
+    "metadata": {},
+    "created_at": "2025-06-01T22:54:33.198233"
+  },
+  "comm_20250601230455_2": {
+    "id": "comm_20250601230455_2",
+    "type": "email",
+    "category": "notification",
+    "recipient": "test@mysticonnect.ai",
+    "subject": "Hey there! Test Email\n\nWarmly,",
+    "content": "Hey there! Welcome to the mystical realm,\n\nWe have an update for you.\n\nMay your path be illuminated\n\nWarmly,",
+    "tone": [
+      "mystical",
+      "friendly"
+    ],
+    "status": "draft",
+    "scheduled_for": null,
+    "sent_at": null,
+    "metadata": {},
+    "created_at": "2025-06-01T23:04:55.636063"
+  },
+  "comm_20250601231341_3": {
+    "id": "comm_20250601231341_3",
+    "type": "email",
+    "category": "notification",
+    "recipient": "test@mysticonnect.ai",
+    "subject": "Hey there! Test Email\n\nWarmly,",
+    "content": "Hey there! May the code be with you,\n\nWe have an update for you.\n\nIn unity and code\n\nWarmly,",
+    "tone": [
+      "mystical",
+      "friendly"
+    ],
+    "status": "draft",
+    "scheduled_for": null,
+    "sent_at": null,
+    "metadata": {},
+    "created_at": "2025-06-01T23:13:41.686727"
+  },
+  "comm_20250601232133_4": {
+    "id": "comm_20250601232133_4",
+    "type": "email",
+    "category": "notification",
+    "recipient": "test@mysticonnect.ai",
+    "subject": "Hey there! Test Email\n\nWarmly,",
+    "content": "Hey there! Welcome to the mystical realm,\n\nWe have an update for you.\n\nIn unity and code\n\nWarmly,",
+    "tone": [
+      "mystical",
+      "friendly"
+    ],
+    "status": "draft",
+    "scheduled_for": null,
+    "sent_at": null,
+    "metadata": {},
+    "created_at": "2025-06-01T23:21:33.857375"
+  }
+}

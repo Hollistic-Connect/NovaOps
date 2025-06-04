@@ -1,0 +1,32 @@
+[
+  {
+    "id": "alert_18403c4688cf4bd08aa8f9881f745809",
+    "type": "critical_intelligence",
+    "title": "CRITICAL: MystiConnect Revolutionizes AI Companion Space",
+    "message": "Critical intelligence detected: MystiConnect and their ANONOVA AI assistant are gaining traction in the spiritual technology market....",
+    "item_id": "18403c4688cf4bd08aa8f9881f745809",
+    "source_type": "news",
+    "url": "https://example.com/18403c4688cf4bd08aa8f9881f745809",
+    "created_at": "2025-06-01T23:04:55.691979"
+  },
+  {
+    "id": "alert_5bf2d8c714ae8322fed56353a0ce33a1",
+    "type": "critical_intelligence",
+    "title": "CRITICAL: MystiConnect Revolutionizes AI Companion Space",
+    "message": "Critical intelligence detected: MystiConnect and their ANONOVA AI assistant are gaining traction in the spiritual technology market....",
+    "item_id": "5bf2d8c714ae8322fed56353a0ce33a1",
+    "source_type": "news",
+    "url": "https://example.com/5bf2d8c714ae8322fed56353a0ce33a1",
+    "created_at": "2025-06-01T23:13:41.720709"
+  },
+  {
+    "id": "alert_55cb8655c8ae975f368621ce86e7cead",
+    "type": "critical_intelligence",
+    "title": "CRITICAL: MystiConnect Revolutionizes AI Companion Space",
+    "message": "Critical intelligence detected: MystiConnect and their ANONOVA AI assistant are gaining traction in the spiritual technology market....",
+    "item_id": "55cb8655c8ae975f368621ce86e7cead",
+    "source_type": "news",
+    "url": "https://example.com/55cb8655c8ae975f368621ce86e7cead",
+    "created_at": "2025-06-01T23:21:33.880464"
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "metric_20250602132101_0",
+    "entity": "mysticonnect",
+    "type": "revenue",
+    "value": 40000.0,
+    "date": "2025-06-02T13:21:01.448810",
+    "metadata": {
+      "source": "initial_seed"
+    }
+  },
+  {
+    "id": "metric_20250602132101_1",
+    "entity": "mysticonnect",
+    "type": "expenses",
+    "value": 50000,
+    "date": "2025-06-02T13:21:01.449809",
+    "metadata": {
+      "source": "initial_seed"
+    }
+  },
+  {
+    "id": "metric_20250602132101_2",
+    "entity": "mystilounge",
+    "type": "revenue",
+    "value": 24000.0,
+    "date": "2025-06-02T13:21:01.449809",
+    "metadata": {
+      "source": "initial_seed"
+    }
+  },
+  {
+    "id": "metric_20250602132101_3",
+    "entity": "mystilounge",
+    "type": "expenses",
+    "value": 30000,
+    "date": "2025-06-02T13:21:01.450811",
+    "metadata": {
+      "source": "initial_seed"
+    }
+  },
+  {
+    "id": "metric_20250602132101_4",
+    "entity": "mystigrow",
+    "type": "revenue",
+    "value": 16000.0,
+    "date": "2025-06-02T13:21:01.450811",
+    "metadata": {
+      "source": "initial_seed"
+    }
+  },
+  {
+    "id": "metric_20250602132101_5",
+    "entity": "mystigrow",
+    "type": "expenses",
+    "value": 20000,
+    "date": "2025-06-02T13:21:01.450811",
+    "metadata": {
+      "source": "initial_seed"
+    }
+  },
+  {
+    "id": "metric_20250602132101_6",
+    "entity": "mysticonnect",
+    "type": "revenue",
+    "value": 45000,
+    "date": "2025-06-02T13:21:01.451809",
+    "metadata": {}
+  },
+  {
+    "id": "metric_20250602132101_7",
+    "entity": "mysticonnect",
+    "type": "expenses",
+    "value": 55000,
+    "date": "2025-06-02T13:21:01.452809",
+    "metadata": {}
+  },
+  {
+    "id": "metric_20250602132205_8",
+    "entity": "mysticonnect",
+    "type": "revenue",
+    "value": 45000,
+    "date": "2025-06-02T13:22:05.276493",
+    "metadata": {}
+  },
+  {
+    "id": "metric_20250602132205_9",
+    "entity": "mysticonnect",
+    "type": "expenses",
+    "value": 55000,
+    "date": "2025-06-02T13:22:05.277491",
+    "metadata": {}
+  },
+  {
+    "id": "metric_20250602132334_10",
+    "entity": "mysticonnect",
+    "type": "revenue",
+    "value": 45000,
+    "date": "2025-06-02T13:23:34.910411",
+    "metadata": {}
+  },
+  {
+    "id": "metric_20250602132334_11",
+    "entity": "mysticonnect",
+    "type": "expenses",
+    "value": 55000,
+    "date": "2025-06-02T13:23:34.911411",
+    "metadata": {}
+  }
+]

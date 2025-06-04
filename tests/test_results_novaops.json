@@ -1,0 +1,289 @@
+{
+  "timestamp": "2025-06-01T23:21:33.933546",
+  "total_tests": 52,
+  "passed": 52,
+  "failed": 0,
+  "success_rate": 100.0,
+  "results": {
+    "TaskManager": [
+      {
+        "test": "Instance Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Task Creation",
+        "success": true,
+        "message": "Created task: task_20250601232133_4"
+      },
+      {
+        "test": "Task Update",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Task Query",
+        "success": true,
+        "message": "Found 1 pending tasks"
+      },
+      {
+        "test": "Task Statistics",
+        "success": true,
+        "message": ""
+      }
+    ],
+    "FinanceController": [
+      {
+        "test": "Instance Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Account Creation",
+        "success": true,
+        "message": "Created account: acc_20250601232133_4"
+      },
+      {
+        "test": "Transaction Recording",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Balance Check",
+        "success": true,
+        "message": "Balance: 6000.0"
+      },
+      {
+        "test": "Report Generation",
+        "success": true,
+        "message": ""
+      }
+    ],
+    "DiagnosticsEngine": [
+      {
+        "test": "Instance Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Metric Recording",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Event Tracking",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Health Check",
+        "success": true,
+        "message": "Status: critical"
+      },
+      {
+        "test": "Alert System",
+        "success": true,
+        "message": ""
+      }
+    ],
+    "LegalTracker": [
+      {
+        "test": "Instance Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Entity Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Requirement Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Compliance Check",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Alert Generation",
+        "success": true,
+        "message": ""
+      }
+    ],
+    "CommsAssistant": [
+      {
+        "test": "Instance Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Email Creation",
+        "success": true,
+        "message": "Created email: comm_20250601232133_4"
+      },
+      {
+        "test": "Tone Transformation",
+        "success": true,
+        "message": "Transformed: greetings, this is a test message...."
+      },
+      {
+        "test": "Tone Analysis",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Communication Stats",
+        "success": true,
+        "message": ""
+      }
+    ],
+    "GmailAPI": [
+      {
+        "test": "Instance Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Email Validation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Email Send (Mock)",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Quota Check",
+        "success": true,
+        "message": ""
+      }
+    ],
+    "StrategyReminder": [
+      {
+        "test": "Instance Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Goal Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Progress Update",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Reflection",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Drift Detection",
+        "success": true,
+        "message": ""
+      }
+    ],
+    "GlobalScanner": [
+      {
+        "test": "Instance Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Source Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Intelligence Scan",
+        "success": true,
+        "message": "Scanned 1 sources, found 3 items"
+      },
+      {
+        "test": "Intelligence Search",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Grant Detection",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Report Generation",
+        "success": true,
+        "message": ""
+      }
+    ],
+    "BrandAI": [
+      {
+        "test": "Instance Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Content Analysis",
+        "success": true,
+        "message": "Score: 0.29, Level: off_brand"
+      },
+      {
+        "test": "Sacred Content Generation",
+        "success": true,
+        "message": "Generated 159 chars"
+      },
+      {
+        "test": "Improvement Suggestions",
+        "success": true,
+        "message": "Found 1 improvements"
+      },
+      {
+        "test": "Vocabulary Access",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Report Generation",
+        "success": true,
+        "message": ""
+      }
+    ],
+    "NovaOpsBrain": [
+      {
+        "test": "Instance Creation",
+        "success": true,
+        "message": ""
+      },
+      {
+        "test": "Module Status Check",
+        "success": true,
+        "message": "Found 9 modules"
+      },
+      {
+        "test": "Command Execution",
+        "success": true,
+        "message": "Task stats: {'total': 5, 'by_status': {'pending': 1, 'in_progress': 4, 'completed': 0, 'blocked': 0, 'cancelled': 0, 'overdue': 0}, 'by_priority': {'critical': 0, 'high': 5, 'medium': 0, 'low': 0, 'backlog': 0}, 'overdue': 0, 'due_soon': 0, 'completion_rate': 0.0}"
+      },
+      {
+        "test": "Daily Check",
+        "success": true,
+        "message": "Checked 9 modules"
+      },
+      {
+        "test": "Unified Report",
+        "success": true,
+        "message": "System status: operational"
+      },
+      {
+        "test": "Brain Statistics",
+        "success": true,
+        "message": ""
+      }
+    ]
+  }
+}

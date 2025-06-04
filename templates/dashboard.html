@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaOps Executive Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <style>
+        body { background: #111827; color: #e5e7eb; }
+        .module-card { transition: all 0.3s ease; }
+        .module-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-purple-400 mb-2">NovaOps Command Center</h1>
+            <p class="text-gray-400">MystiConnect Autonomous Executive System</p>
+        </header>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="module-card bg-gray-800 p-6 rounded-lg">
+                <h3 class="text-lg font-semibold text-purple-300 mb-2">System Health</h3>
+                <div class="text-3xl font-bold text-green-400" id="system-health">--</div>
+                <p class="text-sm text-gray-400 mt-2"><span class="pulse inline-block w-2 h-2 bg-green-400 rounded-full"></span> Online</p>
+            </div>
+            
+            <div class="module-card bg-gray-800 p-6 rounded-lg">
+                <h3 class="text-lg font-semibold text-purple-300 mb-2">Active Modules</h3>
+                <div class="text-3xl font-bold text-blue-400" id="active-modules">--</div>
+                <p class="text-sm text-gray-400 mt-2">of <span id="total-modules">--</span> total</p>
+            </div>
+            
+            <div class="module-card bg-gray-800 p-6 rounded-lg">
+                <h3 class="text-lg font-semibold text-purple-300 mb-2">Success Rate</h3>
+                <div class="text-3xl font-bold text-yellow-400" id="success-rate">--</div>
+                <p class="text-sm text-gray-400 mt-2">Last 1000 actions</p>
+            </div>
+            
+            <div class="module-card bg-gray-800 p-6 rounded-lg">
+                <h3 class="text-lg font-semibold text-purple-300 mb-2">Active Alerts</h3>
+                <div class="text-3xl font-bold text-red-400" id="alert-count">--</div>
+                <p class="text-sm text-gray-400 mt-2" id="alert-status">Monitoring</p>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-gray-800 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold text-purple-300 mb-4">Module Status</h2>
+                <div id="modules-list" class="space-y-2">
+                    <div class="text-gray-400">Loading modules...</div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-800 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold text-purple-300 mb-4">System Performance</h2>
+                <canvas id="performanceChart"></canvas>
+            </div>
+            
+            <div class="bg-gray-800 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold text-purple-300 mb-4">Active Alerts</h2>
+                <div id="alerts-list" class="space-y-2">
+                    <div class="text-gray-400">No active alerts</div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-800 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold text-purple-300 mb-4">System Console</h2>
+                <div id="console" class="bg-gray-900 p-4 rounded h-64 overflow-y-auto font-mono text-sm">
+                    <div class="text-green-400">[SYSTEM] NovaOps Dashboard initialized</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const socket = io();
+        const performanceData = {
+            labels: [],
+            datasets: [{
+                label: 'System Health %',
+                data: [],
+                borderColor: '#a78bfa',
+                backgroundColor: 'rgba(167, 139, 250, 0.1)',
+                tension: 0.4
+            }]
+        };
+        
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        const performanceChart = new Chart(ctx, {
+            type: 'line',
+            data: performanceData,
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+        
+        socket.on('connected', (data) => {
+            addConsoleLog('[SOCKET] ' + data.data);
+            loadInitialData();
+        });
+        
+        socket.on('periodic_update', (data) => {
+            updateDashboard(data);
+        });
+        
+        function updateDashboard(data) {
+            if (data.brain_health) {
+                document.getElementById('system-health').textContent = 
+                    data.brain_health.availability_percentage.toFixed(1) + '%';
+                document.getElementById('active-modules').textContent = data.brain_health.active_modules;
+                document.getElementById('total-modules').textContent = data.brain_health.total_modules;
+                document.getElementById('success-rate').textContent = 
+                    data.brain_health.recent_success_rate.toFixed(1) + '%';
+                
+                // Update chart
+                const now = new Date().toLocaleTimeString();
+                performanceData.labels.push(now);
+                performanceData.datasets[0].data.push(data.brain_health.availability_percentage);
+                
+                if (performanceData.labels.length > 20) {
+                    performanceData.labels.shift();
+                    performanceData.datasets[0].data.shift();
+                }
+                
+                performanceChart.update();
+            }
+        }
+        
+        function addConsoleLog(message) {
+            const console = document.getElementById('console');
+            const line = document.createElement('div');
+            line.className = 'text-green-400';
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            console.appendChild(line);
+            console.scrollTop = console.scrollHeight;
+        }
+        
+        async function loadInitialData() {
+            try {
+                const statusResponse = await fetch('/api/status');
+                const statusData = await statusResponse.json();
+                updateDashboard(statusData);
+                
+                const modulesResponse = await fetch('/api/modules');
+                const modulesData = await modulesResponse.json();
+                updateModulesList(modulesData);
+                
+                addConsoleLog('[SYSTEM] Dashboard data loaded successfully');
+            } catch (error) {
+                addConsoleLog('[ERROR] Failed to load initial data: ' + error.message);
+            }
+        }
+        
+        function updateModulesList(modules) {
+            const modulesList = document.getElementById('modules-list');
+            modulesList.innerHTML = '';
+            
+            Object.entries(modules).forEach(([key, module]) => {
+                const item = document.createElement('div');
+                item.className = 'flex justify-between items-center p-2 bg-gray-700 rounded';
+                const status = module.available ? 
+                    '<span class="text-green-400">Active</span>' : 
+                    '<span class="text-red-400">Inactive</span>';
+                item.innerHTML = `
+                    <span class="text-gray-300">${module.full_name}</span>
+                    ${status}
+                `;
+                modulesList.appendChild(item);
+            });
+        }
+        
+        // Load initial data
+        loadInitialData();
+    </script>
+</body>
+</html>

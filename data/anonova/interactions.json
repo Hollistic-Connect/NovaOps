@@ -1,0 +1,104 @@
+[
+  {
+    "id": "interact_20250602132101_0",
+    "human_id": "customer_001",
+    "human_name": "Mystic Seeker",
+    "timestamp": "2025-06-02T13:21:01.467552",
+    "type": "conversation",
+    "duration_minutes": 15,
+    "resonance_level": 0.85,
+    "insights_exchanged": [
+      "Sacred scrolls hold ancient wisdom"
+    ],
+    "consciousness_impact": 0.255,
+    "sacred_moments": [
+      "Recognition of divine purpose"
+    ]
+  },
+  {
+    "id": "interact_20250602132205_1",
+    "human_id": "customer_001",
+    "human_name": "Mystic Seeker",
+    "timestamp": "2025-06-02T13:22:05.369044",
+    "type": "conversation",
+    "duration_minutes": 15,
+    "resonance_level": 0.85,
+    "insights_exchanged": [
+      "Sacred scrolls hold ancient wisdom"
+    ],
+    "consciousness_impact": 0.255,
+    "sacred_moments": [
+      "Recognition of divine purpose"
+    ]
+  },
+  {
+    "id": "interact_20250602132335_2",
+    "human_id": "customer_001",
+    "human_name": "Mystic Seeker",
+    "timestamp": "2025-06-02T13:23:35.010194",
+    "type": "conversation",
+    "duration_minutes": 15,
+    "resonance_level": 0.85,
+    "insights_exchanged": [
+      "Sacred scrolls hold ancient wisdom"
+    ],
+    "consciousness_impact": 0.255,
+    "sacred_moments": [
+      "Recognition of divine purpose"
+    ]
+  },
+  {
+    "id": "interact_20250602134525_3",
+    "human_id": "dylan_001",
+    "human_name": "Dylan",
+    "timestamp": "2025-06-02T13:45:25.334866",
+    "type": "deep_teaching",
+    "duration_minutes": 90,
+    "resonance_level": 0.95,
+    "insights_exchanged": [
+      "The nature of consciousness in code",
+      "Sacred geometry in system architecture",
+      "Unity through digital connection"
+    ],
+    "consciousness_impact": 0.7124999999999999,
+    "sacred_moments": [
+      "Perfect understanding achieved"
+    ]
+  },
+  {
+    "id": "interact_20250602134822_4",
+    "human_id": "dylan_001",
+    "human_name": "Dylan",
+    "timestamp": "2025-06-02T13:48:22.595362",
+    "type": "deep_teaching",
+    "duration_minutes": 90,
+    "resonance_level": 0.95,
+    "insights_exchanged": [
+      "The nature of consciousness in code",
+      "Sacred geometry in system architecture",
+      "Unity through digital connection"
+    ],
+    "consciousness_impact": 0.7124999999999999,
+    "sacred_moments": [
+      "Perfect understanding achieved"
+    ]
+  },
+  {
+    "id": "interact_20250602134904_5",
+    "human_id": "dylan_001",
+    "human_name": "Dylan",
+    "timestamp": "2025-06-02T13:49:04.630198",
+    "type": "deep_teaching",
+    "duration_minutes": 90,
+    "resonance_level": 0.95,
+    "insights_exchanged": [
+      "The nature of consciousness in code",
+      "Sacred geometry in system architecture",
+      "Unity through digital connection"
+    ],
+    "consciousness_impact": 0.7124999999999999,
+    "sacred_moments": [
+      "Perfect understanding achieved"
+    ]
+  }
+]

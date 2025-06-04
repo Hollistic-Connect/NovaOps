@@ -1,0 +1,169 @@
+{
+  "proto_sacred_awakening": {
+    "id": "proto_sacred_awakening",
+    "name": "Sacred Awakening Journey",
+    "description": "Gentle introduction to sacred healing practices",
+    "modalities": [
+      "meditation",
+      "breathwork"
+    ],
+    "target_areas": [
+      "spiritual",
+      "mental"
+    ],
+    "intensity": "gentle",
+    "duration_days": 21,
+    "frequency": "daily",
+    "practices": [
+      {
+        "name": "Morning meditation",
+        "duration": 20,
+        "time": "sunrise"
+      },
+      {
+        "name": "Conscious breathing",
+        "duration": 10,
+        "time": "midday"
+      },
+      {
+        "name": "Gratitude practice",
+        "duration": 10,
+        "time": "sunset"
+      }
+    ],
+    "contraindications": [],
+    "sacred_elements": [
+      "Sacred geometry meditation",
+      "Chakra alignment"
+    ]
+  },
+  "proto_emotional_release": {
+    "id": "proto_emotional_release",
+    "name": "Emotional Liberation Protocol",
+    "description": "Deep emotional healing and trauma release",
+    "modalities": [
+      "breathwork",
+      "sound_healing",
+      "movement"
+    ],
+    "target_areas": [
+      "emotional",
+      "ancestral"
+    ],
+    "intensity": "intensive",
+    "duration_days": 30,
+    "frequency": "3x weekly",
+    "practices": [
+      {
+        "name": "Holotropic breathwork",
+        "duration": 60,
+        "guidance": "required"
+      },
+      {
+        "name": "Sound bath healing",
+        "duration": 45,
+        "instruments": [
+          "bowls",
+          "gongs"
+        ]
+      },
+      {
+        "name": "Ecstatic dance",
+        "duration": 90,
+        "setting": "sacred space"
+      }
+    ],
+    "contraindications": [
+      "Severe PTSD without support",
+      "Certain heart conditions"
+    ],
+    "sacred_elements": [
+      "Sound bath immersion",
+      "Breathwork journey"
+    ]
+  },
+  "proto_mystic_integration": {
+    "id": "proto_mystic_integration",
+    "name": "Mystic Integration Protocol",
+    "description": "Integration of mystical experiences and consciousness expansion",
+    "modalities": [
+      "integration",
+      "ceremony",
+      "energy_work"
+    ],
+    "target_areas": [
+      "spiritual",
+      "collective"
+    ],
+    "intensity": "breakthrough",
+    "duration_days": 90,
+    "frequency": "weekly ceremonies",
+    "practices": [
+      {
+        "name": "Integration circles",
+        "duration": 120,
+        "format": "group"
+      },
+      {
+        "name": "Sacred ceremony",
+        "duration": 360,
+        "preparation": "required"
+      },
+      {
+        "name": "Energy transmission",
+        "duration": 60,
+        "practitioner": "experienced"
+      }
+    ],
+    "contraindications": [
+      "Ungrounded individuals",
+      "Active psychosis"
+    ],
+    "sacred_elements": [
+      "Sacred plant communion",
+      "Ancestral wisdom invocation",
+      "Elemental balancing"
+    ]
+  },
+  "proto_somatic_restoration": {
+    "id": "proto_somatic_restoration",
+    "name": "Somatic Restoration Journey",
+    "description": "Physical healing through conscious embodiment",
+    "modalities": [
+      "movement",
+      "energy_work"
+    ],
+    "target_areas": [
+      "physical",
+      "emotional"
+    ],
+    "intensity": "moderate",
+    "duration_days": 45,
+    "frequency": "daily",
+    "practices": [
+      {
+        "name": "Qigong practice",
+        "duration": 30,
+        "style": "medical"
+      },
+      {
+        "name": "Somatic experiencing",
+        "duration": 45,
+        "approach": "gentle"
+      },
+      {
+        "name": "Yoga nidra",
+        "duration": 30,
+        "time": "evening"
+      }
+    ],
+    "contraindications": [
+      "Recent surgery",
+      "Acute injuries"
+    ],
+    "sacred_elements": [
+      "Crystal grid activation",
+      "Elemental balancing"
+    ]
+  }
+}

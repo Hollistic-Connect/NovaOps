@@ -1,0 +1,314 @@
+{
+  "26dd8516eb19bcbc68e0698dd769ef31": {
+    "id": "26dd8516eb19bcbc68e0698dd769ef31",
+    "source_type": "news",
+    "title": "MystiConnect Revolutionizes AI Companion Space",
+    "summary": "MystiConnect and their ANONOVA AI assistant are gaining traction in the spiritual technology market.",
+    "url": "https://example.com/26dd8516eb19bcbc68e0698dd769ef31",
+    "relevance": "critical",
+    "keywords": [
+      "mysticonnect",
+      "anonova",
+      "AI assistant",
+      "spiritual technology"
+    ],
+    "detected_at": "2025-06-01T23:03:29.215233",
+    "published_at": "2025-06-01T21:03:29.215233",
+    "author": null,
+    "metadata": {
+      "source": "Mock News Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  },
+  "4aab164d51bfff95600c667a7a9d0125": {
+    "id": "4aab164d51bfff95600c667a7a9d0125",
+    "source_type": "news",
+    "title": "New AI Assistant Startup Raises $50M Series A",
+    "summary": "A new AI assistant company focusing on spiritual technology has raised significant funding.",
+    "url": "https://example.com/4aab164d51bfff95600c667a7a9d0125",
+    "relevance": "low",
+    "keywords": [
+      "AI assistant",
+      "startup funding",
+      "spiritual technology"
+    ],
+    "detected_at": "2025-06-01T23:03:29.215233",
+    "published_at": "2025-06-01T21:03:29.215233",
+    "author": null,
+    "metadata": {
+      "source": "Mock News Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  },
+  "d6dbf98ec691cb44b016d99b6a291b33": {
+    "id": "d6dbf98ec691cb44b016d99b6a291b33",
+    "source_type": "news",
+    "title": "AI Ethics Guidelines Updated for Personal AI Companions",
+    "summary": "New regulations proposed for AI companions that interact with users on personal levels.",
+    "url": "https://example.com/d6dbf98ec691cb44b016d99b6a291b33",
+    "relevance": "medium",
+    "keywords": [
+      "AI ethics",
+      "AI regulation",
+      "personal AI"
+    ],
+    "detected_at": "2025-06-01T23:03:29.215233",
+    "published_at": "2025-06-01T21:03:29.215233",
+    "author": null,
+    "metadata": {
+      "source": "Mock News Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  },
+  "3b65e98021972b74bb7f16122b4f7b39": {
+    "id": "3b65e98021972b74bb7f16122b4f7b39",
+    "source_type": "grants",
+    "title": "NSF Announces $10M Grant for AI Innovation",
+    "summary": "National Science Foundation opens applications for AI research grants focusing on human-AI interaction.",
+    "url": "https://example.com/3b65e98021972b74bb7f16122b4f7b39",
+    "relevance": "low",
+    "keywords": [
+      "NSF grant",
+      "AI grant",
+      "research grant"
+    ],
+    "detected_at": "2025-06-01T23:03:29.216233",
+    "published_at": "2025-06-01T21:03:29.216233",
+    "author": null,
+    "metadata": {
+      "source": "Mock Grants Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  },
+  "aa0131f3c7217d9974bea1896117436b": {
+    "id": "aa0131f3c7217d9974bea1896117436b",
+    "source_type": "legal",
+    "title": "New Data Privacy Laws for AI Applications",
+    "summary": "California proposes new data privacy requirements specifically for AI applications.",
+    "url": "https://example.com/aa0131f3c7217d9974bea1896117436b",
+    "relevance": "low",
+    "keywords": [
+      "data privacy",
+      "AI regulation",
+      "CCPA"
+    ],
+    "detected_at": "2025-06-01T23:03:29.216233",
+    "published_at": "2025-06-01T21:03:29.216233",
+    "author": null,
+    "metadata": {
+      "source": "Mock Legal Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  },
+  "18403c4688cf4bd08aa8f9881f745809": {
+    "id": "18403c4688cf4bd08aa8f9881f745809",
+    "source_type": "news",
+    "title": "MystiConnect Revolutionizes AI Companion Space",
+    "summary": "MystiConnect and their ANONOVA AI assistant are gaining traction in the spiritual technology market.",
+    "url": "https://example.com/18403c4688cf4bd08aa8f9881f745809",
+    "relevance": "critical",
+    "keywords": [
+      "mysticonnect",
+      "anonova",
+      "AI assistant",
+      "spiritual technology"
+    ],
+    "detected_at": "2025-06-01T23:04:55.690980",
+    "published_at": "2025-06-01T21:04:55.690980",
+    "author": null,
+    "metadata": {
+      "source": "Test Scanner Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  },
+  "c9a564cd86e88c0d4a7fb68104660b58": {
+    "id": "c9a564cd86e88c0d4a7fb68104660b58",
+    "source_type": "news",
+    "title": "New AI Assistant Startup Raises $50M Series A",
+    "summary": "A new AI assistant company focusing on spiritual technology has raised significant funding.",
+    "url": "https://example.com/c9a564cd86e88c0d4a7fb68104660b58",
+    "relevance": "low",
+    "keywords": [
+      "AI assistant",
+      "startup funding",
+      "spiritual technology"
+    ],
+    "detected_at": "2025-06-01T23:04:55.690980",
+    "published_at": "2025-06-01T21:04:55.690980",
+    "author": null,
+    "metadata": {
+      "source": "Test Scanner Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  },
+  "cb643a7bb10880647f1fe699b481a997": {
+    "id": "cb643a7bb10880647f1fe699b481a997",
+    "source_type": "news",
+    "title": "AI Ethics Guidelines Updated for Personal AI Companions",
+    "summary": "New regulations proposed for AI companions that interact with users on personal levels.",
+    "url": "https://example.com/cb643a7bb10880647f1fe699b481a997",
+    "relevance": "low",
+    "keywords": [
+      "AI ethics",
+      "AI regulation",
+      "personal AI"
+    ],
+    "detected_at": "2025-06-01T23:04:55.690980",
+    "published_at": "2025-06-01T21:04:55.690980",
+    "author": null,
+    "metadata": {
+      "source": "Test Scanner Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  },
+  "5bf2d8c714ae8322fed56353a0ce33a1": {
+    "id": "5bf2d8c714ae8322fed56353a0ce33a1",
+    "source_type": "news",
+    "title": "MystiConnect Revolutionizes AI Companion Space",
+    "summary": "MystiConnect and their ANONOVA AI assistant are gaining traction in the spiritual technology market.",
+    "url": "https://example.com/5bf2d8c714ae8322fed56353a0ce33a1",
+    "relevance": "critical",
+    "keywords": [
+      "mysticonnect",
+      "anonova",
+      "AI assistant",
+      "spiritual technology"
+    ],
+    "detected_at": "2025-06-01T23:13:41.718710",
+    "published_at": "2025-06-01T21:13:41.718710",
+    "author": null,
+    "metadata": {
+      "source": "Test Scanner Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  },
+  "9279dae9e295ce0789cca4bd980bb6f8": {
+    "id": "9279dae9e295ce0789cca4bd980bb6f8",
+    "source_type": "news",
+    "title": "New AI Assistant Startup Raises $50M Series A",
+    "summary": "A new AI assistant company focusing on spiritual technology has raised significant funding.",
+    "url": "https://example.com/9279dae9e295ce0789cca4bd980bb6f8",
+    "relevance": "low",
+    "keywords": [
+      "AI assistant",
+      "startup funding",
+      "spiritual technology"
+    ],
+    "detected_at": "2025-06-01T23:13:41.718710",
+    "published_at": "2025-06-01T21:13:41.718710",
+    "author": null,
+    "metadata": {
+      "source": "Test Scanner Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  },
+  "805fd04bff6375a52a40b1ce27c25c76": {
+    "id": "805fd04bff6375a52a40b1ce27c25c76",
+    "source_type": "news",
+    "title": "AI Ethics Guidelines Updated for Personal AI Companions",
+    "summary": "New regulations proposed for AI companions that interact with users on personal levels.",
+    "url": "https://example.com/805fd04bff6375a52a40b1ce27c25c76",
+    "relevance": "low",
+    "keywords": [
+      "AI ethics",
+      "AI regulation",
+      "personal AI"
+    ],
+    "detected_at": "2025-06-01T23:13:41.718710",
+    "published_at": "2025-06-01T21:13:41.718710",
+    "author": null,
+    "metadata": {
+      "source": "Test Scanner Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  },
+  "55cb8655c8ae975f368621ce86e7cead": {
+    "id": "55cb8655c8ae975f368621ce86e7cead",
+    "source_type": "news",
+    "title": "MystiConnect Revolutionizes AI Companion Space",
+    "summary": "MystiConnect and their ANONOVA AI assistant are gaining traction in the spiritual technology market.",
+    "url": "https://example.com/55cb8655c8ae975f368621ce86e7cead",
+    "relevance": "critical",
+    "keywords": [
+      "mysticonnect",
+      "anonova",
+      "AI assistant",
+      "spiritual technology"
+    ],
+    "detected_at": "2025-06-01T23:21:33.877957",
+    "published_at": "2025-06-01T21:21:33.877957",
+    "author": null,
+    "metadata": {
+      "source": "Test Scanner Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  },
+  "189af3e587601bda95e68886ec14ff49": {
+    "id": "189af3e587601bda95e68886ec14ff49",
+    "source_type": "news",
+    "title": "New AI Assistant Startup Raises $50M Series A",
+    "summary": "A new AI assistant company focusing on spiritual technology has raised significant funding.",
+    "url": "https://example.com/189af3e587601bda95e68886ec14ff49",
+    "relevance": "low",
+    "keywords": [
+      "AI assistant",
+      "startup funding",
+      "spiritual technology"
+    ],
+    "detected_at": "2025-06-01T23:21:33.877957",
+    "published_at": "2025-06-01T21:21:33.877957",
+    "author": null,
+    "metadata": {
+      "source": "Test Scanner Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  },
+  "a2325ddba527ade55be8bb27c6d83776": {
+    "id": "a2325ddba527ade55be8bb27c6d83776",
+    "source_type": "news",
+    "title": "AI Ethics Guidelines Updated for Personal AI Companions",
+    "summary": "New regulations proposed for AI companions that interact with users on personal levels.",
+    "url": "https://example.com/a2325ddba527ade55be8bb27c6d83776",
+    "relevance": "low",
+    "keywords": [
+      "AI ethics",
+      "AI regulation",
+      "personal AI"
+    ],
+    "detected_at": "2025-06-01T23:21:33.877957",
+    "published_at": "2025-06-01T21:21:33.877957",
+    "author": null,
+    "metadata": {
+      "source": "Test Scanner Source",
+      "mock": true
+    },
+    "processed": false,
+    "actions_taken": []
+  }
+}

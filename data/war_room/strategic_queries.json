@@ -1,0 +1,19 @@
+[
+  {
+    "id": "query_20250602132334_0",
+    "question": "What's our biggest vulnerability?",
+    "context": {},
+    "answer": "Highest risk: Only 69 days of runway remaining (mysticonnect)",
+    "confidence": 0.85,
+    "supporting_data": [
+      {
+        "entity": "mysticonnect",
+        "type": "runway",
+        "severity": 0.8,
+        "description": "Only 69 days of runway remaining",
+        "mitigation": "Reduce burn rate or secure additional funding"
+      }
+    ],
+    "timestamp": "2025-06-02T13:23:34.912412"
+  }
+]

@@ -1,0 +1,334 @@
+{
+  "task_20250601224722_0": {
+    "id": "task_20250601224722_0",
+    "title": "Test NovaOps Task",
+    "description": "Testing the new task management system",
+    "status": "pending",
+    "priority": "high",
+    "created_at": "2025-06-01T22:47:22.744186",
+    "updated_at": "2025-06-01T22:47:22.744186",
+    "due_date": "2025-06-08T22:47:22.744186",
+    "assigned_to": "nova",
+    "tags": [
+      "test",
+      "novaops"
+    ],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {
+      "source": "test_script"
+    }
+  },
+  "task_20250601225433_1": {
+    "id": "task_20250601225433_1",
+    "title": "Test NovaOps Integration",
+    "description": "Verify all modules are working",
+    "status": "in_progress",
+    "priority": "high",
+    "created_at": "2025-06-01T22:54:33.140414",
+    "updated_at": "2025-06-01T22:54:33.141437",
+    "due_date": "2025-06-08T22:54:33.140414",
+    "assigned_to": "nova",
+    "tags": [
+      "test",
+      "integration"
+    ],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {
+      "source": "test_suite"
+    }
+  },
+  "task_20250601230455_2": {
+    "id": "task_20250601230455_2",
+    "title": "Test NovaOps Integration",
+    "description": "Verify all modules are working",
+    "status": "in_progress",
+    "priority": "high",
+    "created_at": "2025-06-01T23:04:55.609290",
+    "updated_at": "2025-06-01T23:04:55.610285",
+    "due_date": "2025-06-08T23:04:55.609290",
+    "assigned_to": "nova",
+    "tags": [
+      "test",
+      "integration"
+    ],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {
+      "source": "test_suite"
+    }
+  },
+  "task_20250601231341_3": {
+    "id": "task_20250601231341_3",
+    "title": "Test NovaOps Integration",
+    "description": "Verify all modules are working",
+    "status": "in_progress",
+    "priority": "high",
+    "created_at": "2025-06-01T23:13:41.642086",
+    "updated_at": "2025-06-01T23:13:41.642086",
+    "due_date": "2025-06-08T23:13:41.642086",
+    "assigned_to": "nova",
+    "tags": [
+      "test",
+      "integration"
+    ],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {
+      "source": "test_suite"
+    }
+  },
+  "task_20250601232133_4": {
+    "id": "task_20250601232133_4",
+    "title": "Test NovaOps Integration",
+    "description": "Verify all modules are working",
+    "status": "in_progress",
+    "priority": "high",
+    "created_at": "2025-06-01T23:21:33.833791",
+    "updated_at": "2025-06-01T23:21:33.835797",
+    "due_date": "2025-06-08T23:21:33.833791",
+    "assigned_to": "nova",
+    "tags": [
+      "test",
+      "integration"
+    ],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {
+      "source": "test_suite"
+    }
+  },
+  "task_20250602132101_5": {
+    "id": "task_20250602132101_5",
+    "title": "Review strategic initiatives",
+    "description": "Quarterly strategy review",
+    "status": "pending",
+    "priority": "high",
+    "created_at": "2025-06-02T13:21:01.480654",
+    "updated_at": "2025-06-02T13:21:01.480654",
+    "due_date": null,
+    "assigned_to": null,
+    "tags": [
+      "strategy",
+      "quarterly"
+    ],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {}
+  },
+  "task_20250602132101_6": {
+    "id": "task_20250602132101_6",
+    "title": "Check inventory levels",
+    "description": "Ensure sacred scrolls are in stock",
+    "status": "pending",
+    "priority": "medium",
+    "created_at": "2025-06-02T13:21:01.481655",
+    "updated_at": "2025-06-02T13:21:01.481655",
+    "due_date": null,
+    "assigned_to": null,
+    "tags": [
+      "inventory",
+      "fulfillment"
+    ],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {}
+  },
+  "task_20250602132205_7": {
+    "id": "task_20250602132205_7",
+    "title": "Review strategic initiatives",
+    "description": "Quarterly strategy review",
+    "status": "pending",
+    "priority": "high",
+    "created_at": "2025-06-02T13:22:05.386087",
+    "updated_at": "2025-06-02T13:22:05.386087",
+    "due_date": null,
+    "assigned_to": null,
+    "tags": [
+      "strategy",
+      "quarterly"
+    ],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {}
+  },
+  "task_20250602132205_8": {
+    "id": "task_20250602132205_8",
+    "title": "Check inventory levels",
+    "description": "Ensure sacred scrolls are in stock",
+    "status": "pending",
+    "priority": "medium",
+    "created_at": "2025-06-02T13:22:05.387085",
+    "updated_at": "2025-06-02T13:22:05.387085",
+    "due_date": null,
+    "assigned_to": null,
+    "tags": [
+      "inventory",
+      "fulfillment"
+    ],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {}
+  },
+  "task_20250602132335_9": {
+    "id": "task_20250602132335_9",
+    "title": "Review strategic initiatives",
+    "description": "Quarterly strategy review",
+    "status": "pending",
+    "priority": "high",
+    "created_at": "2025-06-02T13:23:35.025703",
+    "updated_at": "2025-06-02T13:23:35.025703",
+    "due_date": null,
+    "assigned_to": null,
+    "tags": [
+      "strategy",
+      "quarterly"
+    ],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {}
+  },
+  "task_20250602132335_10": {
+    "id": "task_20250602132335_10",
+    "title": "Check inventory levels",
+    "description": "Ensure sacred scrolls are in stock",
+    "status": "pending",
+    "priority": "medium",
+    "created_at": "2025-06-02T13:23:35.026796",
+    "updated_at": "2025-06-02T13:23:35.026796",
+    "due_date": null,
+    "assigned_to": null,
+    "tags": [
+      "inventory",
+      "fulfillment"
+    ],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {}
+  },
+  "task_20250602161458_11": {
+    "id": "task_20250602161458_11",
+    "title": "Test Task",
+    "description": "Test description",
+    "status": "completed",
+    "priority": "high",
+    "created_at": "2025-06-02T16:14:58.716292",
+    "updated_at": "2025-06-02T16:14:58.717302",
+    "due_date": null,
+    "assigned_to": null,
+    "tags": [],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {}
+  },
+  "task_20250602162352_12": {
+    "id": "task_20250602162352_12",
+    "title": "Test Task",
+    "description": "Test description",
+    "status": "completed",
+    "priority": "high",
+    "created_at": "2025-06-02T16:23:52.018039",
+    "updated_at": "2025-06-02T16:23:52.034011",
+    "due_date": null,
+    "assigned_to": null,
+    "tags": [],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {}
+  },
+  "task_20250602165519_13": {
+    "id": "task_20250602165519_13",
+    "title": "Test Task",
+    "description": "Integration test task",
+    "status": "completed",
+    "priority": "high",
+    "created_at": "2025-06-02T16:55:19.267877",
+    "updated_at": "2025-06-02T16:55:19.268878",
+    "due_date": null,
+    "assigned_to": null,
+    "tags": [],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {}
+  },
+  "task_20250602165743_14": {
+    "id": "task_20250602165743_14",
+    "title": "Test Task",
+    "description": "Integration test task",
+    "status": "completed",
+    "priority": "high",
+    "created_at": "2025-06-02T16:57:43.575668",
+    "updated_at": "2025-06-02T16:57:43.577668",
+    "due_date": null,
+    "assigned_to": null,
+    "tags": [],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {}
+  },
+  "task_20250602224831_15": {
+    "id": "task_20250602224831_15",
+    "title": "Launch MystiConnect Phase 2",
+    "description": "Implement the next phase of MystiConnect platform",
+    "status": "completed",
+    "priority": "high",
+    "created_at": "2025-06-02T22:48:31.397876",
+    "updated_at": "2025-06-02T22:48:31.400876",
+    "due_date": null,
+    "assigned_to": "dylan",
+    "tags": [],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {}
+  },
+  "task_20250602225450_16": {
+    "id": "task_20250602225450_16",
+    "title": "Test Integration Task",
+    "description": "Verifying system integration",
+    "status": "completed",
+    "priority": "high",
+    "created_at": "2025-06-02T22:54:50.260926",
+    "updated_at": "2025-06-02T22:54:50.262930",
+    "due_date": null,
+    "assigned_to": null,
+    "tags": [],
+    "project_id": null,
+    "parent_task_id": null,
+    "subtasks": [],
+    "attachments": [],
+    "metadata": {}
+  }
+}

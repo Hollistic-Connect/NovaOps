@@ -1,0 +1,126 @@
+{
+  "fracture_launch": {
+    "id": "fracture_launch",
+    "name": "The Fracture Launch",
+    "status": "planned",
+    "start_date": "2025-06-09",
+    "end_date": "2025-07-07",
+    "goals": [
+      "Launch MystiConnect v1 and ANONOVA",
+      "Build brand mythos and mystery",
+      "Grow audience to 10k+ followers",
+      "Drive app downloads on July 7"
+    ],
+    "daily_structure": {
+      "posts_per_day": 3,
+      "post_types": [
+        {
+          "type": "storyline",
+          "theme": "The Fracture narrative"
+        },
+        {
+          "type": "visual_scroll",
+          "theme": "Cinematic scroll drop"
+        },
+        {
+          "type": "puzzle_teaser",
+          "theme": "Symbolic riddle or clue"
+        }
+      ]
+    },
+    "special_dates": {
+      "2025-07-06": "Release Official Trailer",
+      "2025-07-07": "Public Launch - App + ANONOVA go live"
+    },
+    "tone": "Cinematic, poetic, futuristic, mysterious",
+    "metrics_to_track": [
+      "puzzle_completion_rate",
+      "video_views",
+      "scroll_engagement",
+      "buzz_metrics"
+    ],
+    "budget": 5000,
+    "platforms": [
+      "instagram",
+      "tiktok",
+      "twitter",
+      "youtube"
+    ]
+  },
+  "post_launch": {
+    "id": "post_launch",
+    "name": "Post-Launch Campaign",
+    "status": "planned",
+    "start_date": "2025-07-08",
+    "end_date": "TBD - Until v2 Launch",
+    "goals": [
+      "Increase app usage and subscriptions",
+      "Build product visibility via marketplace",
+      "Educate audience on MystiConnect mission",
+      "Build authority and daily engagement"
+    ],
+    "daily_structure": {
+      "posts_per_day": 3,
+      "post_types": [
+        {
+          "type": "product_promo",
+          "theme": "Featured marketplace item"
+        },
+        {
+          "type": "education",
+          "theme": "App features and vision"
+        },
+        {
+          "type": "wisdom_drop",
+          "theme": "Spiritual insights"
+        }
+      ]
+    },
+    "content_strategy": {
+      "products_per_week": 2,
+      "recycle_content": true,
+      "automation_enabled": true
+    },
+    "tone": "Educational, inspiring, community-focused",
+    "platforms": [
+      "instagram",
+      "tiktok",
+      "twitter",
+      "discord"
+    ]
+  },
+  "mj_lounge": {
+    "id": "mj_lounge",
+    "name": "Marijuana Lounge Launch",
+    "status": "pending",
+    "creative_owner": "landon",
+    "start_date": "TBD - Spring 2026",
+    "end_date": "TBD",
+    "goals": [
+      "TBD by Landon"
+    ],
+    "content_inputs": [],
+    "auto_generate": false,
+    "note": "Campaign details to be populated by Landon"
+  },
+  "v2_launch": {
+    "id": "v2_launch",
+    "name": "V2 App + ANONOVA Launch",
+    "status": "future",
+    "start_date": "TBD - Q2-Q3 2026",
+    "end_date": "TBD",
+    "goals": [
+      "Launch MystiConnect v2 + ANONOVA v2",
+      "Run nationwide campaign",
+      "Release animated mini-series"
+    ],
+    "elements": [
+      "High-budget trailer",
+      "6-episode animated series",
+      "Guerrilla street campaign",
+      "Influencer partnerships"
+    ],
+    "prep_start": "2026-03-01",
+    "tone": "Epic, cinematic, mythological"
+  }
+}

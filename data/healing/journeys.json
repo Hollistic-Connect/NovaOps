@@ -1,0 +1,56 @@
+{
+  "journey_20250602132101_0": {
+    "id": "journey_20250602132101_0",
+    "participant_id": "mystic.seeker@example.com",
+    "participant_name": "Mystic Seeker",
+    "start_date": "2025-06-02T13:21:01.463552",
+    "current_stage": "awakening",
+    "protocols": [
+      "proto_sacred_awakening"
+    ],
+    "intentions": [
+      "Awaken inner wisdom",
+      "Connect with sacred scrolls"
+    ],
+    "breakthroughs": [],
+    "integration_notes": [],
+    "guide_notes": null,
+    "completion_date": null
+  },
+  "journey_20250602132205_1": {
+    "id": "journey_20250602132205_1",
+    "participant_id": "mystic.seeker@example.com",
+    "participant_name": "Mystic Seeker",
+    "start_date": "2025-06-02T13:22:05.335128",
+    "current_stage": "awakening",
+    "protocols": [
+      "proto_sacred_awakening"
+    ],
+    "intentions": [
+      "Awaken inner wisdom",
+      "Connect with sacred scrolls"
+    ],
+    "breakthroughs": [],
+    "integration_notes": [],
+    "guide_notes": null,
+    "completion_date": null
+  },
+  "journey_20250602132334_2": {
+    "id": "journey_20250602132334_2",
+    "participant_id": "mystic.seeker@example.com",
+    "participant_name": "Mystic Seeker",
+    "start_date": "2025-06-02T13:23:34.970661",
+    "current_stage": "awakening",
+    "protocols": [
+      "proto_sacred_awakening"
+    ],
+    "intentions": [
+      "Awaken inner wisdom",
+      "Connect with sacred scrolls"
+    ],
+    "breakthroughs": [],
+    "integration_notes": [],
+    "guide_notes": null,
+    "completion_date": null
+  }
+}

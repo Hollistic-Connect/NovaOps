@@ -1,0 +1,72 @@
+{
+  "entity_20250601225038_0": {
+    "id": "entity_20250601225038_0",
+    "name": "MystiConnect LLC",
+    "type": "llc",
+    "formation_date": "2024-12-03T22:50:38.709312",
+    "jurisdiction": "Delaware",
+    "ein": "XX-XXXXXXX",
+    "state_id": null,
+    "registered_agent": null,
+    "address": null,
+    "owners": [],
+    "metadata": {},
+    "created_at": "2025-06-01T22:50:38.709312"
+  },
+  "entity_20250601225433_1": {
+    "id": "entity_20250601225433_1",
+    "name": "Test Entity LLC",
+    "type": "llc",
+    "formation_date": "2025-03-03T22:54:33.177629",
+    "jurisdiction": "Delaware",
+    "ein": null,
+    "state_id": null,
+    "registered_agent": null,
+    "address": null,
+    "owners": [],
+    "metadata": {},
+    "created_at": "2025-06-01T22:54:33.177629"
+  },
+  "entity_20250601230455_2": {
+    "id": "entity_20250601230455_2",
+    "name": "Test Entity LLC",
+    "type": "llc",
+    "formation_date": "2025-03-03T23:04:55.623513",
+    "jurisdiction": "Delaware",
+    "ein": null,
+    "state_id": null,
+    "registered_agent": null,
+    "address": null,
+    "owners": [],
+    "metadata": {},
+    "created_at": "2025-06-01T23:04:55.623513"
+  },
+  "entity_20250601231341_3": {
+    "id": "entity_20250601231341_3",
+    "name": "Test Entity LLC",
+    "type": "llc",
+    "formation_date": "2025-03-03T23:13:41.665815",
+    "jurisdiction": "Delaware",
+    "ein": null,
+    "state_id": null,
+    "registered_agent": null,
+    "address": null,
+    "owners": [],
+    "metadata": {},
+    "created_at": "2025-06-01T23:13:41.665815"
+  },
+  "entity_20250601232133_4": {
+    "id": "entity_20250601232133_4",
+    "name": "Test Entity LLC",
+    "type": "llc",
+    "formation_date": "2025-03-03T23:21:33.846860",
+    "jurisdiction": "Delaware",
+    "ein": null,
+    "state_id": null,
+    "registered_agent": null,
+    "address": null,
+    "owners": [],
+    "metadata": {},
+    "created_at": "2025-06-01T23:21:33.846860"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "mystical": {
+    "phrases": [
+      "transcendent",
+      "sacred",
+      "mystical",
+      "divine",
+      "cosmic",
+      "ethereal",
+      "luminous",
+      "enchanted"
+    ],
+    "style": "poetic and spiritual"
+  },
+  "empowering": {
+    "phrases": [
+      "empower",
+      "unleash",
+      "transform",
+      "elevate",
+      "manifest",
+      "actualize",
+      "forge",
+      "architect"
+    ],
+    "style": "inspiring and motivational"
+  },
+  "innovative": {
+    "phrases": [
+      "revolutionary",
+      "cutting-edge",
+      "pioneering",
+      "breakthrough",
+      "next-generation",
+      "quantum leap",
+      "paradigm shift"
+    ],
+    "style": "forward-thinking and technical"
+  },
+  "friendly": {
+    "phrases": [
+      "friend",
+      "partner",
+      "journey together",
+      "community",
+      "warmth",
+      "support",
+      "care"
+    ],
+    "style": "warm and approachable"
+  }
+}

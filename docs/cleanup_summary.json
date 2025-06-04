@@ -1,0 +1,385 @@
+{
+  "timestamp": "2025-06-01T22:12:24.630791",
+  "backup_location": "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\backup_20250601_221221",
+  "moves": [
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\NOVAOPS_COMMANDS_WORKING.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\NOVAOPS_COMMANDS_WORKING.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\NOVAOPS_COMPLETE_ANALYSIS_AND_ACTION_PLAN.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\NOVAOPS_COMPLETE_ANALYSIS_AND_ACTION_PLAN.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\NOVAOPS_COMPLETE_GUIDE.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\NOVAOPS_COMPLETE_GUIDE.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\NOVAOPS_COMPLETION_SUMMARY.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\NOVAOPS_COMPLETION_SUMMARY.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\NOVAOPS_DISCORD_SETUP_COMPLETE.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\NOVAOPS_DISCORD_SETUP_COMPLETE.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\NOVAOPS_FINALIZATION_STATUS.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\NOVAOPS_FINALIZATION_STATUS.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\NOVAOPS_FINAL_INSTRUCTIONS.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\NOVAOPS_FINAL_INSTRUCTIONS.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\NOVAOPS_FINAL_STATUS.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\NOVAOPS_FINAL_STATUS.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\NOVAOPS_ORGANIZATION.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\NOVAOPS_ORGANIZATION.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\NOVAOPS_PHASE1_ACTION_MAP.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\NOVAOPS_PHASE1_ACTION_MAP.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\NOVAOPS_STATUS_REPORT.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\NOVAOPS_STATUS_REPORT.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\NOVAOPS_SUMMARY.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\NOVAOPS_SUMMARY.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\MYSTICONNECT_AI_FINAL_STATUS.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\MYSTICONNECT_AI_FINAL_STATUS.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\MYSTICONNECT_AI_STATUS_REPORT.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\MYSTICONNECT_AI_STATUS_REPORT.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\MYSTICONNECT_NOVAOPS_STATUS.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\status_reports\\MYSTICONNECT_NOVAOPS_STATUS.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\IMPLEMENTATION_SUMMARY.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\implementation\\IMPLEMENTATION_SUMMARY.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\MASTER_CAMPAIGN_SYSTEM.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\implementation\\MASTER_CAMPAIGN_SYSTEM.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\LLC_AND_CAMPAIGN_IMPLEMENTATION.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\implementation\\LLC_AND_CAMPAIGN_IMPLEMENTATION.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\NOVAOPS_COMPLETE_GUIDE.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\guides\\NOVAOPS_COMPLETE_GUIDE.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\VOICE_COMMANDS_GUIDE.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\guides\\VOICE_COMMANDS_GUIDE.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\DISCORD_BOT_README.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\guides\\DISCORD_BOT_README.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\FILE_CLEANUP_PLAN.md",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\docs\\implementation\\FILE_CLEANUP_PLAN.md"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\test_all_novaops_features.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\tests\\unit\\test_all_novaops_features.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\test_novaops_bot.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\tests\\unit\\test_novaops_bot.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\test_novaops_complete.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\tests\\unit\\test_novaops_complete.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\test_openai_connection.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\tests\\unit\\test_openai_connection.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\test_real_implementation.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\tests\\unit\\test_real_implementation.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\test_slash_command.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\tests\\unit\\test_slash_command.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\test_token_load.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\tests\\unit\\test_token_load.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\test_ui_server.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\tests\\unit\\test_ui_server.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\quick_test_novaops.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\tests\\integration\\quick_test_novaops.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\check_missing_features.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\tests\\integration\\check_missing_features.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\start_novaops_final.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\start_novaops_final.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\start_novaops_fixed.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\start_novaops_fixed.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\run_novaops_bot.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\run_novaops_bot.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\run_training_auto.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\run_training_auto.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\novaops_launcher.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\novaops_launcher.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\simple_launcher.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\simple_launcher.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\setup_autonomous_ai.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\setup_autonomous_ai.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\START_NOVAOPS.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\START_NOVAOPS.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\START_WEBSOCKET_ONLY.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\START_WEBSOCKET_ONLY.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\RUN_DISCORD_ONLY.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\RUN_DISCORD_ONLY.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\RUN_NODE_BOT.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\RUN_NODE_BOT.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\RUN_NOVAOPS.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\RUN_NOVAOPS.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\RUN_NOW.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\RUN_NOW.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\RUN_PS1_SCRIPTS.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\RUN_PS1_SCRIPTS.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\RUN_PYTHON_AUDIO.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\RUN_PYTHON_AUDIO.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\RUN_TESTS.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\RUN_TESTS.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\RUN_UI_SERVER.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\launchers\\RUN_UI_SERVER.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\INSTALL_CORE_DEPS.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\installers\\INSTALL_CORE_DEPS.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\INSTALL_PORCUPINE.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\installers\\INSTALL_PORCUPINE.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\INSTALL_VOICE.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\installers\\INSTALL_VOICE.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\INSTALL_VOICE_PKGS.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\installers\\INSTALL_VOICE_PKGS.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\INSTALL_VOICE_SUPPORT.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\installers\\INSTALL_VOICE_SUPPORT.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\INSTALL_WAKE_WORD.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\installers\\INSTALL_WAKE_WORD.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\FIX_PATH_BOT.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\diagnostics\\FIX_PATH_BOT.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\FIX_PYTHON_ENV.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\diagnostics\\FIX_PYTHON_ENV.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\FIX_STRUCTURE.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\diagnostics\\FIX_STRUCTURE.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\FIX_TOKEN.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\diagnostics\\FIX_TOKEN.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\FIX_VOICE.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\diagnostics\\FIX_VOICE.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\DIAGNOSE.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\diagnostics\\DIAGNOSE.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\DIAGNOSE_ALL.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\diagnostics\\DIAGNOSE_ALL.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\UPDATE_TOKEN.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\UPDATE_TOKEN.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\CLEAR_PORTS.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\CLEAR_PORTS.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\RESET_BOT.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\RESET_BOT.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\RESTORE_ORIGINAL.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\RESTORE_ORIGINAL.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\FIX_VOICE.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\voice\\FIX_VOICE.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\INSTALL_VOICE.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\voice\\INSTALL_VOICE.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\INSTALL_VOICE_PKGS.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\voice\\INSTALL_VOICE_PKGS.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\INSTALL_VOICE_SUPPORT.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\voice\\INSTALL_VOICE_SUPPORT.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\INSTALL_PORCUPINE.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\voice\\INSTALL_PORCUPINE.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\INSTALL_WAKE_WORD.bat",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\voice\\INSTALL_WAKE_WORD.bat"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\CORE_START_ALL.ps1",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\CORE_START_ALL.ps1"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\FORCE_REGISTER_PS1.ps1",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\FORCE_REGISTER_PS1.ps1"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\INSTALL_VOICE_PKGS.ps1",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\INSTALL_VOICE_PKGS.ps1"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\RUN_DISCORD_BOT_PS1.ps1",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\RUN_DISCORD_BOT_PS1.ps1"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\RUN_NODE_PS1.ps1",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\RUN_NODE_PS1.ps1"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\RUN_PYTHON_AUDIO_PS1.ps1",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\RUN_PYTHON_AUDIO_PS1.ps1"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\START_ALL_PS1.ps1",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\START_ALL_PS1.ps1"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\START_RELIABLE.ps1",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\START_RELIABLE.ps1"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\START_SIMPLE.ps1",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\START_SIMPLE.ps1"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\novaops_20250524_202054.log",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\data\\logs\\novaops_20250524_202054.log"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\novaops_20250524_202132.log",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\data\\logs\\novaops_20250524_202132.log"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\novaops_20250524_202250.log",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\data\\logs\\novaops_20250524_202250.log"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\novaops_20250524_202700.log",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\data\\logs\\novaops_20250524_202700.log"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\novaops_20250525_004220.log",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\data\\logs\\novaops_20250525_004220.log"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\CLEANUP_AND_ORGANIZE.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\CLEANUP_AND_ORGANIZE.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\cleanup_bat_files.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\cleanup_bat_files.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\cleanup_duplicates.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\cleanup_duplicates.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\summary.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\summary.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\fix_novaops_commands.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\fix_novaops_commands.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\force_sync_commands.py",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\utilities\\force_sync_commands.py"
+    ],
+    [
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\python-3.8.10-installer.exe",
+      "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\scripts\\installers\\python-3.8.10-installer.exe"
+    ]
+  ],
+  "deletes": [
+    "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\DIRECT_CMD.bat",
+    "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\temp_ports.txt",
+    "C:\\Users\\dylan\\OneDrive\\Desktop\\Mysticonnect AI V!\\test_server.js"
+  ],
+  "total_moves": 93,
+  "total_deletes": 3
+}

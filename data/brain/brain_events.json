@@ -1,0 +1,78 @@
+[
+  {
+    "id": "event_20250601232133_0",
+    "type": "module_action",
+    "module": "task",
+    "action": "stats",
+    "data": {},
+    "timestamp": "2025-06-01T23:21:33.925528",
+    "status": "completed",
+    "result": {
+      "total": 5,
+      "by_status": {
+        "pending": 1,
+        "in_progress": 4,
+        "completed": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "overdue": 0
+      },
+      "by_priority": {
+        "critical": 0,
+        "high": 5,
+        "medium": 0,
+        "low": 0,
+        "backlog": 0
+      },
+      "overdue": 0,
+      "due_soon": 0,
+      "completion_rate": 0.0
+    },
+    "error": null
+  },
+  {
+    "id": "event_20250601232133_1",
+    "type": "module_action",
+    "module": "brain",
+    "action": "daily_check",
+    "data": {
+      "timestamp": "2025-06-01T23:21:33.927528",
+      "checks": {
+        "task_manager": {
+          "status": "ok",
+          "overdue_tasks": 0
+        },
+        "finance_controller": {
+          "status": "ok"
+        },
+        "diagnostics_engine": {
+          "status": "error",
+          "error": "'HealthCheck' object has no attribute 'metrics'"
+        },
+        "legal_tracker": {
+          "status": "ok",
+          "compliance_alerts": 5
+        },
+        "comms_assistant": {
+          "status": "ok"
+        },
+        "gmail_api": {
+          "status": "ok"
+        },
+        "strategy_reminder": {
+          "status": "ok"
+        },
+        "global_scanner": {
+          "status": "ok"
+        },
+        "brand_ai": {
+          "status": "ok"
+        }
+      }
+    },
+    "timestamp": "2025-06-01T23:21:33.928527",
+    "status": "completed",
+    "result": null,
+    "error": null
+  }
+]

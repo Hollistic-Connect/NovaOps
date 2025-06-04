@@ -1,0 +1,142 @@
+{
+  "syn_20250602134822_0": {
+    "id": "syn_20250602134822_0",
+    "type": "resource_sharing",
+    "projects": [
+      "mysticonnect",
+      "mystilounge"
+    ],
+    "description": "Share ANONOVA AI, Sacred App Platform, Brand synergy between projects",
+    "potential_value": 3000.0,
+    "effort_required": "low",
+    "priority": 4,
+    "status": "identified",
+    "created_at": "2025-06-02T13:48:22.544884"
+  },
+  "syn_20250602134822_1": {
+    "id": "syn_20250602134822_1",
+    "type": "resource_sharing",
+    "projects": [
+      "mysticonnect",
+      "mystigrow"
+    ],
+    "description": "Share ANONOVA AI, Sacred App Platform between projects",
+    "potential_value": 2000.0,
+    "effort_required": "low",
+    "priority": 4,
+    "status": "identified",
+    "created_at": "2025-06-02T13:48:22.553907"
+  },
+  "syn_20250602134822_2": {
+    "id": "syn_20250602134822_2",
+    "type": "resource_sharing",
+    "projects": [
+      "mysticonnect",
+      "mystifestival"
+    ],
+    "description": "Share ANONOVA AI, Sacred App Platform, Brand synergy, Team expertise between projects",
+    "potential_value": 1000.0,
+    "effort_required": "low",
+    "priority": 4,
+    "status": "identified",
+    "created_at": "2025-06-02T13:48:22.560918"
+  },
+  "syn_20250602134822_3": {
+    "id": "syn_20250602134822_3",
+    "type": "event_collaboration",
+    "projects": [
+      "mysticonnect",
+      "mystifestival"
+    ],
+    "description": "Integrate offerings at festival for brand amplification",
+    "potential_value": 50000,
+    "effort_required": "high",
+    "priority": 3,
+    "status": "identified",
+    "created_at": "2025-06-02T13:48:22.561918"
+  },
+  "syn_20250602134822_4": {
+    "id": "syn_20250602134822_4",
+    "type": "resource_sharing",
+    "projects": [
+      "mystilounge",
+      "mystifestival"
+    ],
+    "description": "Share Brand synergy between projects",
+    "potential_value": 1000.0,
+    "effort_required": "low",
+    "priority": 4,
+    "status": "identified",
+    "created_at": "2025-06-02T13:48:22.561918"
+  },
+  "syn_20250602134822_5": {
+    "id": "syn_20250602134822_5",
+    "type": "event_collaboration",
+    "projects": [
+      "mystilounge",
+      "mystifestival"
+    ],
+    "description": "Integrate offerings at festival for brand amplification",
+    "potential_value": 50000,
+    "effort_required": "high",
+    "priority": 3,
+    "status": "identified",
+    "created_at": "2025-06-02T13:48:22.563422"
+  },
+  "syn_20250602134822_6": {
+    "id": "syn_20250602134822_6",
+    "type": "event_collaboration",
+    "projects": [
+      "mystigrow",
+      "mystifestival"
+    ],
+    "description": "Integrate offerings at festival for brand amplification",
+    "potential_value": 50000,
+    "effort_required": "high",
+    "priority": 3,
+    "status": "identified",
+    "created_at": "2025-06-02T13:48:22.563422"
+  },
+  "syn_20250602134822_7": {
+    "id": "syn_20250602134822_7",
+    "type": "technology_transfer",
+    "projects": [
+      "mysticonnect",
+      "mystilounge"
+    ],
+    "description": "Apply mysticonnect technology to enhance mystilounge",
+    "potential_value": 6000.0,
+    "effort_required": "medium",
+    "priority": 3,
+    "status": "identified",
+    "created_at": "2025-06-02T13:48:22.564430"
+  },
+  "syn_20250602134822_8": {
+    "id": "syn_20250602134822_8",
+    "type": "technology_transfer",
+    "projects": [
+      "mysticonnect",
+      "mystigrow"
+    ],
+    "description": "Apply mysticonnect technology to enhance mystigrow",
+    "potential_value": 4000.0,
+    "effort_required": "medium",
+    "priority": 3,
+    "status": "identified",
+    "created_at": "2025-06-02T13:48:22.565428"
+  },
+  "syn_20250602134822_9": {
+    "id": "syn_20250602134822_9",
+    "type": "technology_transfer",
+    "projects": [
+      "mysticonnect",
+      "mystifestival"
+    ],
+    "description": "Apply mysticonnect technology to enhance mystifestival",
+    "potential_value": 2000.0,
+    "effort_required": "medium",
+    "priority": 3,
+    "status": "identified",
+    "created_at": "2025-06-02T13:48:22.566435"
+  }
+}

@@ -1,0 +1,187 @@
+{
+    "scenarios": [
+        {
+            "id": "investor_pitch",
+            "name": "Investor Pitch Preparation",
+            "type": "strategic",
+            "description": "Prepare for upcoming investor meetings",
+            "status": "active",
+            "priority": "high",
+            "created": "2024-01-15T10:00:00Z",
+            "updated": "2024-01-20T15:30:00Z",
+            "context": {
+                "target_investors": ["VCs", "Angel Investors"],
+                "funding_goal": 500000,
+                "timeline": "Q1 2024"
+            },
+            "strategies": [
+                {
+                    "name": "Pitch Deck Refinement",
+                    "priority": "high",
+                    "status": "in_progress",
+                    "tasks": [
+                        "Update financial projections",
+                        "Add customer testimonials",
+                        "Refine value proposition"
+                    ]
+                },
+                {
+                    "name": "Demo Preparation",
+                    "priority": "medium",
+                    "status": "planned",
+                    "tasks": [
+                        "Prepare live demo",
+                        "Create backup video",
+                        "Test all technical components"
+                    ]
+                }
+            ],
+            "decisions": [
+                {
+                    "question": "Should we focus on B2B or B2C market?",
+                    "deadline": "2024-01-25T00:00:00Z",
+                    "impact": "high",
+                    "options": [
+                        {
+                            "choice": "B2B Focus",
+                            "pros": ["Higher revenue per customer", "Longer contracts"],
+                            "cons": ["Longer sales cycles", "More complex implementation"]
+                        },
+                        {
+                            "choice": "B2C Focus",
+                            "pros": ["Larger market", "Faster adoption"],
+                            "cons": ["Lower revenue per user", "Higher marketing costs"]
+                        }
+                    ]
+                }
+            ],
+            "kpis": {
+                "pitch_deck_completion": 75,
+                "investor_meetings_scheduled": 3,
+                "feedback_incorporated": 80
+            }
+        },
+        {
+            "id": "product_launch",
+            "name": "MystiCard Launch Strategy",
+            "type": "tactical",
+            "description": "Launch strategy for MystiCard product line",
+            "status": "active",
+            "priority": "high",
+            "created": "2024-01-10T09:00:00Z",
+            "updated": "2024-01-22T14:00:00Z",
+            "context": {
+                "product": "MystiCard",
+                "target_launch": "2024-03-01",
+                "markets": ["US", "Europe"]
+            },
+            "strategies": [
+                {
+                    "name": "Pre-launch Marketing",
+                    "priority": "high",
+                    "status": "active",
+                    "tasks": [
+                        "Social media campaign",
+                        "Influencer partnerships",
+                        "Email marketing setup"
+                    ]
+                },
+                {
+                    "name": "Supply Chain Setup",
+                    "priority": "critical",
+                    "status": "in_progress",
+                    "tasks": [
+                        "Finalize manufacturer contracts",
+                        "Setup fulfillment centers",
+                        "Quality control processes"
+                    ]
+                }
+            ],
+            "decisions": [
+                {
+                    "question": "Pricing strategy for launch?",
+                    "deadline": "2024-02-01T00:00:00Z",
+                    "impact": "high",
+                    "options": [
+                        {
+                            "choice": "Premium Pricing",
+                            "pros": ["Higher margins", "Premium brand positioning"],
+                            "cons": ["Smaller initial market", "Price sensitivity"]
+                        },
+                        {
+                            "choice": "Penetration Pricing",
+                            "pros": ["Rapid market share", "Volume sales"],
+                            "cons": ["Lower margins", "Harder to raise prices later"]
+                        }
+                    ]
+                }
+            ],
+            "kpis": {
+                "pre_orders": 250,
+                "marketing_reach": 50000,
+                "production_ready": 60
+            }
+        },
+        {
+            "id": "team_expansion",
+            "name": "Q1 Team Expansion",
+            "type": "operational",
+            "description": "Strategic hiring for Q1 2024",
+            "status": "planning",
+            "priority": "medium",
+            "created": "2024-01-05T11:00:00Z",
+            "updated": "2024-01-18T16:00:00Z",
+            "context": {
+                "target_hires": 5,
+                "departments": ["Engineering", "Marketing", "Sales"],
+                "budget": 400000
+            },
+            "strategies": [
+                {
+                    "name": "Technical Team Build",
+                    "priority": "high",
+                    "status": "active",
+                    "tasks": [
+                        "Post job listings",
+                        "Screen candidates",
+                        "Technical interviews"
+                    ]
+                },
+                {
+                    "name": "Culture Preservation",
+                    "priority": "medium",
+                    "status": "planning",
+                    "tasks": [
+                        "Update onboarding process",
+                        "Culture fit assessments",
+                        "Team integration plans"
+                    ]
+                }
+            ],
+            "decisions": [
+                {
+                    "question": "Remote vs. On-site hiring?",
+                    "deadline": "2024-01-30T00:00:00Z",
+                    "impact": "medium",
+                    "options": [
+                        {
+                            "choice": "Fully Remote",
+                            "pros": ["Larger talent pool", "Cost savings"],
+                            "cons": ["Communication challenges", "Time zone issues"]
+                        },
+                        {
+                            "choice": "Hybrid Model",
+                            "pros": ["Flexibility", "Some in-person collaboration"],
+                            "cons": ["Complex logistics", "Partial office costs"]
+                        }
+                    ]
+                }
+            ],
+            "kpis": {
+                "applications_received": 150,
+                "interviews_conducted": 20,
+                "offers_extended": 2
+            }
+        }
+    ]
+} 

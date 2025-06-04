@@ -1,0 +1,61 @@
+{
+  "proto_sacred_shield": {
+    "id": "proto_sacred_shield",
+    "name": "Sacred Shield",
+    "description": "Basic protective barrier against negative energies",
+    "actions": [
+      "protect",
+      "seal"
+    ],
+    "energy_requirements": {
+      "protective": 0.5
+    },
+    "effectiveness": 0.8,
+    "duration_hours": 24
+  },
+  "proto_energy_cleanse": {
+    "id": "proto_energy_cleanse",
+    "name": "Energy Cleansing",
+    "description": "Deep cleansing of corrupted or stagnant energies",
+    "actions": [
+      "cleanse",
+      "transmute"
+    ],
+    "energy_requirements": {
+      "healing": 0.7,
+      "transformative": 0.3
+    },
+    "effectiveness": 0.9,
+    "duration_hours": 168
+  },
+  "proto_sacred_amplification": {
+    "id": "proto_sacred_amplification",
+    "name": "Sacred Amplification",
+    "description": "Amplify positive energies and sacred alignment",
+    "actions": [
+      "amplify"
+    ],
+    "energy_requirements": {
+      "creative": 0.6,
+      "manifestation": 0.4
+    },
+    "effectiveness": 0.85,
+    "duration_hours": 72
+  },
+  "proto_breach_response": {
+    "id": "proto_breach_response",
+    "name": "Breach Response",
+    "description": "Emergency response to spiritual attacks or breaches",
+    "actions": [
+      "protect",
+      "transmute",
+      "seal"
+    ],
+    "energy_requirements": {
+      "protective": 0.9,
+      "wisdom": 0.5
+    },
+    "effectiveness": 0.95,
+    "duration_hours": 48
+  }
+}

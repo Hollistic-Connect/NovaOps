@@ -1,0 +1,91 @@
+{
+  "proj_mysticonnect_20250602134525": {
+    "id": "proj_mysticonnect_20250602134525",
+    "name": "mysticonnect",
+    "status": "active",
+    "description": "Sacred technology platform bridging mystical and digital realms",
+    "launch_date": null,
+    "team_size": 10,
+    "monthly_burn": 50000,
+    "revenue": 40000,
+    "resources": {
+      "technology": [
+        "ANONOVA AI",
+        "Sacred App Platform"
+      ],
+      "brand": [
+        "MystiConnect Brand",
+        "Sacred Technology IP"
+      ],
+      "customer": [
+        "10K+ Sacred Innovators"
+      ]
+    },
+    "dependencies": [],
+    "metadata": {}
+  },
+  "proj_mystilounge_20250602134525": {
+    "id": "proj_mystilounge_20250602134525",
+    "name": "mystilounge",
+    "status": "planning",
+    "description": "Physical sacred spaces for community gathering and healing",
+    "launch_date": null,
+    "team_size": 5,
+    "monthly_burn": 30000,
+    "revenue": 0,
+    "resources": {
+      "physical": [
+        "Denver Location",
+        "Sacred Space Design"
+      ],
+      "brand": [
+        "MystiLounge Experience"
+      ]
+    },
+    "dependencies": [],
+    "metadata": {}
+  },
+  "proj_mystigrow_20250602134525": {
+    "id": "proj_mystigrow_20250602134525",
+    "name": "mystigrow",
+    "status": "development",
+    "description": "Sacred agriculture and mushroom cultivation",
+    "launch_date": null,
+    "team_size": 3,
+    "monthly_burn": 20000,
+    "revenue": 15000,
+    "resources": {
+      "knowledge": [
+        "Mycology Expertise",
+        "Growing Protocols"
+      ],
+      "physical": [
+        "Grow Facilities",
+        "Equipment"
+      ]
+    },
+    "dependencies": [],
+    "metadata": {}
+  },
+  "proj_mystifestival_20250602134525": {
+    "id": "proj_mystifestival_20250602134525",
+    "name": "mystifestival",
+    "status": "concept",
+    "description": "Transformational festival celebrating consciousness evolution",
+    "launch_date": null,
+    "team_size": 2,
+    "monthly_burn": 10000,
+    "revenue": 0,
+    "resources": {
+      "brand": [
+        "Festival Brand",
+        "Event Experience"
+      ],
+      "human": [
+        "Event Planning Team"
+      ]
+    },
+    "dependencies": [],
+    "metadata": {}
+  }
+}

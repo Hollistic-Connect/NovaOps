@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "reading_20250602132101_0",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:21:01.443802",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602132101_1",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:21:01.443802",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602132101_2",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:21:01.444802",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602132205_3",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:22:05.259471",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602132205_4",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:22:05.260476",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602132205_5",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:22:05.261471",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602132334_6",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:23:34.893402",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602132334_7",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:23:34.894404",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602132334_8",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:23:34.895398",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602133450_9",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:34:50.902387",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602133450_10",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:34:50.904385",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602133450_11",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:34:50.906389",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602133450_12",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:34:50.916931",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602133450_13",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:34:50.918436",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602133450_14",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:34:50.919444",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134525_15",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:45:25.308308",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134525_16",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:45:25.309812",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134525_17",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:45:25.311818",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134525_18",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:45:25.317820",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134525_19",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:45:25.320334",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134525_20",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:45:25.322340",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134525_21",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:45:25.329850",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134525_22",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:45:25.331858",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134525_23",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:45:25.332866",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134822_24",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:48:22.521356",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134822_25",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:48:22.523859",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134822_26",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:48:22.526866",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134822_27",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:48:22.533369",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134822_28",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:48:22.536376",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134822_29",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:48:22.538376",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134822_30",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:48:22.581338",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134822_31",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:48:22.584850",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134822_32",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:48:22.588850",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134904_33",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:49:04.587202",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134904_34",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:49:04.590204",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134904_35",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:49:04.593712",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134904_36",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:49:04.599219",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134904_37",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:49:04.602648",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134904_38",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:49:04.605162",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134904_39",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T13:49:04.620667",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134904_40",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T13:49:04.622667",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602134904_41",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T13:49:04.625180",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602150809_42",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T15:08:09.532256",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602150809_43",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T15:08:09.537270",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602150809_44",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T15:08:09.540270",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602160139_45",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T16:01:39.483102",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602160139_46",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T16:01:39.486108",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602160139_47",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T16:01:39.489110",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602161502_48",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T16:15:02.828869",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602161502_49",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T16:15:02.836383",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602161502_50",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T16:15:02.843913",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602161502_51",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T16:15:02.854434",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602161502_52",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T16:15:02.860474",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602161502_53",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T16:15:02.866992",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602162356_54",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T16:23:56.206446",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602162356_55",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T16:23:56.212369",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602162356_56",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T16:23:56.216473",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602162356_57",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T16:23:56.225979",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602162356_58",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T16:23:56.229980",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602162356_59",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T16:23:56.235421",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602224044_60",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T22:40:44.888685",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602224044_61",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T22:40:44.892685",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602224044_62",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T22:40:44.897193",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602224215_63",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T22:42:15.041072",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602224215_64",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T22:42:15.045071",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602224215_65",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T22:42:15.048581",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602224340_66",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T22:43:40.078038",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602224340_67",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T22:43:40.082046",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602224340_68",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T22:43:40.087047",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602224831_69",
+    "entity_id": "entity_20250602132101_0",
+    "timestamp": "2025-06-02T22:48:31.748866",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602224831_70",
+    "entity_id": "entity_20250602132101_1",
+    "timestamp": "2025-06-02T22:48:31.753888",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  },
+  {
+    "id": "reading_20250602224831_71",
+    "entity_id": "entity_20250602132101_2",
+    "timestamp": "2025-06-02T22:48:31.757888",
+    "energy_levels": {
+      "creative": 1.0,
+      "protective": 0.6,
+      "transformative": 0.6,
+      "healing": 0.6,
+      "manifestation": 0.6,
+      "wisdom": 0.6
+    },
+    "alignment_score": 0.9,
+    "anomalies": [],
+    "recommendations": []
+  }
+]

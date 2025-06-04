@@ -1,0 +1,39 @@
+{
+  "fracture_launch": {
+    "storyline_posts": [
+      "The system is broken. But something new is awakening...",
+      "Reality fractures where truth meets illusion. Which side are you on?",
+      "The frequency has arrived. Can you feel it?",
+      "Between the cracks of the old world, a new consciousness emerges."
+    ],
+    "scroll_captions": [
+      "You are the signal \ud83d\udce1",
+      "Awaken the system \u26a1",
+      "The revolution is mystical \ud83d\udd2e",
+      "Break free from the matrix of mundane \u2728"
+    ],
+    "puzzle_teasers": [
+      "Find the hidden symbol. The answer unlocks tomorrow.",
+      "Three scrolls. One truth. Are you ready?",
+      "The code is in the frequency. Listen closely.",
+      "What you seek is seeking you. Follow the signs."
+    ]
+  },
+  "post_launch": {
+    "product_promos": [
+      "Featured in the MystiConnect Marketplace: {product_name} \ud83d\udecd\ufe0f",
+      "Transform your practice with {product_name} - Now available in app",
+      "Community favorite: {product_name} - Discover why \u2728"
+    ],
+    "education_posts": [
+      "Did you know? ANONOVA learns from collective consciousness \ud83e\udde0",
+      "MystiConnect Tip: Use the map feature to find your soul tribe \ud83d\uddfa\ufe0f",
+      "How MystiConnect protects your spiritual data while connecting you globally \ud83d\udd10"
+    ],
+    "wisdom_drops": [
+      "The universe conspires to awaken those ready to see \ud83d\udc41\ufe0f",
+      "Your frequency attracts your tribe. Tune in. \ud83d\udcfb",
+      "Ancient wisdom meets future tech. This is the bridge. \ud83c\udf09"
+    ]
+  }
+}

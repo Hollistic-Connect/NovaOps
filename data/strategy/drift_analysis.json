@@ -1,0 +1,104 @@
+{
+  "analysis_date": "2025-06-02T13:49:04.612159",
+  "areas": {
+    "vision": {
+      "drift_indicator": "on_track",
+      "insights": [
+        {
+          "type": "missing",
+          "area": "vision",
+          "message": "No active goals in vision area",
+          "severity": "warning"
+        }
+      ],
+      "action_items": []
+    },
+    "product": {
+      "drift_indicator": "on_track",
+      "insights": [
+        {
+          "type": "missing",
+          "area": "product",
+          "message": "No active goals in product area",
+          "severity": "warning"
+        }
+      ],
+      "action_items": []
+    },
+    "technology": {
+      "drift_indicator": "on_track",
+      "insights": [
+        {
+          "type": "progress",
+          "area": "technology",
+          "message": "Average progress in technology: 27.0%",
+          "severity": "info"
+        }
+      ],
+      "action_items": []
+    },
+    "market": {
+      "drift_indicator": "on_track",
+      "insights": [
+        {
+          "type": "progress",
+          "area": "market",
+          "message": "Average progress in market: 25.0%",
+          "severity": "info"
+        }
+      ],
+      "action_items": []
+    },
+    "finance": {
+      "drift_indicator": "on_track",
+      "insights": [
+        {
+          "type": "missing",
+          "area": "finance",
+          "message": "No active goals in finance area",
+          "severity": "warning"
+        }
+      ],
+      "action_items": []
+    },
+    "team": {
+      "drift_indicator": "on_track",
+      "insights": [
+        {
+          "type": "missing",
+          "area": "team",
+          "message": "No active goals in team area",
+          "severity": "warning"
+        }
+      ],
+      "action_items": []
+    },
+    "culture": {
+      "drift_indicator": "on_track",
+      "insights": [
+        {
+          "type": "missing",
+          "area": "culture",
+          "message": "No active goals in culture area",
+          "severity": "warning"
+        }
+      ],
+      "action_items": []
+    },
+    "operations": {
+      "drift_indicator": "on_track",
+      "insights": [
+        {
+          "type": "missing",
+          "area": "operations",
+          "message": "No active goals in operations area",
+          "severity": "warning"
+        }
+      ],
+      "action_items": []
+    }
+  },
+  "overall_drift": "on_track",
+  "critical_areas": [],
+  "recommendations": []
+}

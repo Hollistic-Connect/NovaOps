@@ -1,0 +1,228 @@
+{
+  "TechCrunch AI": {
+    "name": "TechCrunch AI",
+    "type": "news",
+    "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "frequency": "hourly",
+    "keywords": [
+      "AI assistant",
+      "voice AI",
+      "conversational AI",
+      "AI companion",
+      "personal AI",
+      "AI ethics",
+      "AI regulation",
+      "AI funding",
+      "spiritual technology",
+      "consciousness tech",
+      "metaphysical AI"
+    ],
+    "filters": {},
+    "last_scan": "2025-06-01T23:01:40.485055",
+    "enabled": true
+  },
+  "VentureBeat AI": {
+    "name": "VentureBeat AI",
+    "type": "news",
+    "url": "https://venturebeat.com/ai/feed/",
+    "frequency": "hourly",
+    "keywords": [
+      "AI assistant",
+      "voice AI",
+      "conversational AI",
+      "AI companion",
+      "personal AI",
+      "AI ethics",
+      "AI regulation",
+      "AI funding",
+      "spiritual technology",
+      "consciousness tech",
+      "metaphysical AI"
+    ],
+    "filters": {},
+    "last_scan": "2025-06-01T23:01:40.485055",
+    "enabled": true
+  },
+  "Grants.gov": {
+    "name": "Grants.gov",
+    "type": "grants",
+    "url": "https://www.grants.gov/rss/opportunity.xml",
+    "frequency": "daily",
+    "keywords": [
+      "AI grant",
+      "technology grant",
+      "startup funding",
+      "seed funding",
+      "accelerator",
+      "incubator",
+      "SBIR",
+      "STTR",
+      "NSF grant",
+      "innovation fund",
+      "research grant"
+    ],
+    "filters": {},
+    "last_scan": "2025-06-01T23:01:40.485055",
+    "enabled": true
+  },
+  "NSF Funding": {
+    "name": "NSF Funding",
+    "type": "grants",
+    "url": "https://www.nsf.gov/funding/rss.xml",
+    "frequency": "daily",
+    "keywords": [
+      "AI grant",
+      "technology grant",
+      "startup funding",
+      "seed funding",
+      "accelerator",
+      "incubator",
+      "SBIR",
+      "STTR",
+      "NSF grant",
+      "innovation fund",
+      "research grant"
+    ],
+    "filters": {},
+    "last_scan": "2025-06-01T23:01:40.485055",
+    "enabled": true
+  },
+  "AI Legal News": {
+    "name": "AI Legal News",
+    "type": "legal",
+    "url": null,
+    "frequency": "daily",
+    "keywords": [
+      "AI regulation",
+      "data privacy",
+      "GDPR",
+      "CCPA",
+      "AI liability",
+      "technology law",
+      "intellectual property",
+      "patent",
+      "trademark",
+      "terms of service",
+      "privacy policy"
+    ],
+    "filters": {},
+    "last_scan": "2025-06-01T23:01:40.485055",
+    "enabled": true
+  },
+  "AI Market Trends": {
+    "name": "AI Market Trends",
+    "type": "market",
+    "url": null,
+    "frequency": "daily",
+    "keywords": [
+      "AI assistant",
+      "voice AI",
+      "conversational AI",
+      "AI companion",
+      "personal AI",
+      "AI ethics",
+      "AI regulation",
+      "AI funding",
+      "spiritual technology",
+      "consciousness tech",
+      "metaphysical AI"
+    ],
+    "filters": {},
+    "last_scan": "2025-06-01T23:01:40.485055",
+    "enabled": true
+  },
+  "Test Tech News": {
+    "name": "Test Tech News",
+    "type": "news",
+    "url": "https://techcrunch.com/feed/",
+    "frequency": "daily",
+    "keywords": [
+      "AI",
+      "startup",
+      "funding"
+    ],
+    "filters": {},
+    "last_scan": "2025-06-01T23:02:52.229949",
+    "enabled": true
+  },
+  "Mock News Source": {
+    "name": "Mock News Source",
+    "type": "news",
+    "url": null,
+    "frequency": "daily",
+    "keywords": [
+      "AI assistant",
+      "voice AI",
+      "conversational AI",
+      "AI companion",
+      "personal AI",
+      "AI ethics",
+      "AI regulation",
+      "AI funding",
+      "spiritual technology",
+      "consciousness tech",
+      "metaphysical AI"
+    ],
+    "filters": {},
+    "last_scan": "2025-06-01T23:03:29.216233",
+    "enabled": true
+  },
+  "Mock Grants Source": {
+    "name": "Mock Grants Source",
+    "type": "grants",
+    "url": null,
+    "frequency": "daily",
+    "keywords": [
+      "AI grant",
+      "technology grant",
+      "startup funding",
+      "seed funding",
+      "accelerator",
+      "incubator",
+      "SBIR",
+      "STTR",
+      "NSF grant",
+      "innovation fund",
+      "research grant"
+    ],
+    "filters": {},
+    "last_scan": "2025-06-01T23:03:29.216233",
+    "enabled": true
+  },
+  "Mock Legal Source": {
+    "name": "Mock Legal Source",
+    "type": "legal",
+    "url": null,
+    "frequency": "daily",
+    "keywords": [
+      "AI regulation",
+      "data privacy",
+      "GDPR",
+      "CCPA",
+      "AI liability",
+      "technology law",
+      "intellectual property",
+      "patent",
+      "trademark",
+      "terms of service",
+      "privacy policy"
+    ],
+    "filters": {},
+    "last_scan": "2025-06-01T23:03:29.216233",
+    "enabled": true
+  },
+  "Test Scanner Source": {
+    "name": "Test Scanner Source",
+    "type": "news",
+    "url": null,
+    "frequency": "daily",
+    "keywords": [
+      "AI",
+      "technology",
+      "innovation"
+    ],
+    "filters": {},
+    "last_scan": "2025-06-01T23:21:33.877957",
+    "enabled": true
+  }
+}

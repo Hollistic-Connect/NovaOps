@@ -1,0 +1,57 @@
+{
+  "inv_20250603211112_0": {
+    "id": "inv_20250603211112_0",
+    "product_id": "prod_SCROLL-001",
+    "sku": "SCROLL-001",
+    "quantity_on_hand": 100,
+    "quantity_reserved": 0,
+    "quantity_available": 100,
+    "reorder_point": 10,
+    "location": "main_warehouse",
+    "last_updated": "2025-06-03T21:11:12.662573"
+  },
+  "inv_20250603211112_1": {
+    "id": "inv_20250603211112_1",
+    "product_id": "prod_SCROLL-002",
+    "sku": "SCROLL-002",
+    "quantity_on_hand": 75,
+    "quantity_reserved": 0,
+    "quantity_available": 75,
+    "reorder_point": 10,
+    "location": "main_warehouse",
+    "last_updated": "2025-06-03T21:11:12.662573"
+  },
+  "inv_20250603211112_2": {
+    "id": "inv_20250603211112_2",
+    "product_id": "prod_MERCH-001",
+    "sku": "MERCH-001",
+    "quantity_on_hand": 50,
+    "quantity_reserved": 0,
+    "quantity_available": 50,
+    "reorder_point": 10,
+    "location": "main_warehouse",
+    "last_updated": "2025-06-03T21:11:12.663573"
+  },
+  "inv_20250603211112_3": {
+    "id": "inv_20250603211112_3",
+    "product_id": "prod_MERCH-002",
+    "sku": "MERCH-002",
+    "quantity_on_hand": 30,
+    "quantity_reserved": 0,
+    "quantity_available": 30,
+    "reorder_point": 10,
+    "location": "main_warehouse",
+    "last_updated": "2025-06-03T21:11:12.664084"
+  },
+  "inv_20250603211112_4": {
+    "id": "inv_20250603211112_4",
+    "product_id": "prod_DIGITAL-001",
+    "sku": "DIGITAL-001",
+    "quantity_on_hand": 999,
+    "quantity_reserved": 0,
+    "quantity_available": 999,
+    "reorder_point": 10,
+    "location": "main_warehouse",
+    "last_updated": "2025-06-03T21:11:12.664084"
+  }
+}

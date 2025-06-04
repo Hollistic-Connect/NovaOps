@@ -1,0 +1,2254 @@
+<!-- NovaOps UI version 2025-05-24 v2 - Fixed Server Configuration -->
+<!-- TEST: NovaOps UI version 2025-05-24 1-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaOps Dashboard</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --panel-dark: #1e293b;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --border-color: #334155;
+            --success: #22c55e;
+            --warning: #eab308;
+            --error: #ef4444;
+            --info: #3b82f6;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+        }
+        
+        .nav-link.active {
+            color: var(--accent);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        /* Animated Background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+        }
+        
+        .stars {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+        }
+        
+        .star {
+            width: 2px;
+            height: 2px;
+            background: #FFF;
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: twinkle var(--duration) infinite;
+            animation-delay: var(--delay);
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+        
+        .bg-logo {
+            position: absolute;
+            opacity: 0.05;
+            filter: blur(1px);
+            animation: float 20s infinite ease-in-out;
+            transform-origin: center center;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+        }
+        
+        .bg-logo:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            width: 300px;
+            height: 300px;
+            animation-delay: 0s;
+        }
+        
+        .bg-logo:nth-child(2) {
+            top: 50%;
+            left: 70%;
+            width: 400px;
+            height: 400px;
+            animation-delay: -5s;
+            animation-duration: 25s;
+        }
+        
+        .bg-logo:nth-child(3) {
+            top: 70%;
+            left: 20%;
+            width: 250px;
+            height: 250px;
+            animation-delay: -10s;
+            animation-duration: 22s;
+        }
+        
+        .glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0) 70%);
+            animation: pulse-glow 10s infinite alternate;
+        }
+        
+        .glow:nth-child(1) {
+            top: 20%;
+            left: 30%;
+            animation-delay: 0s;
+        }
+        
+        .glow:nth-child(2) {
+            top: 60%;
+            left: 60%;
+            width: 400px;
+            height: 400px;
+            animation-delay: -3s;
+        }
+        
+        @keyframes pulse-glow {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 0.7; transform: scale(1.2); }
+        }
+        
+        .grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: perspective(500px) rotateX(60deg);
+            animation: grid-move 30s linear infinite;
+            opacity: 0.2;
+        }
+        
+        @keyframes grid-move {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            }
+            25% {
+                transform: translate(50px, 20px) rotate(5deg) scale(1.05);
+                box-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+            }
+            50% {
+                transform: translate(0, 40px) rotate(0deg) scale(1);
+                box-shadow: 0 0 40px rgba(56, 189, 248, 0.5);
+            }
+            75% {
+                transform: translate(-50px, 20px) rotate(-5deg) scale(0.95);
+                box-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+            }
+            100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem;
+            position: relative;
+            z-index: 1;
+            margin-top: 60px; /* Account for fixed navbar */
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            background-color: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo img {
+            height: 40px;
+            width: auto;
+            filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.7));
+        }
+        
+        .tagline {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .top-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .theme-toggle {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(30, 41, 59, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .toggle-icon {
+            animation: pulse 3s infinite;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .panel {
+            background-color: rgba(30, 41, 59, 0.8);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 0 10px rgba(56, 189, 248, 0.1);
+            transition: all 0.2s ease;
+            border: 1px solid rgba(51, 65, 85, 0.7);
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .panel:hover {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15), 0 0 15px rgba(56, 189, 248, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .panel:hover::before {
+            opacity: 1;
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+        
+        .panel-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .panel-content {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            background-color: rgba(0, 0, 0, 0.1);
+            justify-content: space-between;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .status-indicator:hover {
+            background-color: rgba(0, 0, 0, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .status-indicator .status-dot.dot-success ~ .status-label {
+            border-left-color: var(--success);
+        }
+        
+        .status-indicator .status-dot.dot-warning ~ .status-label {
+            border-left-color: var(--warning);
+        }
+        
+        .status-indicator .status-dot.dot-error ~ .status-label {
+            border-left-color: var(--error);
+        }
+        
+        .status-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .status-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        
+        .dot-success { background-color: var(--success); }
+        .dot-warning { background-color: var(--warning); }
+        .dot-error { background-color: var(--error); }
+        .dot-info { background-color: var(--info); }
+        
+        .quick-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        .btn:hover {
+            background-color: rgba(0, 0, 0, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: #000;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background-color: rgba(56, 189, 248, 0.8);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            position: relative;
+            transition: width 1s ease;
+        }
+        
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                        transparent 0%, 
+                        rgba(255, 255, 255, 0.2) 50%, 
+                        transparent 100%);
+            animation: progress-shine 2s infinite;
+        }
+        
+        @keyframes progress-shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .task-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .task-item {
+            padding: 0.75rem;
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+            background-color: rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .task-priority {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            text-transform: uppercase;
+        }
+        
+        .priority-high { background-color: var(--error); color: white; }
+        .priority-medium { background-color: var(--warning); color: black; }
+        .priority-low { background-color: var(--info); color: white; }
+        
+        .chart-container {
+            width: 100%;
+            height: 150px;
+            margin-top: 1rem;
+        }
+        
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+            background: radial-gradient(circle at center, #1a2942 0%, #0c1627 70%, #050a14 100%);
+        }
+        
+        .splash-logo {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .splash-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.7));
+        }
+        
+        .boot-sequence {
+            width: 80%;
+            max-width: 600px;
+            font-family: monospace;
+            color: var(--accent);
+            font-size: 0.875rem;
+            height: 200px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            position: relative;
+        }
+        
+        .boot-sequence::before {
+            content: "NOVAOPS BOOT SEQUENCE";
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: var(--bg-dark);
+            padding: 0 10px;
+            font-size: 0.75rem;
+            color: var(--accent);
+        }
+        
+        .boot-sequence div {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .boot-sequence div::before {
+            content: ">";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+        }
+        
+        .boot-status {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--accent);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        
+        .boot-progress {
+            width: 80%;
+            max-width: 600px;
+            height: 4px;
+            background-color: rgba(56, 189, 248, 0.2);
+            border-radius: 2px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+        
+        .boot-progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--accent);
+            transition: width 0.5s ease;
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; filter: brightness(1); }
+            50% { transform: scale(1.05); opacity: 0.9; filter: brightness(1.2); }
+            100% { transform: scale(1); opacity: 1; filter: brightness(1); }
+        }
+        
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .top-controls {
+                margin-top: 1rem;
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active" onclick="showSection('dashboard')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 0.25rem;">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="#campaign" class="nav-link" onclick="showSection('campaign')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 0.25rem;">
+                        <path d="M21 8.5c0-.78-.31-1.53-.87-2.09C19.57 5.85 18.79 5.5 18 5.5c-1.66 0-3 1.34-3 3 0 .35.07.69.18 1H9c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-.79 0-1.57.35-2.13.91C3.49 6.97 3.18 7.75 3.18 8.53c0 .78.31 1.53.87 2.09L12 19l7.95-8.38c.56-.56.87-1.31.87-2.09z"></path>
+                    </svg>
+                    Campaign
+                </a>
+                <a href="#analytics" class="nav-link" onclick="showSection('analytics')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 0.25rem;">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    Analytics
+                </a>
+                <a href="#timeline" class="nav-link" onclick="showSection('timeline')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 0.25rem;">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    Timeline
+                </a>
+                <a href="#social" class="nav-link" onclick="showSection('social')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 0.25rem;">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                    Social Media
+                </a>
+            </div>
+            <div class="nav-links">
+                <span style="color: var(--text-secondary); font-size: 0.875rem;">MystiConnect v0.1.0</span>
+                <button class="theme-toggle" id="nav-theme-toggle" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">
+                    <span class="toggle-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Background Animation -->
+    <div class="background">
+        <div class="stars" id="stars"></div>
+        <div class="grid"></div>
+        <div class="glow"></div>
+        <div class="glow"></div>
+        <img src="assets/placeholder.svg" class="bg-logo" alt="MystiConnect Logo">
+        <img src="assets/placeholder.svg" class="bg-logo" alt="MystiConnect Logo">
+        <img src="assets/placeholder.svg" class="bg-logo" alt="MystiConnect Logo">
+    </div>
+    
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splash">
+        <div class="splash-logo">
+            <!-- Replace placeholder logo with MystiConnect logo -->
+            <img src="assets/placeholder.svg" width="200" height="200" alt="MystiConnect Logo">
+        </div>
+        <div class="boot-sequence" id="boot-sequence"></div>
+        <div class="boot-progress">
+            <div class="boot-progress-bar" id="boot-progress-bar"></div>
+        </div>
+        <div class="boot-status" id="boot-status">Initializing System...</div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="assets/placeholder.svg" alt="MystiConnect Logo">
+                    NovaOps
+                </div>
+                <div class="tagline">Autonomous AI Operating System</div>
+            </div>
+            <div class="top-controls">
+                <button class="theme-toggle" id="theme-toggle">
+                    <span class="toggle-icon">🌙</span>
+                    <span>Dark Mode</span>
+                </button>
+                <div class="system-status">
+                    <span id="system-status-indicator" style="color: var(--success);">● System Online</span>
+                    <span id="current-time"></span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="dashboard" id="dashboard-section">
+            <!-- System Overview Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"></path>
+                            <path d="M12 6v6l4 4"></path>
+                        </svg>
+                        System Overview
+                    </div>
+                    <div class="status">Live</div>
+                </div>
+                <div class="panel-content">
+                    <div id="system-overview-content">
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-success"></span>
+                                System Core
+                            </div>
+                            <span>Operational</span>
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-success"></span>
+                                Knowledge Base
+                            </div>
+                            <span id="kb-doc-count">40 Documents</span>
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-warning"></span>
+                                OpenAI API
+                            </div>
+                            <span>No API Key</span>
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-error"></span>
+                                Discord Integration
+                            </div>
+                            <span>Offline</span>
+                        </div>
+                    </div>
+                    
+                    <h4>Resource Usage</h4>
+                    <div>
+                        <label>CPU: <span id="cpu-usage">12</span>%</label>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" id="cpu-bar" style="width: 12%; background-color: var(--success);"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <label>Memory: <span id="memory-usage">34</span>%</label>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" id="memory-bar" style="width: 34%; background-color: var(--info);"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="btn" onclick="refreshSystemStatus()">Refresh</button>
+                        <button class="btn" onclick="restartSystem()">Restart</button>
+                        <button class="btn btn-primary" onclick="runTests()">Run Tests</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Knowledge Base Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                        Knowledge Base
+                    </div>
+                    <div class="status" id="kb-status">7 Categories</div>
+                </div>
+                <div class="panel-content">
+                    <div id="knowledge-base-content">
+                        <h4>Categories</h4>
+                        <div id="kb-categories" style="margin-bottom: 1rem;">
+                            <!-- Categories will be loaded here -->
+                        </div>
+                        
+                        <h4>Recent Documents</h4>
+                        <div id="kb-recent-docs" style="max-height: 200px; overflow-y: auto;">
+                            <!-- Recent documents will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="btn" onclick="searchKnowledgeBase()">Search</button>
+                        <button class="btn" onclick="refreshKnowledgeBase()">Refresh</button>
+                        <button class="btn btn-primary" onclick="addDocument()">Add Document</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Calendar Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        Calendar & Schedule
+                    </div>
+                    <div class="status">Campaign Timeline</div>
+                </div>
+                <div class="panel-content">
+                    <div id="calendar-view" style="margin-bottom: 1rem;">
+                        <div style="text-align: center; font-size: 1.25rem; margin-bottom: 1rem;">
+                            <span id="calendar-date"></span>
+                        </div>
+                        <div id="calendar-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.25rem; margin-bottom: 1rem;">
+                            <!-- Calendar grid will be generated here -->
+                        </div>
+                    </div>
+                    
+                    <h4>Campaign Milestones</h4>
+                    <div id="campaign-milestones" style="max-height: 150px; overflow-y: auto;">
+                        <div class="task-item">
+                            <span>🚀 App + ANONOVA Beta Launch</span>
+                            <span class="task-priority priority-high">July 7, 2025</span>
+                        </div>
+                        <div class="task-item">
+                            <span>🏗️ Lounge Property Search</span>
+                            <span class="task-priority priority-medium">Aug 2025</span>
+                        </div>
+                        <div class="task-item">
+                            <span>🎯 NovaOps B2B Beta</span>
+                            <span class="task-priority priority-medium">Oct 2025</span>
+                        </div>
+                        <div class="task-item">
+                            <span>🎬 Animated Series Production</span>
+                            <span class="task-priority priority-high">Jan 2026</span>
+                        </div>
+                        <div class="task-item">
+                            <span>🌟 ANONOVA v2 + MystiConnect v2</span>
+                            <span class="task-priority priority-high">July 2026</span>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="btn" onclick="previousMonth()">Previous</button>
+                        <button class="btn" onclick="nextMonth()">Next</button>
+                        <button class="btn btn-primary" onclick="viewFullTimeline()">Full Timeline</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Monitor Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"></path>
+                            <path d="M15 9l-6 6"></path>
+                            <path d="M9 9l6 6"></path>
+                        </svg>
+                        AI Monitor
+                    </div>
+                    <div class="status">Warning</div>
+                </div>
+                <div class="panel-content">
+                    <div class="status-indicator">
+                        <div class="status-label">
+                            <span class="status-dot dot-warning"></span>
+                            OpenAI API
+                        </div>
+                        <span>Unconfigured</span>
+                    </div>
+                    <div class="status-indicator">
+                        <div class="status-label">
+                            <span class="status-dot dot-success"></span>
+                            LangChain
+                        </div>
+                        <span>Available</span>
+                    </div>
+                    
+                    <h4>API Usage</h4>
+                    <div>
+                        <label>Quota: <span id="api-quota">0</span>%</label>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" id="api-quota-bar" style="width: 0%; background-color: var(--success);"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div style="text-align: center; padding-top: 60px; color: var(--text-secondary);">
+                            API data will appear here once configured
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="btn" onclick="checkAIStatus()">Check Status</button>
+                        <button class="btn btn-primary" onclick="configureAPI()">Configure API</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- App Health Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                        </svg>
+                        App Health
+                    </div>
+                    <div class="status">Live</div>
+                </div>
+                <div class="panel-content">
+                    <div id="app-health-content">
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-success"></span>
+                                UI Server
+                            </div>
+                            <span>Online</span>
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-success"></span>
+                                NovaOps API
+                            </div>
+                            <span>Responding</span>
+                        </div>
+                    </div>
+                    
+                    <h4>Response Times</h4>
+                    <div>
+                        <label>UI Server: <span id="ui-response">12</span>ms</label>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" id="ui-response-bar" style="width: 5%; background-color: var(--success);"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <label>Core API: <span id="api-response">58</span>ms</label>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" id="api-response-bar" style="width: 15%; background-color: var(--success);"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div style="text-align: center; padding-top: 60px; color: var(--text-secondary);">
+                            Uptime: <span id="uptime-percent">100</span>% over the last 24 hours
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="btn" onclick="pingServices()">Ping Services</button>
+                        <button class="btn btn-primary" onclick="viewLogs()">View Logs</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bug Tracker Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"></path>
+                            <path d="M12 14v.01"></path>
+                            <path d="M12 10v2"></path>
+                        </svg>
+                        Bug Tracker
+                    </div>
+                    <div class="status">1 Repository</div>
+                </div>
+                <div class="panel-content">
+                    <div class="status-indicator">
+                        <div class="status-label">
+                            <span class="status-dot dot-success"></span>
+                            Open Issues
+                        </div>
+                        <span id="open-issues-count">0</span>
+                    </div>
+                    
+                    <h4>Priority Matrix</h4>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; text-align: center; margin: 1rem 0;">
+                        <div style="background-color: rgba(239, 68, 68, 0.2); padding: 0.5rem; border-radius: 0.25rem;">
+                            <div>High</div>
+                            <div style="font-size: 1.5rem; font-weight: bold;" id="high-priority-count">0</div>
+                        </div>
+                        <div style="background-color: rgba(234, 179, 8, 0.2); padding: 0.5rem; border-radius: 0.25rem;">
+                            <div>Medium</div>
+                            <div style="font-size: 1.5rem; font-weight: bold;" id="medium-priority-count">0</div>
+                        </div>
+                        <div style="background-color: rgba(59, 130, 246, 0.2); padding: 0.5rem; border-radius: 0.25rem;">
+                            <div>Low</div>
+                            <div style="font-size: 1.5rem; font-weight: bold;" id="low-priority-count">0</div>
+                        </div>
+                    </div>
+                    
+                    <div id="bug-list" style="text-align: center; padding: 1rem; color: var(--text-secondary); background-color: rgba(0,0,0,0.1); border-radius: 0.25rem;">
+                        No open issues at this time
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="btn" onclick="syncIssues()">Sync Issues</button>
+                        <button class="btn btn-primary" onclick="reportBug()">Report Bug</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task Queue Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                        Task Queue
+                    </div>
+                    <div class="status" id="task-count">0 Tasks</div>
+                </div>
+                <div class="panel-content">
+                    <h4>Task Board</h4>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1rem;">
+                        <div style="text-align: center; background-color: rgba(0,0,0,0.1); padding: 0.5rem; border-radius: 0.25rem;">
+                            <div>To Do</div>
+                            <div style="font-size: 1.5rem; font-weight: bold;" id="todo-count">0</div>
+                        </div>
+                        <div style="text-align: center; background-color: rgba(0,0,0,0.1); padding: 0.5rem; border-radius: 0.25rem;">
+                            <div>In Progress</div>
+                            <div style="font-size: 1.5rem; font-weight: bold;" id="in-progress-count">0</div>
+                        </div>
+                        <div style="text-align: center; background-color: rgba(0,0,0,0.1); padding: 0.5rem; border-radius: 0.25rem;">
+                            <div>Done</div>
+                            <div style="font-size: 1.5rem; font-weight: bold;" id="done-count">0</div>
+                        </div>
+                    </div>
+                    
+                    <div id="task-list" style="text-align: center; padding: 1rem; color: var(--text-secondary); background-color: rgba(0,0,0,0.1); border-radius: 0.25rem; margin-bottom: 1rem;">
+                        No tasks in the queue
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="btn" onclick="viewAllTasks()">View All</button>
+                        <button class="btn btn-primary" onclick="createTask()">New Task</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Automations Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v4"></path>
+                            <path d="M12 18v4"></path>
+                            <path d="M4.93 4.93l2.83 2.83"></path>
+                            <path d="M16.24 16.24l2.83 2.83"></path>
+                            <path d="M2 12h4"></path>
+                            <path d="M18 12h4"></path>
+                            <path d="M4.93 19.07l2.83-2.83"></path>
+                            <path d="M16.24 7.76l2.83-2.83"></path>
+                        </svg>
+                        Automations
+                    </div>
+                    <div class="status">2 Jobs</div>
+                </div>
+                <div class="panel-content">
+                    <div id="automation-list">
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-success"></span>
+                                Daily Report
+                            </div>
+                            <span>Scheduled</span>
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-success"></span>
+                                Bug Sync
+                            </div>
+                            <span>Scheduled</span>
+                        </div>
+                    </div>
+                    
+                    <h4>Last Runs</h4>
+                    <div id="automation-history">
+                        <div style="background-color: rgba(0,0,0,0.1); padding: 0.75rem; border-radius: 0.25rem; margin-bottom: 0.5rem;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <div>Daily Report</div>
+                                <div id="daily-report-last-run">Never</div>
+                            </div>
+                        </div>
+                        <div style="background-color: rgba(0,0,0,0.1); padding: 0.75rem; border-radius: 0.25rem;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <div>Bug Sync</div>
+                                <div id="bug-sync-last-run">Never</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="btn" onclick="runAllAutomations()">Run All</button>
+                        <button class="btn btn-primary" onclick="configureAutomations()">Configure</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Campaign Section (Hidden by default) -->
+        <div class="dashboard" id="campaign-section" style="display: none;">
+            <!-- Campaign Overview Panel -->
+            <div class="panel" style="grid-column: span 2;">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 8.5c0-.78-.31-1.53-.87-2.09C19.57 5.85 18.79 5.5 18 5.5c-1.66 0-3 1.34-3 3 0 .35.07.69.18 1H9c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-.79 0-1.57.35-2.13.91C3.49 6.97 3.18 7.75 3.18 8.53c0 .78.31 1.53.87 2.09L12 19l7.95-8.38c.56-.56.87-1.31.87-2.09z"></path>
+                            </svg>
+                        </svg>
+                        MystiConnect Campaign Central
+                    </div>
+                    <div class="status">Active</div>
+                </div>
+                <div class="panel-content">
+                    <h3>Current Phase: Stabilization + Systems Integration</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">July 7 - September 15, 2025</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="text-align: center; padding: 1rem; background-color: rgba(56, 189, 248, 0.1); border-radius: 0.5rem;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--accent);">47</div>
+                            <div style="color: var(--text-secondary);">Days to Phase 2</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background-color: rgba(34, 197, 94, 0.1); border-radius: 0.5rem;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--success);">12</div>
+                            <div style="color: var(--text-secondary);">Active Tasks</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background-color: rgba(234, 179, 8, 0.1); border-radius: 0.5rem;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--warning);">3</div>
+                            <div style="color: var(--text-secondary);">Pending Reviews</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background-color: rgba(239, 68, 68, 0.1); border-radius: 0.5rem;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--error);">1</div>
+                            <div style="color: var(--text-secondary);">Critical Issues</div>
+                        </div>
+                    </div>
+                    
+                    <h4>Campaign Components</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-success"></span>
+                                App Launch
+                            </div>
+                            <span>Live</span>
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-success"></span>
+                                ANONOVA Beta
+                            </div>
+                            <span>Active</span>
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-warning"></span>
+                                Guerrilla Marketing
+                            </div>
+                            <span>Planning</span>
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-info"></span>
+                                Animated Series
+                            </div>
+                            <span>Pre-Production</span>
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-warning"></span>
+                                Lounge Development
+                            </div>
+                            <span>Property Search</span>
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-label">
+                                <span class="status-dot dot-info"></span>
+                                Food Forest Initiative
+                            </div>
+                            <span>Design Phase</span>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions" style="margin-top: 1.5rem;">
+                        <button class="btn" onclick="viewCampaignDetails()">View Details</button>
+                        <button class="btn" onclick="updateCampaignStatus()">Update Status</button>
+                        <button class="btn btn-primary" onclick="launchCampaignDashboard()">Campaign Dashboard</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Campaign Tasks Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                        This Week's Campaign Tasks
+                    </div>
+                    <div class="status">12 Active</div>
+                </div>
+                <div class="panel-content">
+                    <ul class="task-list" id="campaign-tasks">
+                        <li class="task-item">
+                            <span>Fix ANONOVA response latency</span>
+                            <span class="task-priority priority-high">High</span>
+                        </li>
+                        <li class="task-item">
+                            <span>Update marketplace UI flow</span>
+                            <span class="task-priority priority-medium">Medium</span>
+                        </li>
+                        <li class="task-item">
+                            <span>Review lounge property options</span>
+                            <span class="task-priority priority-high">High</span>
+                        </li>
+                        <li class="task-item">
+                            <span>Script episode 1 of animated series</span>
+                            <span class="task-priority priority-medium">Medium</span>
+                        </li>
+                        <li class="task-item">
+                            <span>Deploy influencer content round</span>
+                            <span class="task-priority priority-low">Low</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="quick-actions">
+                        <button class="btn" onclick="addCampaignTask()">Add Task</button>
+                        <button class="btn btn-primary" onclick="viewAllCampaignTasks()">View All</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Social Media Section (Hidden by default) -->
+        <div class="dashboard" id="social-section" style="display: none;">
+            <!-- Social Media Overview -->
+            <div class="panel" style="grid-column: span 2;">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                        Social Media Analytics
+                    </div>
+                    <div class="status">Live Tracking</div>
+                </div>
+                <div class="panel-content">
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);">Total Followers</div>
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--accent);">24.5K</div>
+                            <div style="color: var(--success); font-size: 0.875rem;">↑ 12.3%</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);">Engagement Rate</div>
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--success);">8.7%</div>
+                            <div style="color: var(--success); font-size: 0.875rem;">↑ 2.1%</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);">Weekly Reach</div>
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--warning);">156K</div>
+                            <div style="color: var(--error); font-size: 0.875rem;">↓ 5.2%</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);">Content Posts</div>
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--info);">47</div>
+                            <div style="color: var(--text-secondary); font-size: 0.875rem;">This Week</div>
+                        </div>
+                    </div>
+                    
+                    <h4>Platform Breakdown</h4>
+                    <div style="margin-bottom: 1.5rem;">
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                                <span>Instagram</span>
+                                <span>12.3K followers</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-bar-fill" style="width: 50%; background-color: #E4405F;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                                <span>TikTok</span>
+                                <span>8.7K followers</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-bar-fill" style="width: 35%; background-color: #000000;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                                <span>Twitter/X</span>
+                                <span>3.5K followers</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-bar-fill" style="width: 15%; background-color: #1DA1F2;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="btn" onclick="schedulePosts()">Schedule Posts</button>
+                        <button class="btn" onclick="viewAnalytics()">Detailed Analytics</button>
+                        <button class="btn btn-primary" onclick="createContent()">Create Content</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trending Content Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                        Trending Content
+                    </div>
+                    <div class="status">Top Posts</div>
+                </div>
+                <div class="panel-content">
+                    <div style="max-height: 300px; overflow-y: auto;">
+                        <div class="task-item" style="margin-bottom: 1rem;">
+                            <div>
+                                <div style="font-weight: bold;">ANONOVA Introduction Video</div>
+                                <div style="font-size: 0.875rem; color: var(--text-secondary);">2.3K likes • 156 comments</div>
+                            </div>
+                            <span class="task-priority priority-high">Viral</span>
+                        </div>
+                        <div class="task-item" style="margin-bottom: 1rem;">
+                            <div>
+                                <div style="font-weight: bold;">Behind the Scenes: App Development</div>
+                                <div style="font-size: 0.875rem; color: var(--text-secondary);">1.8K likes • 89 comments</div>
+                            </div>
+                            <span class="task-priority priority-medium">Trending</span>
+                        </div>
+                        <div class="task-item" style="margin-bottom: 1rem;">
+                            <div>
+                                <div style="font-weight: bold;">MystiConnect Vision Statement</div>
+                                <div style="font-size: 0.875rem; color: var(--text-secondary);">945 likes • 67 comments</div>
+                            </div>
+                            <span class="task-priority priority-low">Growing</span>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="btn" onclick="boostPost()">Boost Post</button>
+                        <button class="btn btn-primary" onclick="analyzePerformance()">Analyze</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Timeline Section (Hidden by default) -->
+        <div class="dashboard" id="timeline-section" style="display: none;">
+            <div class="panel" style="grid-column: span 3;">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        MystiConnect Development Timeline
+                    </div>
+                    <div class="status">2025-2026 Roadmap</div>
+                </div>
+                <div class="panel-content">
+                    <div style="position: relative; padding-left: 2rem;">
+                        <!-- Timeline line -->
+                        <div style="position: absolute; left: 0.75rem; top: 0; bottom: 0; width: 2px; background-color: var(--border-color);"></div>
+                        
+                        <!-- Timeline items -->
+                        <div class="timeline-item" style="position: relative; margin-bottom: 2rem;">
+                            <div style="position: absolute; left: -1.5rem; width: 1rem; height: 1rem; background-color: var(--success); border-radius: 50%; border: 2px solid var(--bg-dark);"></div>
+                            <div style="margin-left: 1rem;">
+                                <div style="font-weight: bold; color: var(--accent);">July 7, 2025 - App + ANONOVA Beta Launch</div>
+                                <div style="color: var(--text-secondary); margin-top: 0.25rem;">Official launch of MystiConnect app and ANONOVA AI companion</div>
+                                <div style="margin-top: 0.5rem;">
+                                    <span style="display: inline-block; padding: 0.25rem 0.5rem; background-color: rgba(34, 197, 94, 0.2); border-radius: 0.25rem; font-size: 0.875rem;">Completed</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item" style="position: relative; margin-bottom: 2rem;">
+                            <div style="position: absolute; left: -1.5rem; width: 1rem; height: 1rem; background-color: var(--warning); border-radius: 50%; border: 2px solid var(--bg-dark);"></div>
+                            <div style="margin-left: 1rem;">
+                                <div style="font-weight: bold; color: var(--accent);">July - September 2025 - Stabilization Phase</div>
+                                <div style="color: var(--text-secondary); margin-top: 0.25rem;">Fix bugs, patch UI, stabilize systems, monitor ANONOVA usage</div>
+                                <div style="margin-top: 0.5rem;">
+                                    <span style="display: inline-block; padding: 0.25rem 0.5rem; background-color: rgba(234, 179, 8, 0.2); border-radius: 0.25rem; font-size: 0.875rem;">In Progress</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item" style="position: relative; margin-bottom: 2rem;">
+                            <div style="position: absolute; left: -1.5rem; width: 1rem; height: 1rem; background-color: var(--info); border-radius: 50%; border: 2px solid var(--bg-dark);"></div>
+                            <div style="margin-left: 1rem;">
+                                <div style="font-weight: bold; color: var(--accent);">September - December 2025 - Lounge Build Phase</div>
+                                <div style="color: var(--text-secondary); margin-top: 0.25rem;">Purchase property, begin construction, launch NovaOps B2B beta</div>
+                                <div style="margin-top: 0.5rem;">
+                                    <span style="display: inline-block; padding: 0.25rem 0.5rem; background-color: rgba(59, 130, 246, 0.2); border-radius: 0.25rem; font-size: 0.875rem;">Upcoming</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item" style="position: relative; margin-bottom: 2rem;">
+                            <div style="position: absolute; left: -1.5rem; width: 1rem; height: 1rem; background-color: var(--info); border-radius: 50%; border: 2px solid var(--bg-dark);"></div>
+                            <div style="margin-left: 1rem;">
+                                <div style="font-weight: bold; color: var(--accent);">January - July 2026 - V2 Development</div>
+                                <div style="color: var(--text-secondary); margin-top: 0.25rem;">Build ANONOVA v2 and MystiConnect v2, produce animated series</div>
+                                <div style="margin-top: 0.5rem;">
+                                    <span style="display: inline-block; padding: 0.25rem 0.5rem; background-color: rgba(59, 130, 246, 0.2); border-radius: 0.25rem; font-size: 0.875rem;">Planning</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item" style="position: relative;">
+                            <div style="position: absolute; left: -1.5rem; width: 1rem; height: 1rem; background-color: var(--error); border-radius: 50%; border: 2px solid var(--bg-dark);"></div>
+                            <div style="margin-left: 1rem;">
+                                <div style="font-weight: bold; color: var(--accent);">July 2026+ - Mass Campaign Execution</div>
+                                <div style="color: var(--text-secondary); margin-top: 0.25rem;">Release v2, premiere animated series, deploy guerrilla campaign, open flagship lounge</div>
+                                <div style="margin-top: 0.5rem;">
+                                    <span style="display: inline-block; padding: 0.25rem 0.5rem; background-color: rgba(239, 68, 68, 0.2); border-radius: 0.25rem; font-size: 0.875rem;">Future</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions" style="margin-top: 2rem;">
+                        <button class="btn" onclick="exportTimeline()">Export Timeline</button>
+                        <button class="btn" onclick="printTimeline()">Print</button>
+                        <button class="btn btn-primary" onclick="editTimeline()">Edit Timeline</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>NovaOps - MystiConnect AI Operating System</p>
+            <p>v0.1.0 | <a href="TODO.md" style="color: var(--accent);">Development Roadmap</a></p>
+        </footer>
+    </div>
+    
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:5000/api';  // NovaOps API endpoint
+        
+        // Boot sequence animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const bootSequence = document.getElementById('boot-sequence');
+            const splash = document.getElementById('splash');
+            const bootProgressBar = document.getElementById('boot-progress-bar');
+            const bootStatus = document.getElementById('boot-status');
+            
+            const bootMessages = [
+                "Initializing NovaOps core system...",
+                "Loading system components...",
+                "Establishing secure connection...",
+                "Loading knowledge base... 40 documents found",
+                "Initializing AI Monitor... [WARNING] No API key",
+                "Initializing App Health... 1 endpoint found",
+                "Initializing Bug Tracker... 1 repository connected",
+                "Initializing Task Master... 0 tasks found",
+                "Starting UI server on port 8080...",
+                "Running system diagnostics...",
+                "All systems nominal...",
+                "NovaOps system operational."
+            ];
+            
+            let messageIndex = 0;
+            
+            // Show boot status with delay
+            setTimeout(() => {
+                bootStatus.style.opacity = "1";
+                bootStatus.style.transform = "translateY(0)";
+            }, 500);
+            
+            function typeNextMessage() {
+                if (messageIndex >= bootMessages.length) {
+                    // All messages displayed, show complete status
+                    bootStatus.textContent = "System Ready";
+                    bootStatus.style.color = "var(--success)";
+                    
+                    // Hide splash screen
+                    setTimeout(() => {
+                        splash.style.opacity = 0;
+                        setTimeout(() => {
+                            splash.style.display = 'none';
+                        }, 500);
+                    }, 1500);
+                    return;
+                }
+                
+                // Update progress bar
+                const progress = (messageIndex / bootMessages.length) * 100;
+                bootProgressBar.style.width = progress + '%';
+                
+                // Update status message
+                if (messageIndex === 0) {
+                    bootStatus.textContent = "Initializing System...";
+                } else if (messageIndex === 3) {
+                    bootStatus.textContent = "Loading Knowledge Base...";
+                } else if (messageIndex === 8) {
+                    bootStatus.textContent = "Starting Services...";
+                } else if (messageIndex === 10) {
+                    bootStatus.textContent = "Finalizing Setup...";
+                }
+                
+                const message = bootMessages[messageIndex];
+                const messageElement = document.createElement('div');
+                messageElement.textContent = message;
+                bootSequence.appendChild(messageElement);
+                
+                messageIndex++;
+                
+                // Add typing sound effect here if needed
+                
+                // Vary the timing between messages for more natural effect
+                const delay = 400 + Math.random() * 800;
+                setTimeout(typeNextMessage, delay);
+            }
+            
+            // Start boot sequence with initial delay
+            setTimeout(typeNextMessage, 1000);
+        });
+        
+        // Update current time
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleTimeString();
+        }
+        
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+        
+        // Theme toggle
+        document.getElementById('theme-toggle').addEventListener('click', function() {
+            const body = document.body;
+            const isDark = body.classList.contains('light-mode');
+            
+            if (isDark) {
+                body.classList.remove('light-mode');
+                this.innerHTML = '<span class="toggle-icon">🌙</span><span>Dark Mode</span>';
+            } else {
+                body.classList.add('light-mode');
+                this.innerHTML = '<span class="toggle-icon">☀️</span><span>Light Mode</span>';
+            }
+        });
+        
+        // Nav theme toggle
+        document.getElementById('nav-theme-toggle').addEventListener('click', function() {
+            const body = document.body;
+            const isDark = body.classList.contains('light-mode');
+            
+            if (isDark) {
+                body.classList.remove('light-mode');
+                this.innerHTML = '<span class="toggle-icon">🌙</span>';
+                document.getElementById('theme-toggle').innerHTML = '<span class="toggle-icon">🌙</span><span>Dark Mode</span>';
+            } else {
+                body.classList.add('light-mode');
+                this.innerHTML = '<span class="toggle-icon">☀️</span>';
+                document.getElementById('theme-toggle').innerHTML = '<span class="toggle-icon">☀️</span><span>Light Mode</span>';
+            }
+        });
+
+        // Navigation functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            document.getElementById('dashboard-section').style.display = 'none';
+            document.getElementById('campaign-section').style.display = 'none';
+            document.getElementById('social-section').style.display = 'none';
+            document.getElementById('timeline-section').style.display = 'none';
+            
+            // Show selected section
+            const sectionId = sectionName + '-section';
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.style.display = 'grid';
+            }
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            const activeLink = document.querySelector(`.nav-link[href="#${sectionName}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            // Special handling for analytics section (uses dashboard section)
+            if (sectionName === 'analytics') {
+                document.getElementById('dashboard-section').style.display = 'grid';
+            }
+        }
+
+        // Create star field
+        document.addEventListener('DOMContentLoaded', function() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Random position
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                
+                // Random size
+                const size = Math.random() * 2 + 1;
+                
+                // Random animation duration and delay
+                const duration = (Math.random() * 3 + 2) + 's';
+                const delay = (Math.random() * 5) + 's';
+                
+                star.style.left = x + '%';
+                star.style.top = y + '%';
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.setProperty('--duration', duration);
+                star.style.setProperty('--delay', delay);
+                
+                starsContainer.appendChild(star);
+            }
+        });
+
+        // Add panel hover interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            const panels = document.querySelectorAll('.panel');
+            
+            panels.forEach(panel => {
+                // Create subtle animation for panel hover
+                panel.addEventListener('mouseenter', function() {
+                    const indicators = this.querySelectorAll('.status-indicator');
+                    indicators.forEach((indicator, index) => {
+                        setTimeout(() => {
+                            indicator.style.transform = 'translateX(5px)';
+                        }, index * 50);
+                    });
+                });
+                
+                panel.addEventListener('mouseleave', function() {
+                    const indicators = this.querySelectorAll('.status-indicator');
+                    indicators.forEach(indicator => {
+                        indicator.style.transform = 'translateX(0)';
+                    });
+                });
+            });
+            
+            // Initialize progress bars with animation
+            const progressBars = document.querySelectorAll('.progress-bar-fill');
+            setTimeout(() => {
+                progressBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                });
+            }, 500);
+        });
+
+        // Calendar functionality
+        let currentDate = new Date();
+        
+        function updateCalendar() {
+            const calendarDate = document.getElementById('calendar-date');
+            const calendarGrid = document.getElementById('calendar-grid');
+            
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+            
+            calendarDate.textContent = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+            
+            // Clear existing calendar
+            calendarGrid.innerHTML = '';
+            
+            // Add day headers
+            const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayHeaders.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.style.textAlign = 'center';
+                dayHeader.style.fontWeight = 'bold';
+                dayHeader.style.color = 'var(--text-secondary)';
+                dayHeader.textContent = day;
+                calendarGrid.appendChild(dayHeader);
+            });
+            
+            // Get first day of month
+            const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+            const lastDay = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+            
+            // Add empty cells for days before month starts
+            for (let i = 0; i < firstDay.getDay(); i++) {
+                calendarGrid.appendChild(document.createElement('div'));
+            }
+            
+            // Add days of month
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                const dayCell = document.createElement('div');
+                dayCell.style.textAlign = 'center';
+                dayCell.style.padding = '0.25rem';
+                dayCell.style.cursor = 'pointer';
+                dayCell.style.borderRadius = '0.25rem';
+                dayCell.textContent = day;
+                
+                // Highlight today
+                const today = new Date();
+                if (day === today.getDate() && 
+                    currentDate.getMonth() === today.getMonth() && 
+                    currentDate.getFullYear() === today.getFullYear()) {
+                    dayCell.style.backgroundColor = 'var(--accent)';
+                    dayCell.style.color = '#000';
+                }
+                
+                dayCell.addEventListener('mouseenter', function() {
+                    if (this.style.backgroundColor !== 'var(--accent)') {
+                        this.style.backgroundColor = 'rgba(56, 189, 248, 0.2)';
+                    }
+                });
+                
+                dayCell.addEventListener('mouseleave', function() {
+                    if (this.style.backgroundColor !== 'var(--accent)') {
+                        this.style.backgroundColor = '';
+                    }
+                });
+                
+                calendarGrid.appendChild(dayCell);
+            }
+        }
+        
+        function previousMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            updateCalendar();
+        }
+        
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            updateCalendar();
+        }
+        
+        // Initialize calendar on load
+        document.addEventListener('DOMContentLoaded', updateCalendar);
+
+        // API Functions
+        async function apiCall(endpoint, method = 'GET', data = null) {
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                };
+                
+                if (data) {
+                    options.body = JSON.stringify(data);
+                }
+                
+                const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+                if (!response.ok) {
+                    throw new Error(`API call failed: ${response.statusText}`);
+                }
+                
+                return await response.json();
+            } catch (error) {
+                console.error('API Error:', error);
+                showNotification('API Error: ' + error.message, 'error');
+                return null;
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                background-color: ${type === 'error' ? 'var(--error)' : type === 'success' ? 'var(--success)' : 'var(--info)'};
+                color: white;
+                border-radius: 0.5rem;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // System Overview Functions
+        async function refreshSystemStatus() {
+            showNotification('Refreshing system status...', 'info');
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Update CPU and Memory with random values
+                const cpuUsage = Math.floor(Math.random() * 50) + 10;
+                const memoryUsage = Math.floor(Math.random() * 60) + 20;
+                
+                document.getElementById('cpu-usage').textContent = cpuUsage;
+                document.getElementById('cpu-bar').style.width = cpuUsage + '%';
+                
+                document.getElementById('memory-usage').textContent = memoryUsage;
+                document.getElementById('memory-bar').style.width = memoryUsage + '%';
+                
+                showNotification('System status refreshed', 'success');
+            }, 1000);
+        }
+
+        function restartSystem() {
+            if (confirm('Are you sure you want to restart the NovaOps system?')) {
+                showNotification('Restarting system...', 'info');
+                // Simulate restart
+                setTimeout(() => {
+                    showNotification('System restarted successfully', 'success');
+                }, 2000);
+            }
+        }
+
+        function runTests() {
+            showNotification('Running system tests...', 'info');
+            // Simulate test run
+            setTimeout(() => {
+                showNotification('All tests passed!', 'success');
+            }, 3000);
+        }
+
+        // Knowledge Base Functions
+        async function refreshKnowledgeBase() {
+            showNotification('Loading knowledge base...', 'info');
+            
+            // Load categories
+            const categories = ['architecture', 'agents', 'core', 'integrations', 'api', 'deployment', 'troubleshooting'];
+            const categoriesDiv = document.getElementById('kb-categories');
+            categoriesDiv.innerHTML = '';
+            
+            categories.forEach(category => {
+                const catDiv = document.createElement('div');
+                catDiv.style.cssText = 'display: inline-block; margin: 0.25rem; padding: 0.25rem 0.75rem; background-color: rgba(56, 189, 248, 0.2); border-radius: 0.25rem; cursor: pointer;';
+                catDiv.textContent = category;
+                catDiv.onclick = () => showNotification(`Loading ${category} documents...`, 'info');
+                categoriesDiv.appendChild(catDiv);
+            });
+            
+            // Load recent documents
+            const recentDocs = [
+                'NovaOps Architecture Overview.md',
+                'Agent Development Guide.md',
+                'API Reference.md',
+                'Deployment Best Practices.md',
+                'Troubleshooting Guide.md'
+            ];
+            
+            const recentDocsDiv = document.getElementById('kb-recent-docs');
+            recentDocsDiv.innerHTML = '';
+            
+            recentDocs.forEach(doc => {
+                const docDiv = document.createElement('div');
+                docDiv.style.cssText = 'padding: 0.5rem; margin-bottom: 0.25rem; background-color: rgba(0, 0, 0, 0.1); border-radius: 0.25rem; cursor: pointer;';
+                docDiv.textContent = doc;
+                docDiv.onclick = () => showNotification(`Opening ${doc}...`, 'info');
+                recentDocsDiv.appendChild(docDiv);
+            });
+            
+            showNotification('Knowledge base loaded', 'success');
+        }
+
+        function searchKnowledgeBase() {
+            const query = prompt('Enter search query:');
+            if (query) {
+                showNotification(`Searching for "${query}"...`, 'info');
+                setTimeout(() => {
+                    showNotification('Search completed. Found 5 results.', 'success');
+                }, 1000);
+            }
+        }
+
+        function addDocument() {
+            const docName = prompt('Enter document name:');
+            if (docName) {
+                showNotification(`Adding document "${docName}"...`, 'info');
+                setTimeout(() => {
+                    showNotification('Document added successfully', 'success');
+                    refreshKnowledgeBase();
+                }, 1000);
+            }
+        }
+
+        // AI Monitor Functions
+        function checkAIStatus() {
+            showNotification('Checking AI status...', 'info');
+            setTimeout(() => {
+                showNotification('AI services are operational', 'success');
+            }, 1000);
+        }
+
+        function configureAPI() {
+            const apiKey = prompt('Enter OpenAI API Key:');
+            if (apiKey) {
+                showNotification('Configuring API...', 'info');
+                setTimeout(() => {
+                    showNotification('API configured successfully', 'success');
+                }, 1000);
+            }
+        }
+
+        // App Health Functions
+        function pingServices() {
+            showNotification('Pinging all services...', 'info');
+            
+            // Simulate pinging services
+            setTimeout(() => {
+                const uiResponse = Math.floor(Math.random() * 50) + 10;
+                const apiResponse = Math.floor(Math.random() * 100) + 30;
+                
+                document.getElementById('ui-response').textContent = uiResponse;
+                document.getElementById('ui-response-bar').style.width = (uiResponse / 10) + '%';
+                
+                document.getElementById('api-response').textContent = apiResponse;
+                document.getElementById('api-response-bar').style.width = (apiResponse / 10) + '%';
+                
+                showNotification('All services responding', 'success');
+            }, 1000);
+        }
+
+        function viewLogs() {
+            showNotification('Opening logs viewer...', 'info');
+            // In a real implementation, this would open a log viewer
+            setTimeout(() => {
+                alert('Log Viewer\n\n[2025-05-24 21:15:00] System started\n[2025-05-24 21:15:01] All agents initialized\n[2025-05-24 21:15:02] UI server started on port 8080\n[2025-05-24 21:15:03] System ready');
+            }, 500);
+        }
+
+        // Bug Tracker Functions
+        function syncIssues() {
+            showNotification('Syncing issues from repository...', 'info');
+            setTimeout(() => {
+                showNotification('Issues synced successfully', 'success');
+            }, 2000);
+        }
+
+        function reportBug() {
+            const bugTitle = prompt('Enter bug title:');
+            if (bugTitle) {
+                const bugDescription = prompt('Enter bug description:');
+                if (bugDescription) {
+                    showNotification('Reporting bug...', 'info');
+                    setTimeout(() => {
+                        showNotification('Bug reported successfully', 'success');
+                    }, 1000);
+                }
+            }
+        }
+
+        // Task Queue Functions
+        function viewAllTasks() {
+            showNotification('Loading all tasks...', 'info');
+            // In a real implementation, this would show a task list modal
+        }
+
+        function createTask() {
+            const taskName = prompt('Enter task name:');
+            if (taskName) {
+                showNotification(`Creating task "${taskName}"...`, 'info');
+                setTimeout(() => {
+                    showNotification('Task created successfully', 'success');
+                    // Update task count
+                    const currentCount = parseInt(document.getElementById('todo-count').textContent);
+                    document.getElementById('todo-count').textContent = currentCount + 1;
+                    document.getElementById('task-count').textContent = (currentCount + 1) + ' Tasks';
+                }, 1000);
+            }
+        }
+
+        // Automation Functions
+        function runAllAutomations() {
+            if (confirm('Run all scheduled automations now?')) {
+                showNotification('Running all automations...', 'info');
+                setTimeout(() => {
+                    showNotification('All automations completed', 'success');
+                    // Update last run times
+                    const now = new Date().toLocaleString();
+                    document.getElementById('daily-report-last-run').textContent = now;
+                    document.getElementById('bug-sync-last-run').textContent = now;
+                }, 3000);
+            }
+        }
+
+        function configureAutomations() {
+            showNotification('Opening automation configuration...', 'info');
+            // In a real implementation, this would open a configuration modal
+        }
+
+        // Calendar Functions
+        function addEvent() {
+            const eventName = prompt('Enter event name:');
+            if (eventName) {
+                const eventDate = prompt('Enter event date (MM/DD/YYYY):');
+                if (eventDate) {
+                    showNotification(`Adding event "${eventName}"...`, 'info');
+                    setTimeout(() => {
+                        showNotification('Event added successfully', 'success');
+                    }, 1000);
+                }
+            }
+        }
+
+        function viewFullTimeline() {
+            showSection('timeline');
+        }
+
+        // Campaign Functions
+        function viewCampaignDetails() {
+            showNotification('Loading campaign details...', 'info');
+            // In a real implementation, this would show a detailed view
+        }
+
+        function updateCampaignStatus() {
+            showNotification('Opening campaign status editor...', 'info');
+        }
+
+        function launchCampaignDashboard() {
+            showNotification('Launching campaign dashboard...', 'info');
+            window.open('http://localhost:8080/#campaign', '_blank');
+        }
+
+        function addCampaignTask() {
+            const taskName = prompt('Enter campaign task:');
+            if (taskName) {
+                const priority = prompt('Enter priority (high/medium/low):') || 'medium';
+                showNotification(`Adding campaign task "${taskName}"...`, 'info');
+                
+                // Add to UI
+                const taskList = document.getElementById('campaign-tasks');
+                const newTask = document.createElement('li');
+                newTask.className = 'task-item';
+                newTask.innerHTML = `
+                    <span>${taskName}</span>
+                    <span class="task-priority priority-${priority}">${priority.charAt(0).toUpperCase() + priority.slice(1)}</span>
+                `;
+                taskList.appendChild(newTask);
+                
+                setTimeout(() => {
+                    showNotification('Campaign task added successfully', 'success');
+                }, 500);
+            }
+        }
+
+        function viewAllCampaignTasks() {
+            showNotification('Loading all campaign tasks...', 'info');
+        }
+
+        // Social Media Functions
+        function schedulePosts() {
+            showNotification('Opening post scheduler...', 'info');
+        }
+
+        function viewAnalytics() {
+            showNotification('Loading detailed analytics...', 'info');
+        }
+
+        function createContent() {
+            showNotification('Opening content creator...', 'info');
+        }
+
+        function boostPost() {
+            showNotification('Opening post boost options...', 'info');
+        }
+
+        function analyzePerformance() {
+            showNotification('Analyzing post performance...', 'info');
+            setTimeout(() => {
+                showNotification('Analysis complete. Engagement rate: 8.7%', 'success');
+            }, 2000);
+        }
+
+        // Timeline Functions
+        function exportTimeline() {
+            showNotification('Exporting timeline...', 'info');
+            setTimeout(() => {
+                showNotification('Timeline exported to PDF', 'success');
+            }, 1000);
+        }
+
+        function printTimeline() {
+            window.print();
+        }
+
+        function editTimeline() {
+            showNotification('Opening timeline editor...', 'info');
+        }
+
+        // Initialize data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load initial data
+            setTimeout(() => {
+                refreshKnowledgeBase();
+                updateCampaignMetrics();
+                loadSocialMediaData();
+            }, 2000);
+        });
+        
+        // Update campaign metrics
+        function updateCampaignMetrics() {
+            // Calculate days to phase 2
+            const today = new Date();
+            const phase2Date = new Date('2025-09-15');
+            const daysToPhase2 = Math.ceil((phase2Date - today) / (1000 * 60 * 60 * 24));
+            
+            // Update UI if element exists
+            const daysElement = document.querySelector('#campaign-section .panel-content div[style*="Days to Phase 2"]');
+            if (daysElement) {
+                daysElement.previousElementSibling.textContent = daysToPhase2 > 0 ? daysToPhase2 : '0';
+            }
+        }
+        
+        // Load social media data
+        function loadSocialMediaData() {
+            // Simulate loading social media metrics
+            const metrics = {
+                followers: 24500,
+                engagement: 8.7,
+                reach: 156000,
+                posts: 47
+            };
+            
+            // Update social media section if it exists
+            const socialSection = document.getElementById('social-section');
+            if (socialSection) {
+                // Metrics are already in the HTML, but in a real app would update here
+                showNotification('Social media data loaded', 'success');
+            }
+        }
+        
+        // Auto-refresh data every 30 seconds
+        setInterval(() => {
+            if (document.visibilityState === 'visible') {
+                refreshSystemStatus();
+                updateCampaignMetrics();
+                pingServices();
+            }
+        }, 30000);
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html> 

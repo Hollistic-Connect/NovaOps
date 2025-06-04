@@ -1,0 +1,274 @@
+[
+  {
+    "timestamp": "2025-06-02T13:34:50.910938",
+    "module": "brain_integration",
+    "action": "workflow_morning_briefing",
+    "category": "strategy",
+    "success": false,
+    "message": "Workflow failed: 'TeamMediator' object has no attribute 'detect_conflicts'"
+  },
+  {
+    "timestamp": "2025-06-02T13:34:50.911932",
+    "module": "brain_integration",
+    "action": "workflow_investor_outreach",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'investor_outreach' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:34:50.912933",
+    "module": "brain_integration",
+    "action": "workflow_team_wellness_check",
+    "category": "strategy",
+    "success": false,
+    "message": "Workflow failed: 'TeamMediator' object has no attribute 'detect_conflicts'"
+  },
+  {
+    "timestamp": "2025-06-02T13:34:50.913936",
+    "module": "brain_integration",
+    "action": "workflow_strategic_review",
+    "category": "strategy",
+    "success": false,
+    "message": "Workflow failed: 'WarRoom' object has no attribute 'calculate_ecosystem_health'"
+  },
+  {
+    "timestamp": "2025-06-02T13:34:50.914929",
+    "module": "brain_integration",
+    "action": "workflow_customer_onboarding",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'customer_onboarding' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:34:50.914929",
+    "module": "brain_integration",
+    "action": "workflow_crisis_response",
+    "category": "strategy",
+    "success": false,
+    "message": "Workflow failed: 'DiagnosticsEngine' object has no attribute 'check_system_health'"
+  },
+  {
+    "timestamp": "2025-06-02T13:45:25.324340",
+    "module": "brain_integration",
+    "action": "workflow_morning_briefing",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'morning_briefing' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:45:25.325340",
+    "module": "brain_integration",
+    "action": "workflow_investor_outreach",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'investor_outreach' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:45:25.325340",
+    "module": "brain_integration",
+    "action": "workflow_team_wellness_check",
+    "category": "strategy",
+    "success": false,
+    "message": "Workflow failed: '<' not supported between instances of 'EnergyLevel' and 'float'"
+  },
+  {
+    "timestamp": "2025-06-02T13:45:25.326341",
+    "module": "brain_integration",
+    "action": "workflow_strategic_review",
+    "category": "strategy",
+    "success": false,
+    "message": "Workflow failed: 'WarRoom' object has no attribute 'calculate_ecosystem_health'"
+  },
+  {
+    "timestamp": "2025-06-02T13:45:25.327343",
+    "module": "brain_integration",
+    "action": "workflow_customer_onboarding",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'customer_onboarding' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:45:25.328343",
+    "module": "brain_integration",
+    "action": "workflow_crisis_response",
+    "category": "strategy",
+    "success": false,
+    "message": "Workflow failed: 'HealthCheck' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2025-06-02T13:48:22.541376",
+    "module": "brain_integration",
+    "action": "workflow_morning_briefing",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'morning_briefing' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:48:22.542376",
+    "module": "brain_integration",
+    "action": "workflow_investor_outreach",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'investor_outreach' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:48:22.543376",
+    "module": "brain_integration",
+    "action": "workflow_team_wellness_check",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'team_wellness_check' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:48:22.566435",
+    "module": "brain_integration",
+    "action": "workflow_strategic_review",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'strategic_review' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:48:22.570434",
+    "module": "brain_integration",
+    "action": "workflow_customer_onboarding",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'customer_onboarding' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:48:22.571434",
+    "module": "brain_integration",
+    "action": "workflow_crisis_response",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'crisis_response' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:49:04.608157",
+    "module": "brain_integration",
+    "action": "workflow_morning_briefing",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'morning_briefing' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:49:04.610157",
+    "module": "brain_integration",
+    "action": "workflow_investor_outreach",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'investor_outreach' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:49:04.611159",
+    "module": "brain_integration",
+    "action": "workflow_team_wellness_check",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'team_wellness_check' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:49:04.612159",
+    "module": "brain_integration",
+    "action": "workflow_strategic_review",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'strategic_review' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:49:04.614159",
+    "module": "brain_integration",
+    "action": "workflow_customer_onboarding",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'customer_onboarding' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T13:49:04.614665",
+    "module": "brain_integration",
+    "action": "workflow_crisis_response",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'crisis_response' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T15:08:09.543778",
+    "module": "brain_integration",
+    "action": "generate_unified_status",
+    "category": "health",
+    "success": true,
+    "message": "System health: healthy"
+  },
+  {
+    "timestamp": "2025-06-02T16:01:39.492622",
+    "module": "brain_integration",
+    "action": "generate_unified_status",
+    "category": "health",
+    "success": true,
+    "message": "System health: healthy"
+  },
+  {
+    "timestamp": "2025-06-02T16:15:02.852433",
+    "module": "brain_integration",
+    "action": "generate_unified_status",
+    "category": "health",
+    "success": true,
+    "message": "System health: healthy"
+  },
+  {
+    "timestamp": "2025-06-02T16:15:02.878495",
+    "module": "brain_integration",
+    "action": "workflow_morning_briefing",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'morning_briefing' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T16:23:56.223980",
+    "module": "brain_integration",
+    "action": "generate_unified_status",
+    "category": "health",
+    "success": true,
+    "message": "System health: healthy"
+  },
+  {
+    "timestamp": "2025-06-02T16:23:56.243932",
+    "module": "brain_integration",
+    "action": "workflow_morning_briefing",
+    "category": "strategy",
+    "success": true,
+    "message": "Workflow 'morning_briefing' completed successfully"
+  },
+  {
+    "timestamp": "2025-06-02T22:40:44.901704",
+    "module": "brain_integration",
+    "action": "generate_unified_status",
+    "category": "health",
+    "success": true,
+    "message": "System health: healthy"
+  },
+  {
+    "timestamp": "2025-06-02T22:42:15.053583",
+    "module": "brain_integration",
+    "action": "generate_unified_status",
+    "category": "health",
+    "success": true,
+    "message": "System health: healthy"
+  },
+  {
+    "timestamp": "2025-06-02T22:43:40.091558",
+    "module": "brain_integration",
+    "action": "generate_unified_status",
+    "category": "health",
+    "success": true,
+    "message": "System health: healthy"
+  },
+  {
+    "timestamp": "2025-06-02T22:48:31.763393",
+    "module": "brain_integration",
+    "action": "generate_unified_status",
+    "category": "health",
+    "success": true,
+    "message": "System health: healthy"
+  }
+]

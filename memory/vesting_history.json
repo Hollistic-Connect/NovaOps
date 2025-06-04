@@ -1,0 +1,23 @@
+{
+  "dylan": [
+    {
+      "date": "2025-05-25T00:42:20.330667",
+      "vested_percentage": 100,
+      "reason": "Initial vesting"
+    }
+  ],
+  "landon": [
+    {
+      "date": "2025-05-25T00:42:20.330667",
+      "vested_percentage": 33,
+      "reason": "Initial vesting"
+    }
+  ],
+  "bruce": [
+    {
+      "date": "2025-05-25T00:42:20.330667",
+      "vested_percentage": 33,
+      "reason": "Initial vesting"
+    }
+  ]
+}

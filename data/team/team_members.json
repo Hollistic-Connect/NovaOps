@@ -1,0 +1,62 @@
+{
+  "member_20250602132101_0": {
+    "id": "member_20250602132101_0",
+    "name": "Dylan",
+    "role": "founder",
+    "email": "dylan@mysticonnect.ai",
+    "joined_date": "2025-06-02T13:21:01.429764",
+    "energy_level": "high",
+    "alignment_score": 1.0,
+    "last_sync": "2025-06-02T13:21:01.429764",
+    "strengths": [
+      "Vision",
+      "Strategy",
+      "Spiritual Alignment"
+    ],
+    "growth_areas": [
+      "Delegation",
+      "Technical Details"
+    ],
+    "metadata": {}
+  },
+  "member_20250602132101_1": {
+    "id": "member_20250602132101_1",
+    "name": "Bruce",
+    "role": "founder",
+    "email": "bruce@mysticonnect.ai",
+    "joined_date": "2025-06-02T13:21:01.430763",
+    "energy_level": "high",
+    "alignment_score": 1.0,
+    "last_sync": "2025-06-02T13:21:01.430763",
+    "strengths": [
+      "Technical Architecture",
+      "AI Development",
+      "Problem Solving"
+    ],
+    "growth_areas": [
+      "Communication",
+      "Documentation"
+    ],
+    "metadata": {}
+  },
+  "member_20250602132101_2": {
+    "id": "member_20250602132101_2",
+    "name": "Landon",
+    "role": "founder",
+    "email": "landon@mysticonnect.ai",
+    "joined_date": "2025-06-02T13:21:01.430763",
+    "energy_level": "high",
+    "alignment_score": 1.0,
+    "last_sync": "2025-06-02T13:21:01.430763",
+    "strengths": [
+      "Operations",
+      "Execution",
+      "Team Coordination"
+    ],
+    "growth_areas": [
+      "Strategic Thinking",
+      "Risk Assessment"
+    ],
+    "metadata": {}
+  }
+}

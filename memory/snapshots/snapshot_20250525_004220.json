@@ -1,0 +1,35 @@
+{
+  "timestamp": "2025-05-25T00:42:20.390487",
+  "system_state": {
+    "startup_time": "2025-05-25T00:42:20.312060",
+    "last_update": "2025-05-25T00:42:20.312060",
+    "agents": {},
+    "uptime_seconds": 0,
+    "command_count": 0,
+    "last_command": null,
+    "system_mode": "normal",
+    "logs_enabled": true,
+    "insights_enabled": true
+  },
+  "data": {
+    "system_info": {
+      "platform": "Windows-10-10.0.26100-SP0",
+      "python_version": "3.8.10",
+      "processors": 24,
+      "hostname": "Dylans"
+    },
+    "loaded_components": [
+      "knowledge",
+      "memory",
+      "permissions",
+      "brain",
+      "agents"
+    ],
+    "agents": [
+      "ai_monitor",
+      "app_health",
+      "bug_tracker",
+      "task_master"
+    ]
+  }
+}

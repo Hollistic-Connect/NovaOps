@@ -1,0 +1,52 @@
+{
+  "acc_20250601224756_0": {
+    "id": "acc_20250601224756_0",
+    "name": "MystiConnect Operations",
+    "type": "checking",
+    "balance": "3500.0",
+    "currency": "USD",
+    "institution": null,
+    "last_updated": "2025-06-02T13:49:04.629194",
+    "metadata": {}
+  },
+  "acc_20250601225433_1": {
+    "id": "acc_20250601225433_1",
+    "name": "Test Operations Account",
+    "type": "checking",
+    "balance": "6000.0",
+    "currency": "USD",
+    "institution": null,
+    "last_updated": "2025-06-01T22:54:33.145441",
+    "metadata": {}
+  },
+  "acc_20250601230455_2": {
+    "id": "acc_20250601230455_2",
+    "name": "Test Operations Account",
+    "type": "checking",
+    "balance": "6000.0",
+    "currency": "USD",
+    "institution": null,
+    "last_updated": "2025-06-01T23:04:55.616800",
+    "metadata": {}
+  },
+  "acc_20250601231341_3": {
+    "id": "acc_20250601231341_3",
+    "name": "Test Operations Account",
+    "type": "checking",
+    "balance": "6000.0",
+    "currency": "USD",
+    "institution": null,
+    "last_updated": "2025-06-01T23:13:41.657611",
+    "metadata": {}
+  },
+  "acc_20250601232133_4": {
+    "id": "acc_20250601232133_4",
+    "name": "Test Operations Account",
+    "type": "checking",
+    "balance": "6000.0",
+    "currency": "USD",
+    "institution": null,
+    "last_updated": "2025-06-01T23:21:33.839308",
+    "metadata": {}
+  }
+}

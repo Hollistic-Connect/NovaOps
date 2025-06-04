@@ -1,0 +1,150 @@
+{
+  "generated_at": "2025-06-02T14:17:22.695324",
+  "api_status": {
+    "summary": {
+      "total_apis": 21,
+      "configured": 6,
+      "percentage": 28.57142857142857,
+      "required_configured": 1,
+      "required_total": 5,
+      "all_required_ready": false
+    },
+    "apis": {
+      "openai": {
+        "name": "OpenAI API",
+        "status": "not_configured",
+        "required": true
+      },
+      "discord": {
+        "name": "Discord Bot",
+        "status": "not_configured",
+        "required": true
+      },
+      "gmail": {
+        "name": "Gmail API",
+        "status": "not_configured",
+        "required": true
+      },
+      "twilio": {
+        "name": "Twilio SMS",
+        "status": "not_configured",
+        "required": false
+      },
+      "stripe": {
+        "name": "Stripe Payments",
+        "status": "not_configured",
+        "required": true
+      },
+      "paypal": {
+        "name": "PayPal",
+        "status": "not_configured",
+        "required": false
+      },
+      "google_analytics": {
+        "name": "Google Analytics",
+        "status": "not_configured",
+        "required": false
+      },
+      "sentry": {
+        "name": "Sentry Error Tracking",
+        "status": "configured",
+        "required": false
+      },
+      "aws": {
+        "name": "Amazon Web Services",
+        "status": "not_configured",
+        "required": false
+      },
+      "cloudflare": {
+        "name": "Cloudflare",
+        "status": "configured",
+        "required": false
+      },
+      "mongodb": {
+        "name": "MongoDB Atlas",
+        "status": "configured",
+        "required": true
+      },
+      "redis": {
+        "name": "Redis Cache",
+        "status": "configured",
+        "required": false
+      },
+      "mailchimp": {
+        "name": "Mailchimp",
+        "status": "not_configured",
+        "required": false
+      },
+      "hubspot": {
+        "name": "HubSpot CRM",
+        "status": "not_configured",
+        "required": false
+      },
+      "twitter": {
+        "name": "Twitter/X API",
+        "status": "not_configured",
+        "required": false
+      },
+      "instagram": {
+        "name": "Instagram Graph API",
+        "status": "configured",
+        "required": false
+      },
+      "github": {
+        "name": "GitHub API",
+        "status": "not_configured",
+        "required": false
+      },
+      "vercel": {
+        "name": "Vercel Deployment",
+        "status": "not_configured",
+        "required": false
+      },
+      "alchemy": {
+        "name": "Alchemy Web3",
+        "status": "not_configured",
+        "required": false
+      },
+      "replicate": {
+        "name": "Replicate ML",
+        "status": "configured",
+        "required": false
+      },
+      "anthropic": {
+        "name": "Anthropic Claude",
+        "status": "not_configured",
+        "required": false
+      }
+    },
+    "missing_required": [
+      "OpenAI API",
+      "Discord Bot",
+      "Gmail API",
+      "Stripe Payments"
+    ]
+  },
+  "brain_health": {
+    "total_modules": 23,
+    "active_modules": 22,
+    "availability_percentage": 95.65217391304348,
+    "total_actions": 24,
+    "recent_success_rate": 70.83333333333334,
+    "status": "healthy",
+    "last_action": {
+      "timestamp": "2025-06-02T13:49:04.614665",
+      "module": "brain_integration",
+      "action": "workflow_crisis_response",
+      "category": "strategy",
+      "success": true,
+      "message": "Workflow 'crisis_response' completed successfully"
+    }
+  },
+  "setup_checklist": {
+    "env_file": true,
+    "gmail_credentials": false,
+    "required_apis_ready": false
+  },
+  "recommendations": [
+    "Configure all required APIs before deployment"
+  ]
+}

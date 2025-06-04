@@ -1,0 +1,42 @@
+===============================================================
+ MYSTICONNECT DISCORD BOT - ONE CLICK FIX AND START
+===============================================================
+
+Working directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!
+
+STEP 1: Fixing Python environment...
+STEP 2: Stopping any running bot processes...
+
+STEP 3: Clearing port 6789...
+
+STEP 4: Registering Discord commands...
+===============================================================
+ ULTRA SIMPLE COMMAND REGISTRATION
+===============================================================
+
+Running from directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\novaops-discord
+
+Running the simplified registration script...
+Working directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\novaops-discord
+Script location: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\novaops-discord
+Looking for settings at: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\novaops-discord\utils\settings.json
+Token found in settings
+Getting application ID from Discord...
+Application ID: 1367606501610360864
+Registering commands globally...
+Successfully registered commands globally!
+(Note: Global commands can take up to an hour to appear in Discord)
+Getting list of guilds...
+Found 1 guilds
+Registering commands for guild: MystiConnect (1290527057704386561)
+Successfully registered commands for guild: MystiConnect
+Guild registration summary: 1/1 successful
+Command registration process complete!
+
+===============================================================
+ DONE
+===============================================================
+
+Now run RUN_BOT.bat to start the Discord bot.
+
+Press any key to continue . . . 
