@@ -1,0 +1,33 @@
+# Virtual Environment
+novaops_env/
+venv/
+env/
+.env/
+__pycache__/
+*.pyc
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Large files and binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.pyd
+
+# Logs and databases
+*.log
+*.sqlite3
+*.db
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/ 
