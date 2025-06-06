@@ -1,8 +1,0 @@
-2025-05-25 00:59:01,700 - novaops.launcher - INFO - Running pre-flight checks...
-2025-05-25 00:59:02,662 - novaops.launcher - ERROR - Missing packages: speech_recognition, pynacl
-2025-05-25 00:59:02,663 - novaops.launcher - INFO - Install with: pip install speech_recognition pynacl
-2025-05-25 00:59:02,663 - novaops.launcher - ERROR - Missing required packages. Please install them first.
-2025-05-25 00:59:48,344 - novaops.launcher - INFO - Running pre-flight checks...
-2025-05-25 00:59:49,388 - novaops.launcher - ERROR - Missing packages: pynacl
-2025-05-25 00:59:49,388 - novaops.launcher - INFO - Install with: pip install pynacl
-2025-05-25 00:59:49,388 - novaops.launcher - ERROR - Missing required packages. Please install them first.

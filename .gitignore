@@ -24,6 +24,7 @@ wheels/
 venv/
 env/
 ENV/
+novaops_env/
 
 # IDE
 .idea/
@@ -78,6 +79,11 @@ coverage.xml
 *.exe
 *.dll
 *.dylib
+*.so
+*.pyd
+
+# Git LFS
+.git/lfs/
 
 # Distribution / packaging
 *.egg-info/ 
