@@ -11,14 +11,14 @@ import logging
 from pathlib import Path
 
 # Add project root to path
-project_root = Path(__file__).parent.parent
+project_root = Path(__file__).parent
 sys.path.insert(0, str(project_root))
 
 import nextcord
 from nextcord.ext import commands
 
 from config import Config
-from utils.logger import setup_logging
+from discord_bot.utils.logger import setup_logging
 
 # Setup logging
 logger = setup_logging()
@@ -28,8 +28,12 @@ class NovaOpsBot(commands.Bot):
     
     def __init__(self):
         """Initialize the NovaOps bot"""
-        # Setup intents
-        intents = nextcord.Intents.all()
+        # Setup intents with specific permissions
+        intents = nextcord.Intents.default()
+        intents.message_content = True
+        intents.voice_states = True
+        intents.guilds = True
+        intents.guild_messages = True
         
         # Initialize bot
         super().__init__(
@@ -42,7 +46,10 @@ class NovaOpsBot(commands.Bot):
             )
         )
         
+        # Initialize config and state
         self.config = Config()
+        self._ready = asyncio.Event()
+        self._reconnecting = False
         logger.info("🤖 NovaOps Discord Bot initialized")
     
     async def on_ready(self):
@@ -65,18 +72,38 @@ class NovaOpsBot(commands.Bot):
             logger.info("🔄 Syncing global commands")
             await self.sync_application_commands()
         
+        # Set ready flag
+        self._ready.set()
         logger.info("✅ NovaOps Discord Command Center is fully operational!")
         self.print_startup_summary()
     
+    async def on_disconnect(self):
+        """Called when bot disconnects from Discord"""
+        logger.warning("❌ Bot disconnected from Discord")
+        self._ready.clear()
+        self._reconnecting = True
+    
+    async def on_resumed(self):
+        """Called when bot reconnects to Discord"""
+        logger.info("✅ Bot reconnected to Discord")
+        self._ready.set()
+        self._reconnecting = False
+    
+    async def wait_until_ready(self) -> None:
+        """Wait until the bot is fully ready"""
+        await super().wait_until_ready()
+        await self._ready.wait()
+    
     async def load_cogs(self):
         """Load all cogs"""
+        # Define cog files relative to discord_bot/cogs directory
         cog_files = [
-            "cogs.tasks",
-            "cogs.ai_chat", 
-            "cogs.meetings",
-            "cogs.diagnostics",
-            "cogs.team",
-            "cogs.help_commands"
+            "discord_bot.cogs.tasks",
+            "discord_bot.cogs.ai_chat", 
+            "discord_bot.cogs.meetings",
+            "discord_bot.cogs.diagnostics",
+            "discord_bot.cogs.team",
+            "discord_bot.cogs.help_commands"
         ]
         
         loaded_cogs = []
@@ -84,12 +111,13 @@ class NovaOpsBot(commands.Bot):
         
         for cog in cog_files:
             try:
-                self.load_extension(cog)
+                await self.load_extension(cog)
                 loaded_cogs.append(cog.split('.')[-1])
                 logger.info(f"✅ Loaded cog: {cog}")
             except Exception as e:
                 failed_cogs.append(cog.split('.')[-1])
-                logger.error(f"❌ Failed to load cog {cog}: {e}")
+                logger.error(f"❌ Failed to load cog {cog}: {str(e)}")
+                logger.exception(e)  # Log full traceback
         
         logger.info(f"📦 Loaded {len(loaded_cogs)} cogs: {', '.join(loaded_cogs)}")
         if failed_cogs:
@@ -122,41 +150,82 @@ class NovaOpsBot(commands.Bot):
 
     async def on_application_command_error(self, interaction: nextcord.Interaction, error: Exception):
         """Handle application command errors"""
-        logger.error(f"Command error in {interaction.application_command.name}: {error}")
+        error_msg = str(error)
+        error_type = type(error).__name__
         
+        # Log full error with context
+        logger.error(f"Command error in {interaction.application_command.name}")
+        logger.error(f"Error type: {error_type}")
+        logger.error(f"Error message: {error_msg}")
+        logger.exception(error)  # Log full traceback
+        
+        # Send user-friendly error message
         if not interaction.response.is_done():
             await interaction.response.send_message(
-                f"❌ An error occurred: {str(error)[:100]}...",
+                f"❌ An error occurred: {error_msg}\nType: {error_type}",
                 ephemeral=True
             )
 
-def main():
+def validate_token(token: str) -> bool:
+    """Validate Discord bot token format"""
+    if not token:
+        logger.error("❌ No Discord token provided")
+        return False
+        
+    parts = token.split('.')
+    if len(parts) != 3:
+        logger.error("❌ Invalid Discord token format - should have 3 parts separated by dots")
+        return False
+        
+    try:
+        # Check if middle part decodes as valid base64
+        import base64
+        base64.b64decode(f"{parts[1]}==")
+        return True
+    except Exception:
+        logger.error("❌ Invalid Discord token format - failed base64 validation")
+        return False
+
+async def main():
     """Main entry point"""
     logger.info("🚀 Starting NovaOps Discord Command Center...")
     
-    # Create bot instance
-    bot = NovaOpsBot()
-    
-    # Check for token
-    if not bot.config.DISCORD_TOKEN:
-        logger.error("❌ No Discord token found! Check your .env file or config.py")
-        return
-    
-    # Print token info
-    token = bot.config.DISCORD_TOKEN
-    logger.info(f"Token parts: {len(token.split('.'))}")
-    logger.info(f"Token format: {token[:20]}...")
-    
-    # Run the bot
     try:
+        # Load environment variables
+        try:
+            from dotenv import load_dotenv
+            load_dotenv()
+            logger.info("✅ Loaded environment variables from .env")
+        except ImportError:
+            logger.warning("⚠️ python-dotenv not installed, using system environment")
+    
+        # Create bot instance
+        bot = NovaOpsBot()
+        
+        # Validate token
+        if not bot.config.DISCORD_TOKEN:
+            logger.error("❌ No Discord token found! Check your .env file or config.py")
+            return
+            
+        if not validate_token(bot.config.DISCORD_TOKEN):
+            logger.error("❌ Invalid Discord token format")
+            return
+        
+        # Run the bot
         logger.info("🔄 Connecting to Discord...")
-        bot.run(token)
+        await bot.start(bot.config.DISCORD_TOKEN)
+        
     except Exception as e:
         logger.error(f"❌ Failed to start bot: {e}")
+        logger.exception(e)  # Log full traceback
         logger.error("Please verify:")
         logger.error("1. Token is from a Bot (not application)")
         logger.error("2. Bot is added to a server")
         logger.error("3. All intents are enabled")
+        sys.exit(1)
 
 if __name__ == "__main__":
-    main() 
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        logger.info("👋 Shutting down NovaOps Discord Command Center...") 

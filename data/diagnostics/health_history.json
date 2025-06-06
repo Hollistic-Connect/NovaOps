@@ -1,0 +1,11 @@
+[
+  {
+    "component": "nonexistent_component",
+    "type": "service",
+    "status": "unknown",
+    "message": "No health check configured",
+    "timestamp": "2025-06-04T23:12:56.712890",
+    "response_time_ms": 0.0,
+    "metadata": {}
+  }
+]

@@ -4,7 +4,7 @@
     "name": "Dylan",
     "type": "person",
     "energy_signature": "70fa22453c73fdc1",
-    "alignment_level": "sacred",
+    "alignment_level": "aligned",
     "primary_energy": "creative",
     "sacred_principles": [
       "unity",
@@ -20,7 +20,7 @@
     "name": "Bruce",
     "type": "person",
     "energy_signature": "abde9a32a27e2dd7",
-    "alignment_level": "sacred",
+    "alignment_level": "aligned",
     "primary_energy": "creative",
     "sacred_principles": [
       "unity",
@@ -36,7 +36,7 @@
     "name": "Landon",
     "type": "person",
     "energy_signature": "309c4e367c233d0d",
-    "alignment_level": "sacred",
+    "alignment_level": "aligned",
     "primary_energy": "creative",
     "sacred_principles": [
       "unity",

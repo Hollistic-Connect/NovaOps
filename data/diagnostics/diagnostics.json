@@ -1,0 +1,21 @@
+{
+    "diagnostics": [],
+    "metadata": {
+        "last_updated": "2025-06-04T20:30:00Z",
+        "version": "1.0.0",
+        "schema_version": "1.0.0"
+    },
+    "settings": {
+        "collect_diagnostics": true,
+        "log_level": "INFO",
+        "components": [
+            "core",
+            "brain",
+            "memory",
+            "security",
+            "discord"
+        ],
+        "retention_days": 30,
+        "auto_analyze": true
+    }
+} 

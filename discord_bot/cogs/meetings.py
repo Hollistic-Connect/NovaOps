@@ -4,7 +4,11 @@ Handles voice recording, transcription, and meeting management
 """
 
 import logging
+import asyncio
 from typing import Optional
+from datetime import datetime
+import json
+from pathlib import Path
 
 import nextcord
 from nextcord.ext import commands
@@ -20,9 +24,50 @@ class MeetingsCog(commands.Cog):
     def __init__(self, bot):
         """Initialize the Meetings cog"""
         self.bot = bot
-        self.transcriber = get_transcriber()
+        self.transcriber = None
         self.active_sessions = {}
+        self._ready = asyncio.Event()
+        self._init_lock = asyncio.Lock()
+        self._init_task = None
         logger.info("✅ Meetings cog initialized")
+    
+    async def ensure_initialized(self):
+        """Ensure transcriber is initialized"""
+        if self._ready.is_set():
+            return
+        
+        async with self._init_lock:
+            if self._init_task is None:
+                self._init_task = asyncio.create_task(self._init_transcriber())
+            
+            try:
+                await asyncio.wait_for(self._init_task, timeout=30.0)
+                await self._ready.wait()
+            except asyncio.TimeoutError:
+                logger.error("❌ Timeout waiting for transcriber to initialize")
+                raise RuntimeError("Failed to initialize transcriber")
+            except Exception as e:
+                logger.error(f"❌ Error initializing transcriber: {e}")
+                logger.exception(e)
+                raise
+    
+    async def _init_transcriber(self):
+        """Initialize transcriber"""
+        try:
+            self.transcriber = get_transcriber()
+            if not self.transcriber:
+                raise RuntimeError("Failed to get transcriber instance")
+            self._ready.set()
+            logger.info("✅ Transcriber initialized successfully")
+        except Exception as e:
+            logger.error(f"❌ Failed to initialize transcriber: {e}")
+            logger.exception(e)
+            self._ready.clear()
+            raise
+    
+    async def cog_before_invoke(self, ctx: commands.Context):
+        """Ensure initialization before any command"""
+        await self.ensure_initialized()
     
     @nextcord.slash_command(
         name="start-recording",
@@ -39,6 +84,9 @@ class MeetingsCog(commands.Cog):
     ):
         """Start recording a voice channel"""
         try:
+            # Ensure initialization
+            await self.ensure_initialized()
+            
             log_command_usage(
                 str(interaction.user.id),
                 interaction.user.display_name,
@@ -82,7 +130,8 @@ class MeetingsCog(commands.Cog):
                     "session_id": result["session_id"],
                     "channel": target_channel,
                     "started_by": interaction.user,
-                    "guild_id": interaction.guild_id
+                    "guild_id": interaction.guild_id,
+                    "start_time": datetime.now()
                 }
                 
                 # Create success embed
@@ -115,12 +164,13 @@ class MeetingsCog(commands.Cog):
                 
                 await interaction.followup.send(embed=embed)
                 
-                # Try to join the voice channel (simplified version)
+                # Try to join the voice channel
                 try:
                     voice_client = await target_channel.connect()
                     logger.info(f"🎤 Joined voice channel: {target_channel.name}")
                 except Exception as e:
                     logger.warning(f"Could not join voice channel: {e}")
+                    logger.exception(e)
                     # Recording can still work without joining
                 
             else:
@@ -132,15 +182,22 @@ class MeetingsCog(commands.Cog):
                 await interaction.followup.send(embed=error_embed, ephemeral=True)
                 
         except Exception as e:
-            log_error("meetings", e, {"user": str(interaction.user.id), "channel": str(channel)})
+            error_msg = f"Error starting recording: {str(e)}"
+            log_error("meetings", e, {
+                "user": str(interaction.user.id),
+                "channel": str(channel) if channel else None,
+                "error": error_msg
+            })
+            logger.exception(e)
+            
             try:
                 await interaction.followup.send(
-                    f"❌ Error starting recording: {str(e)[:100]}...",
+                    f"❌ {error_msg}",
                     ephemeral=True
                 )
             except:
                 await interaction.response.send_message(
-                    f"❌ Error starting recording: {str(e)[:100]}...",
+                    f"❌ {error_msg}",
                     ephemeral=True
                 )
     
@@ -159,6 +216,9 @@ class MeetingsCog(commands.Cog):
     ):
         """Stop recording and process transcript"""
         try:
+            # Ensure initialization
+            await self.ensure_initialized()
+            
             log_command_usage(
                 str(interaction.user.id),
                 interaction.user.display_name,
@@ -194,6 +254,9 @@ class MeetingsCog(commands.Cog):
             result = await self.transcriber.stop_recording(target_session["session_id"])
             
             if result["success"]:
+                # Calculate duration
+                duration = (datetime.now() - target_session["start_time"]).total_seconds() / 60
+                
                 # Clean up
                 if session_key in self.active_sessions:
                     del self.active_sessions[session_key]
@@ -206,6 +269,7 @@ class MeetingsCog(commands.Cog):
                         logger.info("🎤 Disconnected from voice channel")
                 except Exception as e:
                     logger.warning(f"Error disconnecting from voice: {e}")
+                    logger.exception(e)
                 
                 # Create results embed
                 meeting_data = result["meeting_data"]
@@ -216,7 +280,6 @@ class MeetingsCog(commands.Cog):
                 )
                 
                 # Basic info
-                duration = meeting_data.get("duration_minutes", 0)
                 embed.add_field(
                     name="📊 Recording Stats",
                     value=f"Duration: {duration:.1f} minutes\nChannel: {target_session['channel'].name}",
@@ -281,9 +344,15 @@ class MeetingsCog(commands.Cog):
                 await interaction.followup.send(embed=error_embed, ephemeral=True)
                 
         except Exception as e:
-            log_error("meetings", e, {"user": str(interaction.user.id)})
+            error_msg = f"Error stopping recording: {str(e)}"
+            log_error("meetings", e, {
+                "user": str(interaction.user.id),
+                "error": error_msg
+            })
+            logger.exception(e)
+            
             await interaction.followup.send(
-                f"❌ Error stopping recording: {str(e)[:100]}...",
+                f"❌ {error_msg}",
                 ephemeral=True
             )
     
@@ -297,6 +366,9 @@ class MeetingsCog(commands.Cog):
     ):
         """Check recording status"""
         try:
+            # Ensure initialization
+            await self.ensure_initialized()
+            
             log_command_usage(
                 str(interaction.user.id),
                 interaction.user.display_name,
@@ -329,13 +401,11 @@ class MeetingsCog(commands.Cog):
                 )
                 
                 for i, session in enumerate(guild_sessions, 1):
-                    from datetime import datetime
+                    duration = (datetime.now() - session["start_time"]).total_seconds() / 60
                     
-                    # Calculate duration
-                    # Note: This is simplified - in real implementation you'd track start time
                     embed.add_field(
                         name=f"Recording {i}",
-                        value=f"🎙️ Channel: {session['channel'].name}\n👤 Started by: {session['started_by'].display_name}\n🆔 Session: `{session['session_id'][:16]}...`",
+                        value=f"🎙️ Channel: {session['channel'].name}\n👤 Started by: {session['started_by'].display_name}\n⏱️ Duration: {duration:.1f} minutes\n🆔 Session: `{session['session_id'][:16]}...`",
                         inline=True
                     )
                 
@@ -348,9 +418,15 @@ class MeetingsCog(commands.Cog):
             await interaction.response.send_message(embed=embed, ephemeral=True)
             
         except Exception as e:
-            log_error("meetings", e, {"user": str(interaction.user.id)})
+            error_msg = f"Error checking status: {str(e)}"
+            log_error("meetings", e, {
+                "user": str(interaction.user.id),
+                "error": error_msg
+            })
+            logger.exception(e)
+            
             await interaction.response.send_message(
-                f"❌ Error checking status: {str(e)[:100]}...",
+                f"❌ {error_msg}",
                 ephemeral=True
             )
     
@@ -374,6 +450,9 @@ class MeetingsCog(commands.Cog):
     ):
         """Log an insight or note"""
         try:
+            # Ensure initialization
+            await self.ensure_initialized()
+            
             log_command_usage(
                 str(interaction.user.id),
                 interaction.user.display_name,
@@ -421,19 +500,22 @@ class MeetingsCog(commands.Cog):
                 await interaction.followup.send(embed=error_embed, ephemeral=True)
                 
         except Exception as e:
-            log_error("meetings", e, {"user": str(interaction.user.id), "note": note[:100]})
+            error_msg = f"Error logging note: {str(e)}"
+            log_error("meetings", e, {
+                "user": str(interaction.user.id),
+                "note": note[:100],
+                "error": error_msg
+            })
+            logger.exception(e)
+            
             await interaction.followup.send(
-                f"❌ Error logging note: {str(e)[:100]}...",
+                f"❌ {error_msg}",
                 ephemeral=True
             )
     
     async def _log_note_locally(self, note: str, category: str, user: str):
         """Log note to local file"""
         try:
-            from pathlib import Path
-            from datetime import datetime
-            import json
-            
             logs_dir = Path("logs")
             logs_dir.mkdir(exist_ok=True)
             
@@ -449,13 +531,14 @@ class MeetingsCog(commands.Cog):
             
             # Save to insights file
             insights_file = logs_dir / "insights.jsonl"
-            with open(insights_file, 'a', encoding='utf-8') as f:
-                f.write(json.dumps(log_entry) + '\n')
+            async with aiofiles.open(insights_file, 'a', encoding='utf-8') as f:
+                await f.write(json.dumps(log_entry) + '\n')
             
             logger.info(f"📝 Logged note locally: {note[:50]}...")
             
         except Exception as e:
             logger.error(f"Error logging note locally: {e}")
+            logger.exception(e)
 
 def setup(bot):
     """Add the cog to the bot"""

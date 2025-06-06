@@ -1,562 +1,324 @@
 """
 NovaOps Diagnostics Cog
-Handles system status, diagnostics, and health checks
+Handles system health monitoring and diagnostics
 """
 
 import logging
-from typing import Optional
+import asyncio
+from typing import Dict, Any, Optional
+from datetime import datetime, timedelta
 
 import nextcord
 from nextcord.ext import commands
 
-from utils.ai_connector import get_ai_connector
+from core.diagnostics_engine import get_diagnostics_engine, MetricType, HealthStatus
+from core.brain import get_novaops_brain
 from utils.logger import log_command_usage, log_error
+from utils.permissions import has_permission, CommandCategory, get_permission_manager
 
 logger = logging.getLogger('novaops.discord.cogs.diagnostics')
 
 class DiagnosticsCog(commands.Cog):
-    """System Diagnostics and Status Commands"""
+    """System Diagnostics Commands"""
     
     def __init__(self, bot):
         """Initialize the Diagnostics cog"""
         self.bot = bot
-        self.ai_connector = get_ai_connector()
+        self.diagnostics = None
+        self.brain = None
+        
+        # Register command permissions
+        perm_manager = get_permission_manager()
+        perm_manager.add_command_permission(
+            "health",
+            category=CommandCategory.DIAGNOSTICS,
+            required_roles={"admin", "system_monitor"},
+            required_permissions={"administrator"},
+            cooldown_seconds=30
+        )
+        perm_manager.add_command_permission(
+            "metrics",
+            category=CommandCategory.DIAGNOSTICS,
+            required_roles={"admin", "system_monitor"},
+            required_permissions={"administrator"},
+            cooldown_seconds=30
+        )
+        perm_manager.add_command_permission(
+            "alerts",
+            category=CommandCategory.DIAGNOSTICS,
+            required_roles={"admin", "system_monitor"},
+            required_permissions={"administrator"},
+            cooldown_seconds=10
+        )
+        
+        asyncio.create_task(self._init_managers())
         logger.info("✅ Diagnostics cog initialized")
     
+    async def _init_managers(self):
+        """Initialize required managers"""
+        self.diagnostics = await get_diagnostics_engine()
+        self.brain = await get_novaops_brain()
+    
     @nextcord.slash_command(
-        name="status",
-        description="Check NovaOps system status"
+        name="health",
+        description="Check NovaOps system health"
     )
-    async def status_command(
+    @has_permission()
+    async def health_command(
         self,
         interaction: nextcord.Interaction,
         component: str = nextcord.SlashOption(
-            description="Specific component to check (optional)",
+            description="Specific component to check",
             required=False,
             default="all",
-            choices=["all", "brain", "agents", "tasks", "ai_monitor", "database"]
+            choices=["all", "brain", "memory", "tasks", "security", "llm"]
         )
     ):
-        """Check system status"""
+        """Check system health"""
         try:
             log_command_usage(
                 str(interaction.user.id),
                 interaction.user.display_name,
-                f"status: {component}",
+                f"health: {component}",
                 str(interaction.guild_id) if interaction.guild else None
             )
             
             await interaction.response.defer()
             
-            # Get system status
-            status_data = await self.ai_connector.get_system_status()
-            
-            # Create main embed
-            embed = nextcord.Embed(
-                title="🔍 NovaOps System Status",
-                color=0x00ff00
-            )
-            
-            # Overall system info
-            embed.add_field(
-                name="🤖 Discord Bot",
-                value=f"✅ Online\n🔗 Connected to {len(self.bot.guilds)} servers\n⚡ Latency: {round(self.bot.latency * 1000)}ms",
-                inline=True
-            )
-            
-            # Process component statuses
-            components = status_data.get("components", {})
-            total_components = len(components)
-            operational_count = 0
-            
-            for comp_name, comp_data in components.items():
-                if component != "all" and comp_name != component:
-                    continue
-                
-                status_text = comp_data.get("status", "unknown")
-                
-                if status_text == "operational":
-                    status_emoji = "✅"
-                    operational_count += 1
-                elif status_text == "error":
-                    status_emoji = "❌"
-                elif status_text == "unavailable":
-                    status_emoji = "⚠️"
-                else:
-                    status_emoji = "❓"
-                
-                # Component details
-                details = comp_data.get("details", {})
-                if isinstance(details, dict):
-                    detail_text = ""
-                    if details.get("name"):
-                        detail_text += f"Type: {details['name']}\n"
-                    if details.get("agents"):
-                        detail_text += f"Agents: {len(details['agents'])}\n"
-                else:
-                    detail_text = str(details)[:100] if details else "No details"
-                
-                # Error info
-                if comp_data.get("error"):
-                    detail_text += f"Error: {comp_data['error'][:100]}..."
-                
-                embed.add_field(
-                    name=f"{status_emoji} {comp_name.replace('_', ' ').title()}",
-                    value=detail_text or "No additional info",
-                    inline=True
-                )
-            
-            # Overall health
-            if total_components > 0:
-                health_percentage = (operational_count / total_components) * 100
-                if health_percentage >= 80:
-                    health_emoji = "🟢"
-                    health_color = 0x00ff00
-                elif health_percentage >= 50:
-                    health_emoji = "🟡"
-                    health_color = 0xffaa00
-                else:
-                    health_emoji = "🔴"
-                    health_color = 0xff0000
-                
-                embed.color = health_color
-                embed.add_field(
-                    name=f"{health_emoji} System Health",
-                    value=f"{operational_count}/{total_components} components operational ({health_percentage:.1f}%)",
-                    inline=False
-                )
-            
-            # Add timestamp
-            from datetime import datetime
-            embed.set_footer(text=f"Status checked at {datetime.now().strftime('%H:%M:%S')}")
-            
-            await interaction.followup.send(embed=embed)
-            
-        except Exception as e:
-            log_error("diagnostics", e, {"user": str(interaction.user.id), "component": component})
-            await interaction.followup.send(
-                f"❌ Error checking status: {str(e)[:100]}...",
-                ephemeral=True
-            )
-    
-    @nextcord.slash_command(
-        name="health-check",
-        description="Run a comprehensive health check"
-    )
-    async def health_check_command(
-        self,
-        interaction: nextcord.Interaction,
-        deep: bool = nextcord.SlashOption(
-            description="Run deep diagnostics (takes longer)",
-            required=False,
-            default=False
-        )
-    ):
-        """Run comprehensive health check"""
-        try:
-            log_command_usage(
-                str(interaction.user.id),
-                interaction.user.display_name,
-                f"health-check: deep={deep}",
-                str(interaction.guild_id) if interaction.guild else None
-            )
-            
-            await interaction.response.defer()
-            
-            # Create initial embed
-            embed = nextcord.Embed(
-                title="🏥 Health Check Running...",
-                description="Checking system components...",
-                color=0x0099ff
-            )
-            
-            await interaction.followup.send(embed=embed)
-            
-            # Run checks
-            health_results = await self._run_health_checks(deep)
-            
-            # Create results embed
-            results_embed = nextcord.Embed(
-                title="🏥 Health Check Results",
-                color=0x00ff00 if health_results["overall_healthy"] else 0xff0000
-            )
-            
-            # Summary
-            passed = health_results["checks_passed"]
-            total = health_results["total_checks"]
-            results_embed.add_field(
-                name="📊 Summary",
-                value=f"✅ Passed: {passed}\n❌ Failed: {total - passed}\n📈 Success Rate: {(passed/total)*100:.1f}%",
-                inline=True
-            )
-            
-            # Individual check results
-            for check_name, result in health_results["checks"].items():
-                status_emoji = "✅" if result["passed"] else "❌"
-                results_embed.add_field(
-                    name=f"{status_emoji} {check_name}",
-                    value=result["message"],
-                    inline=True
-                )
-            
-            # Recommendations
-            if health_results["recommendations"]:
-                rec_text = "\n".join([f"• {rec}" for rec in health_results["recommendations"][:5]])
-                results_embed.add_field(
-                    name="💡 Recommendations",
-                    value=rec_text,
-                    inline=False
-                )
-            
-            results_embed.set_footer(text=f"Deep scan: {'Yes' if deep else 'No'}")
-            
-            # Edit the original message
-            await interaction.edit_original_message(embed=results_embed)
-            
-        except Exception as e:
-            log_error("diagnostics", e, {"user": str(interaction.user.id), "deep": deep})
-            
-            error_embed = nextcord.Embed(
-                title="❌ Health Check Failed",
-                description=f"Error during health check: {str(e)[:200]}...",
-                color=0xff0000
-            )
-            
-            try:
-                await interaction.edit_original_message(embed=error_embed)
-            except:
-                await interaction.followup.send(embed=error_embed, ephemeral=True)
-    
-    @nextcord.slash_command(
-        name="logs",
-        description="View recent system logs"
-    )
-    async def logs_command(
-        self,
-        interaction: nextcord.Interaction,
-        log_type: str = nextcord.SlashOption(
-            description="Type of logs to view",
-            required=False,
-            default="discord",
-            choices=["discord", "commands", "errors", "meetings", "tasks"]
-        ),
-        lines: int = nextcord.SlashOption(
-            description="Number of lines to show",
-            required=False,
-            default=10,
-            min_value=5,
-            max_value=50
-        )
-    ):
-        """View recent logs"""
-        try:
-            log_command_usage(
-                str(interaction.user.id),
-                interaction.user.display_name,
-                f"logs: {log_type}",
-                str(interaction.guild_id) if interaction.guild else None
-            )
-            
-            await interaction.response.defer(ephemeral=True)
-            
-            # Get logs
-            log_content = await self._get_recent_logs(log_type, lines)
-            
-            if not log_content:
-                embed = nextcord.Embed(
-                    title="📝 No Logs Found",
-                    description=f"No {log_type} logs found.",
-                    color=0x999999
-                )
-                await interaction.followup.send(embed=embed, ephemeral=True)
-                return
+            # Get health status
+            health = await self.diagnostics.perform_health_check(component)
             
             # Create embed
             embed = nextcord.Embed(
-                title=f"📝 Recent {log_type.title()} Logs",
-                description=f"Showing last {lines} lines",
-                color=0x0099ff
+                title="🏥 System Health Report",
+                description=f"Status: **{health.status.value.title()}**",
+                color=self._get_health_color(health.status)
             )
             
-            # Split content if too long
-            if len(log_content) > 2000:
-                log_content = log_content[:2000] + "\n... (truncated)"
+            # Add component metrics
+            for metric_name, metric_value in health.metrics.items():
+                if isinstance(metric_value, (int, float)):
+                    formatted_value = f"{metric_value:,.2f}" if isinstance(metric_value, float) else f"{metric_value:,}"
+                else:
+                    formatted_value = str(metric_value)
+                
+                embed.add_field(
+                    name=metric_name.replace('_', ' ').title(),
+                    value=formatted_value,
+                    inline=True
+                )
             
-            embed.add_field(
-                name="Log Content",
-                value=f"```\n{log_content}\n```",
-                inline=False
-            )
+            # Add alerts if any
+            alerts = await self.diagnostics.get_active_alerts()
+            if alerts:
+                alert_text = "\n".join([
+                    f"⚠️ {alert['message']}"
+                    for alert in alerts[:5]
+                ])
+                if len(alerts) > 5:
+                    alert_text += f"\n...and {len(alerts) - 5} more"
+                
+                embed.add_field(
+                    name="Active Alerts",
+                    value=alert_text,
+                    inline=False
+                )
             
-            embed.set_footer(text="📄 Use /logs with different types to view other logs")
-            
-            await interaction.followup.send(embed=embed, ephemeral=True)
+            await interaction.followup.send(embed=embed)
             
         except Exception as e:
-            log_error("diagnostics", e, {"user": str(interaction.user.id), "log_type": log_type})
+            logger.error(f"Error checking health: {e}")
             await interaction.followup.send(
-                f"❌ Error retrieving logs: {str(e)[:100]}...",
+                "❌ An error occurred while checking system health.",
                 ephemeral=True
             )
     
     @nextcord.slash_command(
-        name="performance",
-        description="Show system performance metrics"
+        name="metrics",
+        description="View system metrics"
     )
-    async def performance_command(
+    @has_permission()
+    async def metrics_command(
         self,
-        interaction: nextcord.Interaction
+        interaction: nextcord.Interaction,
+        metric_type: str = nextcord.SlashOption(
+            description="Type of metrics to view",
+            required=False,
+            default="system",
+            choices=["system", "memory", "performance", "errors"]
+        ),
+        timeframe: str = nextcord.SlashOption(
+            description="Timeframe to view",
+            required=False,
+            default="1h",
+            choices=["15m", "1h", "6h", "24h"]
+        )
     ):
-        """Show performance metrics"""
+        """View system metrics"""
         try:
             log_command_usage(
                 str(interaction.user.id),
                 interaction.user.display_name,
-                "performance",
+                f"metrics: {metric_type} {timeframe}",
                 str(interaction.guild_id) if interaction.guild else None
             )
             
             await interaction.response.defer()
             
-            # Get performance metrics
-            metrics = await self._get_performance_metrics()
+            # Convert timeframe to seconds
+            timeframe_seconds = {
+                "15m": 900,
+                "1h": 3600,
+                "6h": 21600,
+                "24h": 86400
+            }[timeframe]
             
+            # Get metrics
+            metrics = await self.diagnostics.get_metrics(
+                metric_type=MetricType(metric_type),
+                timeframe_seconds=timeframe_seconds
+            )
+            
+            # Create embed
             embed = nextcord.Embed(
-                title="⚡ Performance Metrics",
-                color=0x00ff00
+                title="📊 System Metrics",
+                description=f"Type: {metric_type.title()}\nTimeframe: {timeframe}",
+                color=0x0099ff
             )
             
-            # Bot metrics
-            embed.add_field(
-                name="🤖 Discord Bot",
-                value=f"Latency: {round(self.bot.latency * 1000)}ms\nGuilds: {len(self.bot.guilds)}\nUptime: {metrics['bot_uptime']}",
-                inline=True
-            )
-            
-            # System metrics
-            embed.add_field(
-                name="💻 System",
-                value=f"CPU: {metrics['cpu_usage']:.1f}%\nMemory: {metrics['memory_usage']:.1f}%\nDisk: {metrics['disk_usage']:.1f}%",
-                inline=True
-            )
-            
-            # Command metrics
-            embed.add_field(
-                name="📊 Commands",
-                value=f"Total: {metrics['total_commands']}\nToday: {metrics['commands_today']}\nErrors: {metrics['command_errors']}",
-                inline=True
-            )
+            # Add metric fields
+            for name, value in metrics.items():
+                if isinstance(value, (int, float)):
+                    formatted_value = f"{value:,.2f}" if isinstance(value, float) else f"{value:,}"
+                else:
+                    formatted_value = str(value)
+                
+                embed.add_field(
+                    name=name.replace('_', ' ').title(),
+                    value=formatted_value,
+                    inline=True
+                )
             
             await interaction.followup.send(embed=embed)
             
         except Exception as e:
-            log_error("diagnostics", e, {"user": str(interaction.user.id)})
+            logger.error(f"Error getting metrics: {e}")
             await interaction.followup.send(
-                f"❌ Error getting performance data: {str(e)[:100]}...",
+                "❌ An error occurred while getting system metrics.",
                 ephemeral=True
             )
     
-    async def _run_health_checks(self, deep: bool = False) -> dict:
-        """Run system health checks"""
-        checks = {}
-        recommendations = []
-        
-        # Basic checks
+    @nextcord.slash_command(
+        name="alerts",
+        description="View and manage system alerts"
+    )
+    @has_permission()
+    async def alerts_command(
+        self,
+        interaction: nextcord.Interaction,
+        action: str = nextcord.SlashOption(
+            description="Action to perform",
+            required=False,
+            default="view",
+            choices=["view", "acknowledge", "history"]
+        ),
+        alert_id: str = nextcord.SlashOption(
+            description="Alert ID (for acknowledge)",
+            required=False,
+            default=""
+        )
+    ):
+        """View and manage system alerts"""
         try:
-            # Discord bot check
-            checks["Discord Bot"] = {
-                "passed": self.bot.is_ready(),
-                "message": f"Connected to {len(self.bot.guilds)} guilds"
-            }
+            log_command_usage(
+                str(interaction.user.id),
+                interaction.user.display_name,
+                f"alerts: {action}",
+                str(interaction.guild_id) if interaction.guild else None
+            )
             
-            # AI Connector check
-            try:
-                status = await self.ai_connector.get_system_status()
-                checks["AI Connector"] = {
-                    "passed": len(status.get("components", {})) > 0,
-                    "message": f"Connected to {len(status.get('components', {}))} components"
-                }
-            except Exception as e:
-                checks["AI Connector"] = {
-                    "passed": False,
-                    "message": f"Error: {str(e)[:50]}..."
-                }
-                recommendations.append("Check NovaOps AI system connectivity")
+            await interaction.response.defer()
             
-            # File system checks
-            from pathlib import Path
-            logs_dir = Path("logs")
-            checks["Log Directory"] = {
-                "passed": logs_dir.exists(),
-                "message": "Logs directory accessible" if logs_dir.exists() else "Logs directory missing"
-            }
-            
-            if deep:
-                # Deep checks
-                checks["Memory Usage"] = await self._check_memory_usage()
-                checks["Disk Space"] = await self._check_disk_space()
-                checks["Network"] = await self._check_network_connectivity()
-        
-        except Exception as e:
-            checks["Health Check System"] = {
-                "passed": False,
-                "message": f"Error in health check: {str(e)[:50]}..."
-            }
-        
-        # Calculate overall health
-        passed_checks = sum(1 for check in checks.values() if check["passed"])
-        total_checks = len(checks)
-        overall_healthy = passed_checks >= (total_checks * 0.8)  # 80% threshold
-        
-        return {
-            "overall_healthy": overall_healthy,
-            "checks_passed": passed_checks,
-            "total_checks": total_checks,
-            "checks": checks,
-            "recommendations": recommendations
-        }
-    
-    async def _check_memory_usage(self) -> dict:
-        """Check memory usage"""
-        try:
-            import psutil
-            memory = psutil.virtual_memory()
-            usage_percent = memory.percent
-            
-            return {
-                "passed": usage_percent < 90,
-                "message": f"Memory usage: {usage_percent:.1f}%"
-            }
-        except ImportError:
-            return {
-                "passed": True,
-                "message": "psutil not available"
-            }
-    
-    async def _check_disk_space(self) -> dict:
-        """Check disk space"""
-        try:
-            import psutil
-            disk = psutil.disk_usage('.')
-            usage_percent = (disk.used / disk.total) * 100
-            
-            return {
-                "passed": usage_percent < 95,
-                "message": f"Disk usage: {usage_percent:.1f}%"
-            }
-        except ImportError:
-            return {
-                "passed": True,
-                "message": "psutil not available"
-            }
-    
-    async def _check_network_connectivity(self) -> dict:
-        """Check network connectivity"""
-        try:
-            import aiohttp
-            async with aiohttp.ClientSession() as session:
-                async with session.get('https://discord.com/api/v10/gateway', timeout=5) as resp:
-                    return {
-                        "passed": resp.status == 200,
-                        "message": f"Discord API: HTTP {resp.status}"
-                    }
-        except Exception as e:
-            return {
-                "passed": False,
-                "message": f"Network error: {str(e)[:50]}..."
-            }
-    
-    async def _get_recent_logs(self, log_type: str, lines: int) -> str:
-        """Get recent logs from files"""
-        try:
-            from pathlib import Path
-            from datetime import datetime
-            
-            logs_dir = Path("logs")
-            
-            if log_type == "discord":
-                log_file = logs_dir / f"discord_bot_{datetime.now().strftime('%Y%m%d')}.log"
-            elif log_type == "commands":
-                log_file = logs_dir / f"commands_{datetime.now().strftime('%Y%m')}.log"
-            elif log_type == "errors":
-                log_file = logs_dir / f"errors_{datetime.now().strftime('%Y%m')}.log"
-            else:
-                # Try to find any log file matching the type
-                log_files = list(logs_dir.glob(f"*{log_type}*.log"))
-                if log_files:
-                    log_file = max(log_files, key=lambda f: f.stat().st_mtime)
+            if action == "acknowledge" and alert_id:
+                # Acknowledge alert
+                success = await self.diagnostics.acknowledge_alert(alert_id)
+                if success:
+                    await interaction.followup.send(
+                        f"✅ Alert {alert_id} acknowledged.",
+                        ephemeral=True
+                    )
                 else:
-                    return None
+                    await interaction.followup.send(
+                        f"❌ Alert {alert_id} not found.",
+                        ephemeral=True
+                    )
+                return
             
-            if not log_file.exists():
-                return None
+            # Get alerts
+            if action == "history":
+                alerts = await self.diagnostics.get_alert_history()
+                title = "Alert History"
+            else:
+                alerts = await self.diagnostics.get_active_alerts()
+                title = "Active Alerts"
             
-            # Read last N lines
-            with open(log_file, 'r', encoding='utf-8') as f:
-                all_lines = f.readlines()
-                recent_lines = all_lines[-lines:] if len(all_lines) > lines else all_lines
-                return ''.join(recent_lines)
+            if not alerts:
+                await interaction.followup.send(
+                    "No alerts found.",
+                    ephemeral=True
+                )
+                return
+            
+            # Create embed pages (max 10 alerts per page)
+            pages = []
+            for i in range(0, len(alerts), 10):
+                page_alerts = alerts[i:i+10]
+                embed = nextcord.Embed(
+                    title=f"⚠️ {title}",
+                    color=0xff9900
+                )
                 
+                for alert in page_alerts:
+                    status_emoji = {
+                        "critical": "🔴",
+                        "warning": "🟡",
+                        "info": "🔵"
+                    }.get(alert['status'].lower(), "⚪")
+                    
+                    embed.add_field(
+                        name=f"{status_emoji} Alert {alert['id']}",
+                        value=f"**{alert['message']}**\n" +
+                              f"Component: {alert['component']}\n" +
+                              f"Time: {alert['timestamp']}\n" +
+                              (f"Acknowledged: {alert['acknowledged_at']}" if alert.get('acknowledged_at') else ""),
+                        inline=False
+                    )
+                
+                embed.set_footer(text=f"Page {len(pages)+1}/{(len(alerts)+9)//10}")
+                pages.append(embed)
+            
+            # Send paginated response
+            if len(pages) == 1:
+                await interaction.followup.send(embed=pages[0])
+            else:
+                # TODO: Implement proper pagination
+                await interaction.followup.send(embed=pages[0])
+            
         except Exception as e:
-            logger.error(f"Error reading logs: {e}")
-            return None
+            logger.error(f"Error managing alerts: {e}")
+            await interaction.followup.send(
+                "❌ An error occurred while managing alerts.",
+                ephemeral=True
+            )
     
-    async def _get_performance_metrics(self) -> dict:
-        """Get system performance metrics"""
-        try:
-            from datetime import datetime, timedelta
-            import psutil
-            
-            # Bot uptime (simplified)
-            uptime = "Unknown"
-            
-            # System metrics
-            cpu_usage = psutil.cpu_percent(interval=1)
-            memory = psutil.virtual_memory()
-            disk = psutil.disk_usage('.')
-            
-            # Command metrics (simplified)
-            total_commands = 0
-            commands_today = 0
-            command_errors = 0
-            
-            # Try to read command logs
-            try:
-                from pathlib import Path
-                logs_dir = Path("logs")
-                
-                # Count commands from today's command log
-                today_log = logs_dir / f"commands_{datetime.now().strftime('%Y%m')}.log"
-                if today_log.exists():
-                    with open(today_log, 'r', encoding='utf-8') as f:
-                        lines = f.readlines()
-                        today_str = datetime.now().strftime('%Y-%m-%d')
-                        commands_today = sum(1 for line in lines if today_str in line)
-                        total_commands = len(lines)
-            except:
-                pass
-            
-            return {
-                "bot_uptime": uptime,
-                "cpu_usage": cpu_usage,
-                "memory_usage": memory.percent,
-                "disk_usage": (disk.used / disk.total) * 100,
-                "total_commands": total_commands,
-                "commands_today": commands_today,
-                "command_errors": command_errors
-            }
-            
-        except ImportError:
-            # Fallback if psutil not available
-            return {
-                "bot_uptime": "Unknown",
-                "cpu_usage": 0,
-                "memory_usage": 0,
-                "disk_usage": 0,
-                "total_commands": 0,
-                "commands_today": 0,
-                "command_errors": 0
-            }
+    def _get_health_color(self, status: HealthStatus) -> int:
+        """Get embed color based on health status"""
+        return {
+            HealthStatus.HEALTHY: 0x00ff00,  # Green
+            HealthStatus.WARNING: 0xffaa00,  # Orange
+            HealthStatus.CRITICAL: 0xff0000,  # Red
+            HealthStatus.UNKNOWN: 0x808080   # Gray
+        }.get(status, 0x808080)
 
 def setup(bot):
     """Add the cog to the bot"""

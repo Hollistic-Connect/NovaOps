@@ -1,0 +1,15 @@
+{
+    "decisions": [],
+    "metadata": {
+        "last_updated": "2025-06-04T20:30:00Z",
+        "version": "1.0.0",
+        "schema_version": "1.0.0"
+    },
+    "settings": {
+        "auto_execute": false,
+        "require_approval": true,
+        "log_decisions": true,
+        "analyze_impact": true,
+        "check_hallucinations": true
+    }
+} 

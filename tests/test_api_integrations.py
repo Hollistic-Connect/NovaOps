@@ -32,17 +32,37 @@ async def test_all_integrations():
     # 1. Check API Configuration Status
     print_header("API Configuration Status")
     
-    api_config = get_api_config()
-    status = api_config.get_status_report()
+    config = get_api_config()
+    api_status = await check_apis()
+    
+    total_apis = len(config)
+    configured_apis = sum(1 for status in api_status.values() if status)
+    required_apis = {'openai', 'discord', 'github', 'notion'}
+    required_configured = sum(1 for api in required_apis if api in api_status and api_status[api])
+    
+    status_summary = {
+        'summary': {
+            'total_apis': total_apis,
+            'configured': configured_apis,
+            'percentage': (configured_apis / total_apis * 100) if total_apis > 0 else 0,
+            'required_total': len(required_apis),
+            'required_configured': required_configured,
+            'all_required_ready': required_configured == len(required_apis)
+        },
+        'missing_required': [
+            api for api in required_apis 
+            if api not in api_status or not api_status[api]
+        ]
+    }
     
     print(f"\n📊 Overall Status:")
-    print(f"   Total APIs: {status['summary']['total_apis']}")
-    print(f"   Configured: {status['summary']['configured']} ({status['summary']['percentage']:.1f}%)")
-    print(f"   Required APIs: {status['summary']['required_configured']}/{status['summary']['required_total']}")
+    print(f"   Total APIs: {status_summary['summary']['total_apis']}")
+    print(f"   Configured: {status_summary['summary']['configured']} ({status_summary['summary']['percentage']:.1f}%)")
+    print(f"   Required APIs: {status_summary['summary']['required_configured']}/{status_summary['summary']['required_total']}")
     
-    if not status['summary']['all_required_ready']:
+    if not status_summary['summary']['all_required_ready']:
         print(f"\n❌ Missing Required APIs:")
-        for api in status['missing_required']:
+        for api in status_summary['missing_required']:
             print(f"   - {api}")
     
     # 2. Test Individual APIs
@@ -50,7 +70,7 @@ async def test_all_integrations():
     
     # OpenAI
     print("\n1️⃣ OpenAI API:")
-    openai_key = api_config.get_api_key("openai")
+    openai_key = config['openai']['api_key']
     if openai_key:
         print(f"   ✅ API Key configured: {openai_key[:20]}...")
         # Test connection would go here
@@ -60,7 +80,7 @@ async def test_all_integrations():
     
     # Discord
     print("\n2️⃣ Discord Bot:")
-    discord_token = api_config.get_api_key("discord")
+    discord_token = config['discord']['token']
     if discord_token:
         print(f"   ✅ Bot token configured: {discord_token[:20]}...")
     else:
@@ -74,7 +94,7 @@ async def test_all_integrations():
         print("   ✅ Credentials file found")
         # Test Gmail API
         try:
-            gmail = get_gmail_api()
+            gmail = await get_gmail_api()
             if hasattr(gmail, 'service') and gmail.service:
                 print("   ✅ Gmail API authenticated")
             else:
@@ -92,10 +112,10 @@ async def test_all_integrations():
     
     # Stripe
     print("\n4️⃣ Stripe Payments:")
-    stripe_key = api_config.get_api_key("stripe")
+    stripe_key = os.getenv("STRIPE_API_KEY")
     if stripe_key:
         print(f"   ✅ API Key configured: {stripe_key[:20]}...")
-        stripe_int = get_stripe_integration()
+        stripe_int = await get_stripe_integration()
         if stripe_int.enabled:
             print("   ✅ Stripe integration active")
         else:
@@ -145,10 +165,35 @@ async def test_all_integrations():
     
     if not env_file.exists():
         print("\n⚠️ No .env file found!")
-        print("📝 Creating from template...")
+        print("📝 Creating template...")
         
-        # Generate template
-        template_content = api_config.generate_env_template()
+        # Generate template content
+        template_content = """# NovaOps Environment Configuration
+
+# OpenAI API
+OPENAI_API_KEY=
+OPENAI_ORG_ID=
+
+# Discord Bot
+DISCORD_BOT_TOKEN=
+DISCORD_GUILD_ID=
+
+# GitHub Integration
+GITHUB_TOKEN=
+GITHUB_REPO=
+
+# Notion Integration
+NOTION_TOKEN=
+NOTION_DATABASE_ID=
+
+# Stripe Integration
+STRIPE_API_KEY=
+STRIPE_WEBHOOK_SECRET=
+
+# MongoDB
+MONGODB_URI=
+"""
+        
         with open(env_template, 'w') as f:
             f.write(template_content)
         print(f"✅ Created {env_template}")
@@ -159,7 +204,7 @@ async def test_all_integrations():
     # 5. Test Brain Integration
     print_header("NovaOps Brain Integration")
     
-    brain = get_brain()
+    brain = await get_brain()
     brain_health = brain.get_brain_health()
     
     print(f"\n🧠 Brain Status:")
@@ -169,10 +214,10 @@ async def test_all_integrations():
     # 6. Next Steps
     print_header("Next Steps")
     
-    missing_count = len(status['missing_required'])
+    missing_count = len(status_summary['missing_required'])
     if missing_count > 0:
         print(f"\n⚠️ Configure {missing_count} missing required APIs:")
-        for i, api in enumerate(status['missing_required'], 1):
+        for i, api in enumerate(status_summary['missing_required'], 1):
             print(f"   {i}. {api}")
     
     print("\n📋 Remaining Tasks:")
@@ -190,18 +235,18 @@ async def test_all_integrations():
     
     report = {
         "generated_at": datetime.now().isoformat(),
-        "api_status": status,
+        "api_status": status_summary,
         "brain_health": brain_health,
         "setup_checklist": {
             "env_file": env_file.exists(),
             "gmail_credentials": gmail_creds.exists(),
-            "required_apis_ready": status['summary']['all_required_ready']
+            "required_apis_ready": status_summary['summary']['all_required_ready']
         },
         "recommendations": []
     }
     
     # Add recommendations
-    if not status['summary']['all_required_ready']:
+    if not status_summary['summary']['all_required_ready']:
         report['recommendations'].append("Configure all required APIs before deployment")
     
     if brain_health['availability_percentage'] < 80:
@@ -214,6 +259,8 @@ async def test_all_integrations():
     
     print(f"\n📄 Full report saved to: {report_file}")
     print("\n✨ Integration test complete!")
+    
+    return status_summary
 
 # Create quick setup scripts
 def create_setup_scripts():
@@ -223,19 +270,24 @@ def create_setup_scripts():
     gmail_setup = '''#!/usr/bin/env python3
 """Gmail API Setup Helper"""
 import os
+import asyncio
 from integrations.gmail_api import get_gmail_api
 
-print("Setting up Gmail API...")
-gmail = get_gmail_api()
+async def setup_gmail():
+    print("Setting up Gmail API...")
+    gmail = await get_gmail_api()
 
-if gmail.service:
-    print("✅ Gmail API already authenticated!")
-else:
-    print("Starting authentication flow...")
-    print("A browser window will open for Google authentication")
-    # The get_gmail_api() call will trigger auth flow if needed
+    if gmail.service:
+        print("✅ Gmail API already authenticated!")
+    else:
+        print("Starting authentication flow...")
+        print("A browser window will open for Google authentication")
+        # The get_gmail_api() call will trigger auth flow if needed
 
-print("\\nSetup complete!")
+    print("\\nSetup complete!")
+
+if __name__ == "__main__":
+    asyncio.run(setup_gmail())
 '''
     
     with open("setup_gmail.py", "w", encoding="utf-8") as f:

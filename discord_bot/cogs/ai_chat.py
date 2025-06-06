@@ -1,27 +1,77 @@
 """
-NovaOps AI Chat Cog
-Handles AI conversation and question commands
+NovaOps Discord Bot AI Chat Cog
+Handles AI chat interactions in Discord
 """
 
 import logging
-from typing import Optional
+import asyncio
+from typing import Dict, Any, Optional
+from datetime import datetime
 
 import nextcord
 from nextcord.ext import commands
 
-from utils.ai_connector import get_ai_connector
+from core.llm import get_llm_interface
+from core.brain import get_novaops_brain
+from core.hallucination_manager import get_hallucination_manager, HallucinationType, ConfidenceLevel
+from core.memory import get_memory_system
 from utils.logger import log_command_usage, log_error
 
 logger = logging.getLogger('novaops.discord.cogs.ai_chat')
 
 class AIChatCog(commands.Cog):
-    """AI Chat and Question Commands"""
+    """AI Chat Commands"""
     
     def __init__(self, bot):
         """Initialize the AI Chat cog"""
         self.bot = bot
-        self.ai_connector = get_ai_connector()
+        self.llm = None
+        self.brain = None
+        self.hallucination_manager = None
+        self.memory = None
+        self._ready = asyncio.Event()
+        self._init_lock = asyncio.Lock()
+        self._init_task = None
         logger.info("✅ AI Chat cog initialized")
+    
+    async def ensure_initialized(self):
+        """Ensure managers are initialized"""
+        if self._ready.is_set():
+            return
+        
+        async with self._init_lock:
+            if self._init_task is None:
+                self._init_task = asyncio.create_task(self._init_managers())
+            
+            try:
+                await asyncio.wait_for(self._init_task, timeout=30.0)
+                await self._ready.wait()
+            except asyncio.TimeoutError:
+                logger.error("❌ Timeout waiting for managers to initialize")
+                raise RuntimeError("Failed to initialize AI managers")
+            except Exception as e:
+                logger.error(f"❌ Error initializing managers: {e}")
+                logger.exception(e)
+                raise
+    
+    async def _init_managers(self):
+        """Initialize required managers"""
+        try:
+            self.llm = await get_llm_interface()
+            self.brain = await get_novaops_brain()
+            self.hallucination_manager = await get_hallucination_manager()
+            self.memory = await get_memory_system()
+            self._ready.set()
+            logger.info("✅ AI managers initialized successfully")
+        except Exception as e:
+            logger.error(f"❌ Failed to initialize managers: {e}")
+            logger.exception(e)
+            self._ready.clear()
+            raise
+    
+    async def cog_before_invoke(self, ctx: commands.Context):
+        """Ensure initialization before any command"""
+        await self.ensure_initialized()
     
     @nextcord.slash_command(
         name="ask",
@@ -31,18 +81,20 @@ class AIChatCog(commands.Cog):
         self,
         interaction: nextcord.Interaction,
         question: str = nextcord.SlashOption(
-            description="Your question for NovaOps AI",
+            description="Your question for the AI",
             required=True
         ),
-        private: bool = nextcord.SlashOption(
-            description="Make response private (only you can see it)",
+        context: str = nextcord.SlashOption(
+            description="Additional context (optional)",
             required=False,
-            default=False
+            default=""
         )
     ):
-        """Ask NovaOps AI a question"""
+        """Ask the AI a question"""
         try:
-            # Log command usage
+            # Ensure initialization
+            await self.ensure_initialized()
+            
             log_command_usage(
                 str(interaction.user.id),
                 interaction.user.display_name,
@@ -50,304 +102,226 @@ class AIChatCog(commands.Cog):
                 str(interaction.guild_id) if interaction.guild else None
             )
             
-            # Show that we're processing
-            await interaction.response.defer(ephemeral=private)
+            await interaction.response.defer()
             
-            # Prepare user context
-            user_context = {
-                "username": interaction.user.display_name,
-                "user_id": str(interaction.user.id),
-                "channel": interaction.channel.name if hasattr(interaction.channel, 'name') else "DM",
-                "guild": interaction.guild.name if interaction.guild else "DM"
+            # Create context
+            chat_context = {
+                'user_id': str(interaction.user.id),
+                'username': interaction.user.display_name,
+                'channel_id': str(interaction.channel_id),
+                'guild_id': str(interaction.guild_id) if interaction.guild else None,
+                'timestamp': datetime.now().isoformat(),
+                'additional_context': context if context else None
             }
             
-            # Get AI response
-            response = await self.ai_connector.ask_question(question, user_context)
+            # Check for hallucinations in the question
+            hallucination_check = await self.hallucination_manager.check_content(
+                content=question,
+                context=chat_context
+            )
             
-            # Create embed for response
+            if hallucination_check.detected and hallucination_check.confidence >= ConfidenceLevel.HIGH:
+                embed = nextcord.Embed(
+                    title="⚠️ Potential Hallucination Detected",
+                    description="Your question contains potentially incorrect or hallucinated information.",
+                    color=0xff9900
+                )
+                embed.add_field(
+                    name="Details",
+                    value=hallucination_check.details,
+                    inline=False
+                )
+                embed.add_field(
+                    name="Suggestion",
+                    value="Please rephrase your question to be more factual.",
+                    inline=False
+                )
+                await interaction.followup.send(embed=embed, ephemeral=True)
+                return
+            
+            # Get relevant memory context
+            memory_context = await self.memory.search_relevant(
+                query=question,
+                limit=5
+            )
+            
+            # Generate response
+            response = await self.llm.generate_with_fallback(
+                prompt=question,
+                context={
+                    **chat_context,
+                    'memory': memory_context
+                }
+            )
+            
+            # Check response for hallucinations
+            response_check = await self.hallucination_manager.check_content(
+                content=response,
+                context={
+                    **chat_context,
+                    'is_response': True,
+                    'question': question
+                }
+            )
+            
+            # Create response embed
             embed = nextcord.Embed(
-                title="🧠 NovaOps AI Response",
+                title="🤖 NovaOps AI Response",
                 description=response,
-                color=0x00ff00
-            )
-            embed.add_field(
-                name="Question",
-                value=question[:1000] + ("..." if len(question) > 1000 else ""),
-                inline=False
-            )
-            embed.set_footer(
-                text=f"Asked by {interaction.user.display_name}",
-                icon_url=interaction.user.avatar.url if interaction.user.avatar else None
+                color=0x00ff00 if not response_check.detected else 0xff9900
             )
             
-            # Send response
-            await interaction.followup.send(embed=embed, ephemeral=private)
+            if response_check.detected:
+                embed.add_field(
+                    name="⚠️ Confidence Warning",
+                    value="This response may contain uncertainties. Please verify critical information.",
+                    inline=False
+                )
+                
+                if response_check.details:
+                    embed.add_field(
+                        name="Details",
+                        value=response_check.details,
+                        inline=False
+                    )
+            
+            # Add context if relevant memory was found
+            if memory_context:
+                context_text = "Based on:\n" + "\n".join([
+                    f"• {mem.get('summary', 'Previous interaction')}"
+                    for mem in memory_context[:3]
+                ])
+                embed.add_field(
+                    name="Context Used",
+                    value=context_text,
+                    inline=False
+                )
+            
+            # Store interaction in memory
+            await self.memory.store_interaction(
+                user_id=str(interaction.user.id),
+                content=question,
+                response=response,
+                context=chat_context,
+                hallucination_check=response_check.to_dict() if response_check else None
+            )
+            
+            await interaction.followup.send(embed=embed)
             
         except Exception as e:
-            log_error("ai_chat", e, {"user": str(interaction.user.id), "question": question[:100]})
+            error_msg = f"Error processing question: {str(e)}"
+            log_error("ai_chat", e, {
+                "user": str(interaction.user.id),
+                "question": question[:100],
+                "error": error_msg
+            })
+            logger.exception(e)
             
-            error_embed = nextcord.Embed(
-                title="❌ Error",
-                description=f"Sorry, I encountered an error processing your question: {str(e)[:200]}...",
-                color=0xff0000
+            await interaction.followup.send(
+                f"❌ {error_msg}",
+                ephemeral=True
             )
-            
-            try:
-                await interaction.followup.send(embed=error_embed, ephemeral=True)
-            except:
-                await interaction.response.send_message(
-                    f"❌ Error processing question: {str(e)[:100]}...",
-                    ephemeral=True
-                )
     
     @nextcord.slash_command(
-        name="chat",
-        description="Start an extended chat session with NovaOps AI"
+        name="hallucination-stats",
+        description="Get hallucination detection statistics"
     )
-    async def chat_command(
+    async def hallucination_stats_command(
         self,
-        interaction: nextcord.Interaction,
-        topic: str = nextcord.SlashOption(
-            description="What would you like to chat about?",
-            required=False,
-            default="general"
-        )
+        interaction: nextcord.Interaction
     ):
-        """Start an extended chat session"""
+        """Get hallucination detection stats"""
         try:
+            # Ensure initialization
+            await self.ensure_initialized()
+            
             log_command_usage(
                 str(interaction.user.id),
                 interaction.user.display_name,
-                f"chat: {topic}",
+                "hallucination-stats",
                 str(interaction.guild_id) if interaction.guild else None
             )
             
-            # Create chat session embed
+            await interaction.response.defer()
+            
+            # Get stats from hallucination manager
+            stats = await self.hallucination_manager.get_stats()
+            
             embed = nextcord.Embed(
-                title="💬 NovaOps AI Chat Session",
-                description=f"Starting chat session about: **{topic}**\n\nUse `/ask` to continue the conversation!",
+                title="🔍 Hallucination Detection Stats",
                 color=0x0099ff
             )
+            
+            # Total checks
             embed.add_field(
-                name="Available Commands",
-                value="• `/ask [question]` - Ask a question\n• `/status` - Check system status\n• `/help` - See all commands",
-                inline=False
-            )
-            embed.set_footer(text="💡 Tip: Use the 'private' option in /ask to keep responses private")
-            
-            await interaction.response.send_message(embed=embed)
-            
-        except Exception as e:
-            log_error("ai_chat", e, {"user": str(interaction.user.id), "topic": topic})
-            await interaction.response.send_message(
-                f"❌ Error starting chat: {str(e)[:100]}...",
-                ephemeral=True
-            )
-    
-    @nextcord.slash_command(
-        name="summarize-meeting",
-        description="Summarize the last recorded meeting"
-    )
-    async def summarize_meeting_command(
-        self,
-        interaction: nextcord.Interaction,
-        meeting_id: str = nextcord.SlashOption(
-            description="Meeting ID (optional - uses latest if not provided)",
-            required=False,
-            default=""
-        )
-    ):
-        """Summarize a recorded meeting"""
-        try:
-            log_command_usage(
-                str(interaction.user.id),
-                interaction.user.display_name,
-                f"summarize-meeting: {meeting_id}",
-                str(interaction.guild_id) if interaction.guild else None
-            )
-            
-            await interaction.response.defer()
-            
-            # Try to get meeting summary
-            from pathlib import Path
-            import json
-            
-            meeting_logs_dir = Path("logs/meeting_logs")
-            
-            if not meeting_logs_dir.exists():
-                await interaction.followup.send(
-                    "❌ No meeting logs found. Start a recording with `/start-recording` first!",
-                    ephemeral=True
-                )
-                return
-            
-            # Find the meeting file
-            meeting_files = list(meeting_logs_dir.glob("*.json"))
-            
-            if not meeting_files:
-                await interaction.followup.send(
-                    "❌ No recorded meetings found. Use `/start-recording` to capture meetings!",
-                    ephemeral=True
-                )
-                return
-            
-            # Use latest meeting if no ID provided
-            if not meeting_id:
-                meeting_file = max(meeting_files, key=lambda f: f.stat().st_mtime)
-            else:
-                # Find meeting by ID
-                meeting_file = None
-                for file in meeting_files:
-                    if meeting_id in file.name:
-                        meeting_file = file
-                        break
-                
-                if not meeting_file:
-                    await interaction.followup.send(
-                        f"❌ Meeting with ID '{meeting_id}' not found.",
-                        ephemeral=True
-                    )
-                    return
-            
-            # Load meeting data
-            with open(meeting_file, 'r', encoding='utf-8') as f:
-                meeting_data = json.load(f)
-            
-            # Create summary embed
-            embed = nextcord.Embed(
-                title="📋 Meeting Summary",
-                color=0x00ff00
-            )
-            
-            # Basic info
-            duration = meeting_data.get("duration_minutes", 0)
-            embed.add_field(
-                name="📅 Meeting Info",
-                value=f"Duration: {duration:.1f} minutes\nDate: {meeting_data.get('start_time', 'Unknown')[:10]}",
+                name="Total Checks",
+                value=str(stats['total_checks']),
                 inline=True
             )
             
-            # Analysis
-            analysis = meeting_data.get("analysis", {})
-            
-            # Summary
-            summary = analysis.get("summary", "No summary available")
-            if len(summary) > 1000:
-                summary = summary[:1000] + "..."
+            # Detected hallucinations
             embed.add_field(
-                name="📝 Summary",
-                value=summary,
-                inline=False
+                name="Detected",
+                value=str(stats['total_detected']),
+                inline=True
             )
             
-            # Tasks
-            tasks = analysis.get("tasks", [])
-            if tasks:
-                task_text = "\n".join([f"• {task}" for task in tasks[:5]])
-                if len(tasks) > 5:
-                    task_text += f"\n... and {len(tasks) - 5} more"
+            # Detection rate
+            detection_rate = (stats['total_detected'] / stats['total_checks'] * 100) if stats['total_checks'] > 0 else 0
+            embed.add_field(
+                name="Detection Rate",
+                value=f"{detection_rate:.1f}%",
+                inline=True
+            )
+            
+            # By type
+            type_counts = stats.get('by_type', {})
+            type_text = "\n".join([
+                f"{htype.title()}: {count}"
+                for htype, count in type_counts.items()
+            ])
+            embed.add_field(
+                name="By Type",
+                value=type_text or "No data",
+                inline=True
+            )
+            
+            # By confidence
+            confidence_counts = stats.get('by_confidence', {})
+            confidence_text = "\n".join([
+                f"{conf.title()}: {count}"
+                for conf, count in confidence_counts.items()
+            ])
+            embed.add_field(
+                name="By Confidence",
+                value=confidence_text or "No data",
+                inline=True
+            )
+            
+            # Recent examples
+            if stats.get('recent_examples'):
+                examples_text = "\n".join([
+                    f"• {example[:100]}..."
+                    for example in stats['recent_examples'][:3]
+                ])
                 embed.add_field(
-                    name="✅ Action Items",
-                    value=task_text,
+                    name="Recent Examples",
+                    value=examples_text,
                     inline=False
                 )
-            
-            # Decisions
-            decisions = analysis.get("decisions", [])
-            if decisions:
-                decision_text = "\n".join([f"• {decision}" for decision in decisions[:3]])
-                if len(decisions) > 3:
-                    decision_text += f"\n... and {len(decisions) - 3} more"
-                embed.add_field(
-                    name="🎯 Decisions Made",
-                    value=decision_text,
-                    inline=False
-                )
-            
-            embed.set_footer(text=f"Meeting ID: {meeting_data.get('session_id', 'unknown')[:16]}")
             
             await interaction.followup.send(embed=embed)
             
         except Exception as e:
-            log_error("ai_chat", e, {"user": str(interaction.user.id), "meeting_id": meeting_id})
+            error_msg = f"Error getting stats: {str(e)}"
+            log_error("ai_chat", e, {
+                "user": str(interaction.user.id),
+                "error": error_msg
+            })
+            logger.exception(e)
+            
             await interaction.followup.send(
-                f"❌ Error summarizing meeting: {str(e)[:100]}...",
-                ephemeral=True
-            )
-    
-    @nextcord.slash_command(
-        name="brainstorm",
-        description="Brainstorm ideas with NovaOps AI"
-    )
-    async def brainstorm_command(
-        self,
-        interaction: nextcord.Interaction,
-        topic: str = nextcord.SlashOption(
-            description="What would you like to brainstorm about?",
-            required=True
-        ),
-        context: str = nextcord.SlashOption(
-            description="Additional context or constraints",
-            required=False,
-            default=""
-        )
-    ):
-        """Brainstorm ideas with AI"""
-        try:
-            log_command_usage(
-                str(interaction.user.id),
-                interaction.user.display_name,
-                f"brainstorm: {topic[:30]}",
-                str(interaction.guild_id) if interaction.guild else None
-            )
-            
-            await interaction.response.defer()
-            
-            # Prepare brainstorming prompt
-            prompt = f"Let's brainstorm ideas about: {topic}"
-            if context:
-                prompt += f"\nContext: {context}"
-            prompt += "\nPlease provide creative, actionable ideas with brief explanations."
-            
-            # Get user context
-            user_context = {
-                "username": interaction.user.display_name,
-                "user_id": str(interaction.user.id),
-                "channel": interaction.channel.name if hasattr(interaction.channel, 'name') else "DM",
-                "guild": interaction.guild.name if interaction.guild else "DM"
-            }
-            
-            # Get AI response
-            response = await self.ai_connector.ask_question(prompt, user_context)
-            
-            # Create embed
-            embed = nextcord.Embed(
-                title="🧠 Brainstorming Session",
-                description=response,
-                color=0xffaa00
-            )
-            embed.add_field(
-                name="Topic",
-                value=topic,
-                inline=True
-            )
-            if context:
-                embed.add_field(
-                    name="Context", 
-                    value=context[:500] + ("..." if len(context) > 500 else ""),
-                    inline=True
-                )
-            embed.set_footer(
-                text=f"Brainstormed with {interaction.user.display_name}",
-                icon_url=interaction.user.avatar.url if interaction.user.avatar else None
-            )
-            
-            await interaction.followup.send(embed=embed)
-            
-        except Exception as e:
-            log_error("ai_chat", e, {"user": str(interaction.user.id), "topic": topic})
-            await interaction.followup.send(
-                f"❌ Error during brainstorming: {str(e)[:100]}...",
+                f"❌ {error_msg}",
                 ephemeral=True
             )
 

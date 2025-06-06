@@ -1,0 +1,15 @@
+{
+    "meetings": [],
+    "metadata": {
+        "last_updated": "2025-06-04T20:23:00Z",
+        "version": "1.0.0",
+        "schema_version": "1.0.0"
+    },
+    "settings": {
+        "auto_transcribe": true,
+        "save_recordings": true,
+        "analyze_sentiment": true,
+        "extract_tasks": true,
+        "summarize": true
+    }
+} 

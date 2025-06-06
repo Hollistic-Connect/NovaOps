@@ -1,0 +1,19 @@
+{
+    "metrics": [],
+    "metadata": {
+        "last_updated": "2025-06-04T20:30:00Z",
+        "version": "1.0.0",
+        "schema_version": "1.0.0"
+    },
+    "settings": {
+        "collect_metrics": true,
+        "alert_thresholds": {
+            "cpu_usage": 80,
+            "memory_usage": 80,
+            "disk_usage": 80,
+            "error_rate": 0.1
+        },
+        "metrics_retention_days": 30,
+        "sampling_interval_seconds": 60
+    }
+} 

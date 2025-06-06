@@ -1,0 +1,25 @@
+{
+    "discord": {
+        "prefix": "!",
+        "token": "",
+        "guild_id": "",
+        "client_id": "",
+        "command_cooldown": 3,
+        "max_response_length": 2000
+    },
+    "openai": {
+        "api_key": "",
+        "model": "gpt-4-turbo-preview",
+        "temperature": 0.7,
+        "max_tokens": 2048
+    },
+    "database": {
+        "type": "sqlite",
+        "path": "data/novaops.db"
+    },
+    "logging": {
+        "level": "INFO",
+        "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+        "file": "logs/novaops.log"
+    }
+} 

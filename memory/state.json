@@ -1,1 +1,18 @@
-{"agents": {}, "automations": {}, "last_updated": "2025-05-25T01:00:00Z"}
+{
+    "system_status": "initializing",
+    "agents": {
+        "task_master": "ready",
+        "ai_monitor": "ready",
+        "bug_tracker": "ready",
+        "app_health": "ready",
+        "ops_commander": "ready"
+    },
+    "last_update": "2025-06-04T23:56:00Z",
+    "active_tasks": 0,
+    "completed_tasks": 0,
+    "system_health": {
+        "cpu_usage": 0,
+        "memory_usage": 0,
+        "disk_usage": 0
+    }
+}

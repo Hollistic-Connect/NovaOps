@@ -1,0 +1,15 @@
+{
+    "archives": [],
+    "metadata": {
+        "last_updated": "2025-06-04T20:30:00Z",
+        "version": "1.0.0",
+        "schema_version": "1.0.0"
+    },
+    "settings": {
+        "auto_archive": true,
+        "archive_frequency": "monthly",
+        "retention_period": "1 year",
+        "compression": true,
+        "encrypt": true
+    }
+} 

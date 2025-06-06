@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block title %}Alerts - MystiConnect AI{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1>System Alerts</h1>
+                    <p class="text-muted">View and manage MystiConnect AI system alerts</p>
+                </div>
+                <div>
+                    <button class="btn btn-outline-secondary me-2" id="markAllRead">
+                        <i class="fas fa-check-double"></i> Mark All as Read
+                    </button>
+                    <button class="btn btn-primary" id="refreshAlerts">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Alert Filters</h5>
+                </div>
+                <div class="card-body">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-primary active" data-filter="all">All</button>
+                        <button type="button" class="btn btn-outline-danger" data-filter="urgent">Urgent</button>
+                        <button type="button" class="btn btn-outline-warning" data-filter="warning">Warning</button>
+                        <button type="button" class="btn btn-outline-info" data-filter="info">Info</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">System Alerts</h5>
+                    <span class="badge bg-primary">{{ alerts|length }} Alerts</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush" id="alertsList">
+                        {% if alerts %}
+                            {% for alert in alerts %}
+                            <div class="list-group-item alert-item {% if not alert.read %}unread{% endif %}" data-alert-type="{{ alert.type }}">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h5 class="mb-1">
+                                        {% if alert.type == 'urgent' %}
+                                        <span class="badge bg-danger">Urgent</span>
+                                        {% elif alert.type == 'warning' %}
+                                        <span class="badge bg-warning">Warning</span>
+                                        {% else %}
+                                        <span class="badge bg-info">Info</span>
+                                        {% endif %}
+                                        {{ alert.title }}
+                                    </h5>
+                                    <small class="text-muted">{{ alert.timestamp }}</small>
+                                </div>
+                                <p class="mb-1">{{ alert.message }}</p>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <small class="text-muted">Alert ID: {{ alert.id }}</small>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-secondary mark-read" data-alert-id="{{ alert.id }}">
+                                            <i class="fas fa-check"></i> Mark as Read
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger dismiss-alert" data-alert-id="{{ alert.id }}">
+                                            <i class="fas fa-times"></i> Dismiss
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="list-group-item text-center p-4">
+                                <h5 class="text-muted">No alerts found</h5>
+                                <p>The system is running smoothly.</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Filter alerts
+        const filterButtons = document.querySelectorAll('[data-filter]');
+        const alertItems = document.querySelectorAll('.alert-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                // Show/hide alerts based on filter
+                alertItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-alert-type') === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Mark alert as read
+        const markReadButtons = document.querySelectorAll('.mark-read');
+        markReadButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const alertId = this.getAttribute('data-alert-id');
+                const alertItem = this.closest('.alert-item');
+                alertItem.classList.remove('unread');
+                
+                // In a real app, would call an API to mark as read
+                console.log(`Marking alert ${alertId} as read`);
+                
+                // Hide the mark as read button
+                this.style.display = 'none';
+            });
+        });
+        
+        // Dismiss alert
+        const dismissButtons = document.querySelectorAll('.dismiss-alert');
+        dismissButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const alertId = this.getAttribute('data-alert-id');
+                const alertItem = this.closest('.alert-item');
+                
+                // Animate removal
+                alertItem.style.opacity = '0';
+                setTimeout(() => {
+                    alertItem.remove();
+                    
+                    // Update alert count
+                    const alertCount = document.querySelectorAll('.alert-item').length;
+                    document.querySelector('.badge.bg-primary').textContent = `${alertCount} Alerts`;
+                    
+                    // Show "no alerts" message if no alerts remain
+                    if (alertCount === 0) {
+                        const noAlertsMessage = document.createElement('div');
+                        noAlertsMessage.className = 'list-group-item text-center p-4';
+                        noAlertsMessage.innerHTML = `
+                            <h5 class="text-muted">No alerts found</h5>
+                            <p>The system is running smoothly.</p>
+                        `;
+                        document.getElementById('alertsList').appendChild(noAlertsMessage);
+                    }
+                }, 300);
+                
+                // In a real app, would call an API to dismiss the alert
+                console.log(`Dismissing alert ${alertId}`);
+            });
+        });
+        
+        // Mark all as read
+        document.getElementById('markAllRead').addEventListener('click', function() {
+            const unreadAlerts = document.querySelectorAll('.alert-item.unread');
+            unreadAlerts.forEach(alert => {
+                alert.classList.remove('unread');
+                alert.querySelector('.mark-read').style.display = 'none';
+            });
+            
+            // In a real app, would call an API to mark all as read
+            console.log('Marking all alerts as read');
+        });
+        
+        // Refresh alerts
+        document.getElementById('refreshAlerts').addEventListener('click', function() {
+            // Show loading spinner
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing';
+            
+            // In a real app, would fetch fresh alerts
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-sync"></i> Refresh';
+                // For demo, just reload the page
+                window.location.reload();
+            }, 1000);
+        });
+    });
+</script>
+
+<style>
+    .alert-item {
+        transition: opacity 0.3s ease;
+    }
+    
+    .alert-item.unread {
+        border-left: 4px solid #0d6efd;
+        background-color: rgba(13, 110, 253, 0.05);
+    }
+    
+    [data-alert-type="urgent"] {
+        border-left: 4px solid #dc3545;
+    }
+    
+    [data-alert-type="warning"] {
+        border-left: 4px solid #ffc107;
+    }
+    
+    [data-alert-type="info"] {
+        border-left: 4px solid #0dcaf0;
+    }
+</style> 

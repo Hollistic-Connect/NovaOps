@@ -270,5 +270,21 @@
     "category": "health",
     "success": true,
     "message": "System health: healthy"
+  },
+  {
+    "timestamp": "2025-06-04T23:13:19.407539",
+    "module": "brain_integration",
+    "action": "generate_unified_status",
+    "category": "health",
+    "success": true,
+    "message": "System health: critical"
+  },
+  {
+    "timestamp": "2025-06-04T23:13:19.411995",
+    "module": "brain_integration",
+    "action": "workflow_morning_briefing",
+    "category": "strategy",
+    "success": false,
+    "message": "Workflow failed: 'coroutine' object has no attribute 'get_overdue_tasks'"
   }
 ]

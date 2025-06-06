@@ -109,3 +109,51 @@ Weekly review posted by auto_report.py
 Overdue tasks automatically escalated in priority or reassigned if idle
 
 This protocol ensures that every action item in the MystiConnect ecosystem is detected, structured, tracked, and executed through an intelligent, sovereign AI backbone.
+
+# Task Creation Protocols
+
+## Task Definition
+```
+Title: [Brief, descriptive title]
+Description: [Detailed task description]
+Priority: [HIGH/MEDIUM/LOW]
+Due Date: [YYYY-MM-DD]
+Assignee: [Username]
+Tags: [List of relevant tags]
+```
+
+## Task Types
+
+### Development Task
+```
+Type: Development
+Language: [Programming language]
+Dependencies: [Required libraries/tools]
+Testing Requirements: [Test specifications]
+Documentation: [Documentation needs]
+```
+
+### Bug Fix Task
+```
+Type: Bug Fix
+Severity: [Critical/High/Medium/Low]
+Steps to Reproduce: [List steps]
+Expected Behavior: [What should happen]
+Actual Behavior: [What is happening]
+```
+
+### Feature Request
+```
+Type: Feature
+Impact: [High/Medium/Low]
+User Story: [As a user, I want to...]
+Acceptance Criteria: [List criteria]
+Design Requirements: [UI/UX needs]
+```
+
+## Task Workflow
+1. Creation: Define task using appropriate template
+2. Review: Validate task details and requirements
+3. Assignment: Assign to team member
+4. Tracking: Monitor progress and updates
+5. Completion: Verify and close task

@@ -1,0 +1,10 @@
+{
+  "roles": {
+    "admin": [
+      "manage_channels",
+      "manage_server",
+      "manage_roles"
+    ],
+    "": []
+  }
+}

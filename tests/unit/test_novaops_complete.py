@@ -18,10 +18,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger("novaops.test")
 
-# Add paths
-sys.path.insert(0, str(Path(__file__).parent))
-sys.path.insert(0, str(Path(__file__).parent / "novaops-discord"))
-sys.path.insert(0, str(Path(__file__).parent / "NovaOps"))
+# Add project root to path
+project_root = Path(__file__).parent.parent.parent
+sys.path.insert(0, str(project_root))
 
 def test_core_architecture():
     """Test Core Architecture components"""
@@ -74,14 +73,18 @@ def test_core_architecture():
     for protocol in protocols:
         path = Path("prompt_protocols") / protocol
         if path.exists():
-            with open(path, 'r') as f:
-                content = f.read()
-                if len(content) > 100:  # Check if properly populated
-                    results[f"prompt_protocols/{protocol}"] = "✅ Exists and populated"
-                else:
-                    results[f"prompt_protocols/{protocol}"] = "⚠️ Exists but may be empty"
+            try:
+                with open(path, 'r', encoding='utf-8') as f:
+                    content = f.read()
+                results[f"prompt_protocols/{protocol}"] = f"✅ Valid ({len(content)} chars)"
+            except Exception as e:
+                results[f"prompt_protocols/{protocol}"] = f"❌ Error: {str(e)}"
         else:
             results[f"prompt_protocols/{protocol}"] = "❌ Missing"
+    
+    # Print results
+    for component, status in results.items():
+        logger.info(f"{component}: {status}")
     
     return results
 

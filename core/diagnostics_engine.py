@@ -55,6 +55,7 @@ import time
 import traceback
 from collections import deque
 import statistics
+import uuid
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -184,8 +185,31 @@ class DiagnosticsEngine:
             'error_rate_warning': 0.05,
             'error_rate_critical': 0.10,
             'latency_warning_ms': 1000,
-            'latency_critical_ms': 3000
+            'latency_critical_ms': 3000,
+            'component_error_threshold': 3,  # Number of errors before marking component as unhealthy
+            'component_latency_threshold': 5000,  # ms
+            'memory_leak_threshold': 0.1,  # 10% growth rate
+            'connection_failure_threshold': 3  # Number of failures before alert
         }
+        
+        # Alert handlers
+        self.alert_handlers: Dict[str, List[Callable]] = {}
+        self.alert_history: deque = deque(maxlen=1000)
+        self.alert_aggregation_window = 300  # 5 minutes
+        self.alert_cooldown = {}  # alert_type -> last alert time
+        
+        # Component health history
+        self.component_health_history: Dict[str, deque] = {}
+        self.component_error_counts: Dict[str, int] = {}
+        self.component_latency_history: Dict[str, deque] = {}
+        
+        # Memory tracking
+        self.memory_snapshots: deque = deque(maxlen=100)
+        self.last_memory_snapshot_time = datetime.now()
+        self.memory_snapshot_interval = 300  # 5 minutes
+        
+        # Connection tracking
+        self.connection_failures: Dict[str, List[datetime]] = {}
         
         # Initialize
         self._init_storage()
@@ -407,34 +431,138 @@ class DiagnosticsEngine:
                 metadata={'user_id': user_id, 'error': error}
             )
     
-    def _create_alert(self, component: str, severity: HealthStatus, message: str):
-        """Create an alert"""
+    def register_alert_handler(self, alert_type: str, handler: Callable) -> None:
+        """Register a handler for specific alert types"""
+        if alert_type not in self.alert_handlers:
+            self.alert_handlers[alert_type] = []
+        self.alert_handlers[alert_type].append(handler)
+
+    def _create_alert(self, component: str, status: HealthStatus, message: str, 
+                     alert_type: str = "system", data: Optional[Dict[str, Any]] = None) -> None:
+        """Create and process an alert"""
+        now = datetime.now()
+        
+        # Check alert cooldown
+        cooldown_key = f"{alert_type}:{component}"
+        if cooldown_key in self.alert_cooldown:
+            last_alert = self.alert_cooldown[cooldown_key]
+            if (now - last_alert).total_seconds() < self.alert_aggregation_window:
+                return
+        
         alert = {
-            'id': f"alert_{datetime.now().strftime('%Y%m%d%H%M%S')}_{len(self.alerts)}",
+            'id': str(uuid.uuid4()),
+            'timestamp': now.isoformat(),
             'component': component,
-            'severity': severity.value,
+            'status': status.value,
             'message': message,
-            'timestamp': datetime.now().isoformat(),
-            'acknowledged': False
+            'type': alert_type,
+            'acknowledged': False,
+            'data': data or {}
         }
         
+        # Store alert
         self.alerts.append(alert)
-        logger.warning(f"Alert created: {component} - {severity.value} - {message}")
-    
-    def acknowledge_alert(self, alert_id: str):
-        """Acknowledge an alert"""
-        for alert in self.alerts:
-            if alert['id'] == alert_id:
-                alert['acknowledged'] = True
-                alert['acknowledged_at'] = datetime.now().isoformat()
-                logger.info(f"Alert acknowledged: {alert_id}")
-                return True
-        return False
-    
-    def get_active_alerts(self) -> List[Dict[str, Any]]:
-        """Get all active (unacknowledged) alerts"""
-        return [a for a in self.alerts if not a['acknowledged']]
-    
+        self.alert_history.append(alert)
+        self.alert_cooldown[cooldown_key] = now
+        
+        # Notify handlers
+        if alert_type in self.alert_handlers:
+            for handler in self.alert_handlers[alert_type]:
+                try:
+                    handler(alert)
+                except Exception as e:
+                    logger.error(f"Error in alert handler: {e}")
+
+    async def _track_component_health(self, component: str, health_check: HealthCheck) -> None:
+        """Track component health over time"""
+        if component not in self.component_health_history:
+            self.component_health_history[component] = deque(maxlen=100)
+            self.component_error_counts[component] = 0
+            self.component_latency_history[component] = deque(maxlen=100)
+        
+        self.component_health_history[component].append(health_check)
+        self.component_latency_history[component].append(health_check.response_time_ms)
+        
+        # Update error count
+        if health_check.status in [HealthStatus.WARNING, HealthStatus.CRITICAL]:
+            self.component_error_counts[component] += 1
+        else:
+            self.component_error_counts[component] = max(0, self.component_error_counts[component] - 1)
+        
+        # Check for persistent issues
+        if self.component_error_counts[component] >= self.thresholds['component_error_threshold']:
+            self._create_alert(
+                component=component,
+                status=HealthStatus.CRITICAL,
+                message=f"Component {component} has persistent health issues",
+                alert_type="component_health",
+                data={'error_count': self.component_error_counts[component]}
+            )
+        
+        # Check latency trends
+        recent_latency = list(self.component_latency_history[component])
+        if len(recent_latency) >= 5:
+            avg_latency = sum(recent_latency[-5:]) / 5
+            if avg_latency > self.thresholds['component_latency_threshold']:
+                self._create_alert(
+                    component=component,
+                    status=HealthStatus.WARNING,
+                    message=f"Component {component} showing high latency",
+                    alert_type="component_latency",
+                    data={'avg_latency': avg_latency}
+                )
+
+    async def _track_memory_usage(self) -> None:
+        """Track memory usage over time to detect leaks"""
+        now = datetime.now()
+        if (now - self.last_memory_snapshot_time).total_seconds() >= self.memory_snapshot_interval:
+            memory = psutil.virtual_memory()
+            snapshot = {
+                'timestamp': now,
+                'used_percent': memory.percent,
+                'available': memory.available,
+                'total': memory.total
+            }
+            self.memory_snapshots.append(snapshot)
+            self.last_memory_snapshot_time = now
+            
+            # Analyze for memory leaks
+            if len(self.memory_snapshots) >= 3:
+                recent_snapshots = list(self.memory_snapshots)[-3:]
+                growth_rate = (recent_snapshots[-1]['used_percent'] - recent_snapshots[0]['used_percent']) / 2
+                if growth_rate > self.thresholds['memory_leak_threshold']:
+                    self._create_alert(
+                        component="system",
+                        status=HealthStatus.WARNING,
+                        message="Potential memory leak detected",
+                        alert_type="memory_leak",
+                        data={'growth_rate': growth_rate}
+                    )
+
+    def record_connection_failure(self, component: str) -> None:
+        """Record a connection failure for tracking"""
+        if component not in self.connection_failures:
+            self.connection_failures[component] = []
+        
+        now = datetime.now()
+        self.connection_failures[component].append(now)
+        
+        # Clean old failures
+        cutoff = now - timedelta(minutes=5)
+        self.connection_failures[component] = [
+            t for t in self.connection_failures[component] if t > cutoff
+        ]
+        
+        # Check threshold
+        if len(self.connection_failures[component]) >= self.thresholds['connection_failure_threshold']:
+            self._create_alert(
+                component=component,
+                status=HealthStatus.CRITICAL,
+                message=f"Multiple connection failures detected for {component}",
+                alert_type="connection_failure",
+                data={'failure_count': len(self.connection_failures[component])}
+            )
+
     async def start_monitoring(self, interval_seconds: int = 60):
         """Start background monitoring"""
         logger.info(f"Starting diagnostic monitoring (interval: {interval_seconds}s)")
@@ -443,10 +571,14 @@ class DiagnosticsEngine:
             try:
                 # Perform health checks on all components
                 for component in self.components:
-                    await self.perform_health_check(component)
+                    health_check = await self.perform_health_check(component)
+                    await self._track_component_health(component, health_check)
                 
                 # Collect system metrics
                 self._collect_system_metrics()
+                
+                # Track memory usage
+                await self._track_memory_usage()
                 
                 # Save snapshots
                 self._save_snapshot()

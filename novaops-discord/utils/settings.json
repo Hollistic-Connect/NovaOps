@@ -1,0 +1,13 @@
+{
+    "prefix": "!",
+    "token": "",
+    "guild_id": "",
+    "client_id": "",
+    "command_cooldown": 3,
+    "max_response_length": 2000,
+    "allowed_channels": [],
+    "admin_roles": [],
+    "log_channel": "",
+    "status_channel": "",
+    "debug_mode": false
+} 

@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  novaops:
+    build: .
+    container_name: novaops
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+      - ./logs:/app/logs
+    ports:
+      - "8000:8000"  # API endpoints
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_KEY=${SUPABASE_KEY}
+      - NOTION_TOKEN=${NOTION_TOKEN}
+      - NOTION_DATABASE_ID=${NOTION_DATABASE_ID}
+      - ENVIRONMENT=production
+    networks:
+      - novanet
+
+  # Optional database for local development
+  # postgres:
+  #   image: postgres:14
+  #   container_name: novaops-db
+  #   restart: unless-stopped
+  #   environment:
+  #     - POSTGRES_PASSWORD=mysticonnect
+  #     - POSTGRES_USER=novaops
+  #     - POSTGRES_DB=novaops_db
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+  #   networks:
+  #     - novanet
+
+networks:
+  novanet:
+    driver: bridge
+
+volumes:
+  postgres_data:

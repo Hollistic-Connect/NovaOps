@@ -9,7 +9,7 @@ import json
 import logging
 import asyncio
 from datetime import datetime, timedelta
-from typing import Dict, List, Optional, Any, Union, Callable
+from typing import Dict, List, Optional, Any, Union, Callable, Tuple
 from dataclasses import dataclass, asdict
 from enum import Enum
 from pathlib import Path
@@ -89,9 +89,149 @@ class BrainResponse:
             'metadata': self.metadata
         }
 
-class BrainIntegration:
-    """Complete brain integration for all NovaOps modules"""
+# Add these classes after the existing enums
+
+class ModuleHealth(Enum):
+    HEALTHY = "healthy"
+    DEGRADED = "degraded"
+    FAILED = "failed"
+    UNKNOWN = "unknown"
+
+@dataclass
+class ModuleStatus:
+    """Status of a module"""
+    name: str
+    health: ModuleHealth
+    last_check: datetime
+    error_count: int = 0
+    warning_count: int = 0
+    last_error: Optional[str] = None
+    degraded_features: List[str] = None
     
+    def __post_init__(self):
+        if self.degraded_features is None:
+            self.degraded_features = []
+
+class ModuleLoader:
+    """Safe module loader with isolation"""
+    
+    def __init__(self):
+        self.loaded_modules: Dict[str, Any] = {}
+        self.module_status: Dict[str, ModuleStatus] = {}
+        self._load_lock = asyncio.Lock()
+    
+    async def load_module(self, module_name: str, getter_name: str) -> Tuple[Any, ModuleStatus]:
+        """Safely load a module with error handling and health check"""
+        async with self._load_lock:
+            try:
+                # Import module in isolation
+                spec = importlib.util.find_spec(f'core.{module_name}')
+                if not spec:
+                    raise ModuleNotFoundError(f"Module {module_name} not found")
+                
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                
+                # Get module instance
+                getter = getattr(module, getter_name)
+                instance = getter()
+                
+                # Check module health
+                health = await self._check_module_health(instance, module_name)
+                
+                # Store status
+                status = ModuleStatus(
+                    name=module_name,
+                    health=health.get('status', ModuleHealth.UNKNOWN),
+                    last_check=datetime.now(),
+                    error_count=0,
+                    warning_count=0,
+                    degraded_features=health.get('degraded_features', [])
+                )
+                
+                self.loaded_modules[module_name] = instance
+                self.module_status[module_name] = status
+                
+                return instance, status
+                
+            except Exception as e:
+                logger.error(f"Failed to load module {module_name}: {e}")
+                status = ModuleStatus(
+                    name=module_name,
+                    health=ModuleHealth.FAILED,
+                    last_check=datetime.now(),
+                    error_count=1,
+                    last_error=str(e)
+                )
+                self.module_status[module_name] = status
+                return None, status
+    
+    async def _check_module_health(self, module: Any, module_name: str) -> Dict[str, Any]:
+        """Check health of a module"""
+        try:
+            # Check if module has health check method
+            if hasattr(module, 'check_health'):
+                health = await module.check_health()
+                return health
+            
+            # Check if module has basic required methods
+            required_methods = self._get_required_methods(module_name)
+            missing_methods = []
+            
+            for method in required_methods:
+                if not hasattr(module, method):
+                    missing_methods.append(method)
+            
+            if missing_methods:
+                return {
+                    'status': ModuleHealth.DEGRADED,
+                    'degraded_features': missing_methods,
+                    'message': f"Missing required methods: {', '.join(missing_methods)}"
+                }
+            
+            return {
+                'status': ModuleHealth.HEALTHY,
+                'degraded_features': [],
+                'message': "Basic health check passed"
+            }
+            
+        except Exception as e:
+            return {
+                'status': ModuleHealth.FAILED,
+                'error': str(e),
+                'message': "Health check failed"
+            }
+    
+    def _get_required_methods(self, module_name: str) -> List[str]:
+        """Get required methods for a module"""
+        # Define required methods by module
+        requirements = {
+            'task_manager': ['get_task_stats', 'get_pending_tasks', 'get_overdue_tasks'],
+            'finance_controller': ['get_total_balance', 'analyze_cash_flow', 'generate_financial_report', 'get_financial_summary'],
+            'legal_tracker': ['check_compliance_status'],
+            'comms_assistant': ['get_communication_stats'],
+            'strategy_reminder': ['detect_strategic_drift'],
+            'global_scanner': ['get_recent_intelligence'],
+            'brand_ai': ['generate_brand_report'],
+            'team_mediator': ['calculate_team_alignment', 'detect_conflicts', 'generate_team_report'],
+            'spiritual_guardian': ['detect_threats', 'apply_protection', 'generate_protection_report'],
+            'healing_protocol': ['get_healing_journeys', 'get_protocols'],
+            'investor_tracker': ['get_upcoming_deadlines', 'get_investor_report', 'get_donors'],
+            'order_fulfillment': ['get_orders', 'get_low_stock_items', 'generate_fulfillment_report'],
+            'purchasing_agent': ['check_inventory_levels'],
+            'mystiverse_sync': ['identify_synergies', 'calculate_ecosystem_health'],
+            'anonova_tracker': ['capture_consciousness_snapshot', 'generate_consciousness_report'],
+            'lore_archive': ['get_historical_events', 'get_lore_entries', 'get_timelines'],
+            'war_room': ['calculate_burn_rate', 'generate_strategic_report'],
+            'realtime_monitor': ['get_dashboard_data', '_calculate_system_status'],
+            'decision_engine': ['analyze_situation', 'get_decision_history', 'get_decision_analytics'],
+            'security_guardian': ['get_security_report'],
+            'executive_dashboard': ['get_dashboard_data']
+        }
+        return requirements.get(module_name, [])
+
+class BrainIntegration:
+    """Brain integration singleton"""
     _instance = None
     
     def __new__(cls):
@@ -100,10 +240,13 @@ class BrainIntegration:
         return cls._instance
     
     def __init__(self):
-        """Initialize brain with all module connections"""
-        if hasattr(self, '_initialized'):
-            return
-        
+        if not hasattr(self, '_initialized'):
+            self._initialized = True
+            self.modules = {}
+            self._init_modules()
+    
+    def _init_modules(self):
+        """Initialize brain modules"""
         # Import all modules with proper error handling
         self.modules = {}
         self._import_all_modules()

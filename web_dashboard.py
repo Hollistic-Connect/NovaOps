@@ -13,6 +13,8 @@ from flask import Flask, render_template, jsonify, request, redirect, url_for
 from flask_cors import CORS
 import threading
 import time
+import logging
+from typing import Dict, Any, List, Optional
 
 # Add parent directory to path
 sys.path.append(str(Path(__file__).parent))
@@ -24,6 +26,14 @@ from core.task_manager import get_task_manager, TaskStatus, TaskPriority
 from agents.campaign_tracker import get_campaign_tracker
 from core.finance_controller import get_finance_controller
 from memory.logger import get_activity_log
+from core.hallucination_manager import (
+    get_hallucination_manager,
+    HallucinationType,
+    ConfidenceLevel,
+    DetectionMethod
+)
+from core.llm import get_llm_interface
+from core.memory import get_memory_manager
 
 # Initialize Flask app
 app = Flask(__name__, 
@@ -38,10 +48,11 @@ dashboard = None
 task_manager = None
 campaign_tracker = None
 finance_controller = None
+hallucination_manager = None  # Add hallucination manager
 
 def init_novaops():
     """Initialize NovaOps modules"""
-    global brain, dashboard, task_manager, campaign_tracker, finance_controller
+    global brain, dashboard, task_manager, campaign_tracker, finance_controller, hallucination_manager
     
     print("🔧 Initializing NovaOps modules...")
     brain = get_brain()
@@ -57,6 +68,14 @@ def init_novaops():
         finance_controller = get_finance_controller()
     except:
         finance_controller = None
+    
+    # Initialize hallucination manager
+    try:
+        hallucination_manager = get_hallucination_manager()
+        print("✅ Hallucination manager initialized")
+    except Exception as e:
+        hallucination_manager = None
+        print(f"❌ Failed to initialize hallucination manager: {e}")
     
     print("✅ NovaOps modules initialized")
 
@@ -105,6 +124,11 @@ def communications_page():
 def settings_page():
     """System settings and configuration"""
     return render_template('settings.html')
+
+@app.route('/hallucinations')
+def hallucinations_page():
+    """Hallucination detection and monitoring dashboard"""
+    return render_template('hallucinations.html')
 
 # API endpoints
 @app.route('/api/status')
@@ -192,6 +216,147 @@ def api_campaigns():
         })
     except Exception as e:
         return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/campaigns/metrics')
+def api_campaign_metrics():
+    """Get campaign metrics for visualization"""
+    # ... existing code ...
+
+# Hallucination API endpoints
+@app.route('/api/hallucinations')
+def api_hallucinations():
+    """Get hallucination records with optional filtering"""
+    try:
+        if not hallucination_manager:
+            return jsonify({'success': False, 'error': 'Hallucination manager not initialized'}), 500
+            
+        # Get query parameters
+        limit = request.args.get('limit', 100, type=int)
+        hallucination_type = request.args.get('type')
+        confidence = request.args.get('confidence')
+        reviewed = request.args.get('reviewed')
+        
+        # Convert string parameters to proper types
+        if hallucination_type:
+            hallucination_type = HallucinationType(hallucination_type)
+            
+        if confidence:
+            confidence = ConfidenceLevel(confidence)
+        
+        if reviewed is not None:
+            reviewed = reviewed.lower() == 'true'
+            
+        # Get records from detector
+        records = hallucination_manager.detector.get_records(
+            limit=limit,
+            hallucination_type=hallucination_type,
+            confidence_min=confidence,
+            reviewed=reviewed
+        )
+        
+        # Convert records to JSON-serializable format
+        records_json = [record.to_dict() for record in records]
+        
+        return jsonify({
+            'success': True,
+            'timestamp': datetime.now().isoformat(),
+            'records': records_json,
+            'count': len(records_json)
+        })
+        
+    except Exception as e:
+        import traceback
+        return jsonify({
+            'success': False, 
+            'error': str(e),
+            'trace': traceback.format_exc()
+        }), 500
+
+@app.route('/api/hallucinations/stats')
+def api_hallucination_stats():
+    """Get statistics about hallucination records"""
+    try:
+        if not hallucination_manager:
+            return jsonify({'success': False, 'error': 'Hallucination manager not initialized'}), 500
+            
+        stats = hallucination_manager.detector.get_stats()
+        
+        return jsonify({
+            'success': True,
+            'timestamp': datetime.now().isoformat(),
+            'stats': stats
+        })
+        
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/hallucinations/<record_id>/review', methods=['POST'])
+def api_mark_hallucination_reviewed(record_id):
+    """Mark a hallucination record as reviewed"""
+    try:
+        if not hallucination_manager:
+            return jsonify({'success': False, 'error': 'Hallucination manager not initialized'}), 500
+            
+        data = request.get_json()
+        notes = data.get('notes', '')
+        
+        success = hallucination_manager.detector.mark_reviewed(record_id, notes)
+        
+        if success:
+            return jsonify({
+                'success': True,
+                'message': f'Record {record_id} marked as reviewed'
+            })
+        else:
+            return jsonify({
+                'success': False,
+                'error': f'Record {record_id} not found'
+            }), 404
+            
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/hallucinations/test', methods=['POST'])
+def api_test_hallucination_detection():
+    """Test hallucination detection on provided content"""
+    try:
+        if not hallucination_manager:
+            return jsonify({'success': False, 'error': 'Hallucination manager not initialized'}), 500
+            
+        data = request.get_json()
+        content = data.get('content')
+        context = data.get('context')
+        
+        if not content:
+            return jsonify({'success': False, 'error': 'Content is required'}), 400
+            
+        # Create async task for detection
+        async def run_detection():
+            records = await hallucination_manager.detect_hallucinations(
+                content=content,
+                context=context
+            )
+            return [record.to_dict() for record in records]
+            
+        # Run detection asynchronously
+        loop = asyncio.new_event_loop()
+        records_json = loop.run_until_complete(run_detection())
+        loop.close()
+        
+        return jsonify({
+            'success': True,
+            'content': content,
+            'detected': len(records_json) > 0,
+            'records': records_json
+        })
+        
+    except Exception as e:
+        import traceback
+        return jsonify({
+            'success': False, 
+            'error': str(e),
+            'trace': traceback.format_exc()
+        }), 500
 
 @app.route('/api/analytics')
 def api_analytics():
@@ -284,6 +449,57 @@ def api_calendar_events():
             'success': True,
             'events': events
         })
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+# Hallucination API endpoints
+@app.route('/api/hallucinations', methods=['GET'])
+def api_get_hallucinations():
+    """Get all hallucinations"""
+    try:
+        if not hallucination_manager:
+            return jsonify({'success': True, 'hallucinations': []})
+            
+        hallucinations = hallucination_manager.get_all_hallucinations()
+        return jsonify({
+            'success': True,
+            'hallucinations': [h.to_dict() for h in hallucinations]
+        })
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/hallucinations', methods=['POST'])
+def api_create_hallucination():
+    """Create a new hallucination record"""
+    try:
+        data = request.json
+        hallucination = hallucination_manager.create_hallucination(
+            type=HallucinationType(data['type']),
+            description=data.get('description', ''),
+            confidence=ConfidenceLevel(data.get('confidence', 'medium')),
+            method=DetectionMethod(data.get('method', 'automatic')),
+            timestamp=datetime.now()
+        )
+        return jsonify({'success': True, 'hallucination': hallucination.to_dict()})
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/hallucinations/<hallucination_id>', methods=['PUT'])
+def api_update_hallucination(hallucination_id):
+    """Update a hallucination record"""
+    try:
+        data = request.json
+        hallucination = hallucination_manager.update_hallucination(hallucination_id, **data)
+        return jsonify({'success': True, 'hallucination': hallucination.to_dict()})
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/hallucinations/<hallucination_id>', methods=['DELETE'])
+def api_delete_hallucination(hallucination_id):
+    """Delete a hallucination record"""
+    try:
+        hallucination_manager.delete_hallucination(hallucination_id)
+        return jsonify({'success': True})
     except Exception as e:
         return jsonify({'success': False, 'error': str(e)}), 500
 
@@ -898,4 +1114,4 @@ def start_dashboard_server():
         print(f"❌ Error: {e}")
 
 if __name__ == "__main__":
-    start_dashboard_server() 
+    start_dashboard_server()

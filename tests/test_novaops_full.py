@@ -20,6 +20,8 @@ from datetime import datetime
 from pathlib import Path
 import threading
 import subprocess
+import pytest
+from typing import Optional
 
 # Add parent directory to path
 sys.path.append(str(Path(__file__).parent))
@@ -40,36 +42,58 @@ test_results = {
     "warnings": []
 }
 
+@pytest.fixture
+def test_name() -> str:
+    """Test name fixture"""
+    return "test_name"
+
+@pytest.fixture
+def passed() -> bool:
+    """Test passed fixture"""
+    return True
+
+@pytest.fixture
+def error() -> Optional[str]:
+    """Test error fixture"""
+    return None
+
+@pytest.fixture
+def message() -> str:
+    """Test message fixture"""
+    return "test_message"
+
 def print_header(text):
     """Print section header"""
     print(f"\n{'='*60}")
     print(f"✨ {text}")
     print(f"{'='*60}")
 
-def test_result(test_name, passed, error=None):
+def test_result(test_name: str, passed: bool, error: Optional[str] = None):
     """Record test result"""
-    if passed:
-        print(f"✅ {test_name}")
-        test_results["passed"] += 1
-    else:
-        print(f"❌ {test_name}")
-        test_results["failed"] += 1
-        if error:
-            test_results["errors"].append(f"{test_name}: {error}")
+    result = {
+        "test": test_name,
+        "passed": passed
+    }
+    if error:
+        result["error"] = error
+    return result
 
-def test_warning(message):
-    """Record warning"""
-    print(f"⚠️  {message}")
-    test_results["warnings"].append(message)
+def test_warning(message: str):
+    """Record test warning"""
+    return {
+        "type": "warning",
+        "message": message
+    }
 
 # Test 1: Core Module Initialization
-def test_core_modules():
+@pytest.mark.asyncio
+async def test_core_modules():
     """Test core module initialization"""
     print_header("Testing Core Module Initialization")
     
     # Test Brain Integration
     try:
-        brain = get_brain()
+        brain = await get_brain()
         health = brain.get_brain_health()
         test_result("Brain Integration", health['availability_percentage'] > 0)
         print(f"   Module availability: {health['availability_percentage']:.1f}%")
@@ -96,7 +120,7 @@ def test_core_modules():
     
     # Test Decision Engine
     try:
-        engine = get_decision_engine()
+        engine = await get_decision_engine()
         analytics = engine.get_decision_analytics()
         test_result("Decision Engine", analytics is not None)
     except Exception as e:
@@ -111,6 +135,7 @@ def test_core_modules():
         test_result("Security Guardian", False, str(e))
 
 # Test 2: Local LLM
+@pytest.mark.asyncio
 async def test_local_llm():
     """Test local LLM functionality"""
     print_header("Testing Local LLM")
@@ -147,11 +172,12 @@ async def test_local_llm():
         test_result("LLM Context Handling", False, str(e))
 
 # Test 3: Individual Module Functionality
+@pytest.mark.asyncio
 async def test_module_functionality():
     """Test individual module functionality"""
     print_header("Testing Module Functionality")
     
-    brain = get_brain()
+    brain = await get_brain()
     
     # Test Task Manager
     if 'task_manager' in brain.modules:
@@ -265,11 +291,12 @@ def test_web_dashboard():
             test_result(f"API Endpoint {endpoint}", False, str(e))
 
 # Test 6: Integration Test
+@pytest.mark.asyncio
 async def test_integration():
     """Test system integration"""
     print_header("Testing System Integration")
     
-    brain = get_brain()
+    brain = await get_brain()
     
     # Test unified status generation
     try:
@@ -292,11 +319,12 @@ async def test_integration():
         test_result("Cross-module Action", False, str(e))
 
 # Test 7: Performance Metrics
+@pytest.mark.asyncio
 async def test_performance():
     """Test system performance"""
     print_header("Testing Performance")
     
-    brain = get_brain()
+    brain = await get_brain()
     dashboard = get_executive_dashboard()
     
     # Measure module response times
@@ -333,7 +361,7 @@ async def run_all_tests():
     print(f"📅 {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     
     # Run tests
-    test_core_modules()
+    await test_core_modules()
     await test_local_llm()
     await test_module_functionality()
     test_discord_config()

@@ -1,0 +1,1685 @@
+2025-06-04 19:56:42,774 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 19:56:43,385 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 19:56:43,852 - novaops.core.llm - INFO - LangChain available
+2025-06-04 19:56:43,861 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 19:56:43,863 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 19:56:43,864 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 19:56:43,864 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 19:56:43,864 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 19:56:43,865 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 19:56:43,866 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 19:56:43,866 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 19:56:43,866 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 19:56:43,867 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 19:56:43,867 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 19:56:43,867 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 19:56:43,867 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 19:56:43,867 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 19:56:43,868 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 19:56:43,868 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 19:56:43,868 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 19:56:43,868 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 19:56:43,868 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 19:56:43,869 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 19:56:43,869 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 19:56:43,870 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 19:56:43,870 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 19:56:43,871 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 19:56:43,871 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 19:56:43,871 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 19:56:43,872 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 19:56:43,872 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 19:56:43,872 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 19:56:43,873 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 19:56:43,873 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 19:56:43,873 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/ownership_matrix
+2025-06-04 19:56:43,873 - novaops.core.permissions - WARNING - Ownership matrix not found in knowledge base, using defaults
+2025-06-04 19:56:43,873 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/founder_roles
+2025-06-04 19:56:43,874 - novaops.core.permissions - WARNING - Founder roles not found in knowledge base, using defaults
+2025-06-04 19:56:43,874 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 19:56:43,874 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 19:57:33,302 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 19:57:33,725 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 19:57:34,118 - novaops.core.llm - INFO - LangChain available
+2025-06-04 19:57:34,124 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 19:57:34,125 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 19:57:34,127 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 19:57:34,128 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 19:57:34,128 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 19:57:34,129 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 19:57:34,129 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 19:57:34,129 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 19:57:34,130 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 19:57:34,130 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 19:57:34,130 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 19:57:34,130 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 19:57:34,131 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 19:57:34,131 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 19:57:34,131 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 19:57:34,131 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 19:57:34,131 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 19:57:34,132 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 19:57:34,132 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 19:57:34,132 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 19:57:34,133 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 19:57:34,133 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 19:57:34,134 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 19:57:34,134 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 19:57:34,135 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 19:57:34,135 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 19:57:34,135 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 19:57:34,136 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 19:57:34,137 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 19:57:34,137 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 19:57:34,137 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 19:57:34,138 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/ownership_matrix
+2025-06-04 19:57:34,138 - novaops.core.permissions - WARNING - Ownership matrix not found in knowledge base, using defaults
+2025-06-04 19:57:34,138 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/founder_roles
+2025-06-04 19:57:34,138 - novaops.core.permissions - WARNING - Founder roles not found in knowledge base, using defaults
+2025-06-04 19:57:34,138 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 19:57:34,139 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 19:58:30,140 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 19:58:30,592 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 19:58:30,928 - novaops.core.llm - INFO - LangChain available
+2025-06-04 19:58:30,928 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 19:58:31,192 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 19:58:31,198 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 19:58:31,203 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 19:58:31,204 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 19:58:31,205 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 19:58:31,205 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 19:58:31,205 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 19:58:31,206 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 19:58:31,206 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 19:58:31,206 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 19:58:31,206 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 19:58:31,206 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 19:58:31,206 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 19:58:31,207 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 19:58:31,207 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 19:58:31,208 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 19:58:31,208 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 19:58:31,208 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 19:58:31,208 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 19:58:31,209 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 19:58:31,209 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 19:58:31,209 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 19:58:31,209 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 19:58:31,209 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 19:58:31,210 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 19:58:31,210 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 19:58:31,210 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 19:58:31,211 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 19:58:31,211 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 19:58:31,213 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 19:58:31,213 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 19:58:31,213 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 19:58:31,214 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 19:58:31,214 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/ownership_matrix
+2025-06-04 19:58:31,214 - novaops.core.permissions - WARNING - Ownership matrix not found in knowledge base, using defaults
+2025-06-04 19:58:31,215 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/founder_roles
+2025-06-04 19:58:31,215 - novaops.core.permissions - WARNING - Founder roles not found in knowledge base, using defaults
+2025-06-04 19:58:31,215 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 19:58:31,216 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 19:59:03,800 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 19:59:04,228 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 19:59:04,565 - novaops.core.llm - INFO - LangChain available
+2025-06-04 19:59:04,565 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 19:59:04,729 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 19:59:04,734 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 19:59:04,740 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 19:59:04,741 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 19:59:04,742 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 19:59:04,742 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 19:59:04,743 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 19:59:04,743 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 19:59:04,744 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 19:59:04,744 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 19:59:04,744 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 19:59:04,745 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 19:59:04,746 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 19:59:04,746 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 19:59:04,746 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 19:59:04,746 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 19:59:04,746 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 19:59:04,746 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 19:59:04,746 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 19:59:04,748 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 19:59:04,748 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 19:59:04,749 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 19:59:04,749 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 19:59:04,749 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 19:59:04,749 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 19:59:04,750 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 19:59:04,750 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 19:59:04,750 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 19:59:04,750 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 19:59:04,751 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 19:59:04,751 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 19:59:04,751 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 19:59:04,751 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 19:59:04,751 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/ownership_matrix
+2025-06-04 19:59:04,751 - novaops.core.permissions - WARNING - Ownership matrix not found in knowledge base, using defaults
+2025-06-04 19:59:04,752 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/founder_roles
+2025-06-04 19:59:04,752 - novaops.core.permissions - WARNING - Founder roles not found in knowledge base, using defaults
+2025-06-04 19:59:04,752 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 19:59:04,752 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 20:00:00,976 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 20:00:01,412 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 20:00:01,741 - novaops.core.llm - INFO - LangChain available
+2025-06-04 20:00:01,741 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 20:00:02,126 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 20:00:02,131 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 20:00:02,135 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 20:00:02,136 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:00:02,137 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:00:02,137 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:00:02,138 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:00:02,138 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:00:02,138 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:00:02,138 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:00:02,140 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:00:02,140 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:00:02,140 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:00:02,140 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:00:02,141 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:00:02,141 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:00:02,141 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:00:02,142 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 20:00:02,142 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:00:02,142 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:00:02,143 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:00:02,143 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:00:02,143 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:00:02,143 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:00:02,144 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:00:02,144 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:00:02,144 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:00:02,144 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:00:02,145 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:00:02,145 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:00:02,145 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:00:02,145 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:00:02,146 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 20:00:02,147 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:00:02,147 - novaops.core.permissions - WARNING - Ownership matrix not found in knowledge base, using defaults
+2025-06-04 20:00:02,147 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/founder_roles
+2025-06-04 20:00:02,147 - novaops.core.permissions - WARNING - Founder roles not found in knowledge base, using defaults
+2025-06-04 20:00:02,147 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 20:00:02,149 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 20:00:02,283 - novaops.startup - INFO - 🚀 Starting NovaOps system...
+2025-06-04 20:00:02,285 - novaops.startup - INFO - 📦 Checking dependencies...
+2025-06-04 20:00:02,285 - novaops.startup - INFO - ✅ Found package: nextcord
+2025-06-04 20:00:02,285 - novaops.startup - ERROR - ❌ Missing package: python-dotenv
+2025-06-04 20:00:02,285 - novaops.startup - INFO - ✅ Found package: aiohttp
+2025-06-04 20:00:02,286 - novaops.startup - INFO - ✅ Found package: aiofiles
+2025-06-04 20:00:02,286 - novaops.startup - INFO - ✅ Found package: supabase
+2025-06-04 20:00:02,291 - novaops.startup - INFO - ✅ Found package: notion-client
+2025-06-04 20:00:02,291 - novaops.startup - INFO - ✅ Found package: numpy
+2025-06-04 20:00:02,303 - novaops.startup - INFO - ✅ Found package: scipy
+2025-06-04 20:00:03,306 - novaops.startup - INFO - ✅ Found package: sounddevice
+2025-06-04 20:00:03,344 - novaops.startup - INFO - ✅ Found package: soundfile
+2025-06-04 20:00:03,344 - novaops.startup - ERROR - ❌ Some required packages are missing!
+2025-06-04 20:00:03,344 - novaops.startup - ERROR -    Run: pip install -r requirements.txt
+2025-06-04 20:00:03,344 - novaops.startup - INFO - 📁 Setting up directories...
+2025-06-04 20:00:03,345 - novaops.startup - INFO - ✅ Ensured directory exists: logs
+2025-06-04 20:00:03,345 - novaops.startup - INFO - ✅ Ensured directory exists: data
+2025-06-04 20:00:03,345 - novaops.startup - INFO - ✅ Ensured directory exists: data/tasks
+2025-06-04 20:00:03,345 - novaops.startup - INFO - ✅ Ensured directory exists: data/meetings
+2025-06-04 20:00:03,345 - novaops.startup - INFO - ✅ Ensured directory exists: data/memory
+2025-06-04 20:00:03,345 - novaops.startup - INFO - ✅ Ensured directory exists: models
+2025-06-04 20:00:03,346 - novaops.startup - INFO - ✅ Ensured directory exists: backups
+2025-06-04 20:00:03,346 - novaops.startup - INFO - ✅ Ensured directory exists: novaops_data
+2025-06-04 20:00:03,346 - novaops.startup - INFO - 🔍 Checking environment variables...
+2025-06-04 20:00:03,353 - novaops.startup - INFO - ✅ Loaded environment from .env file
+2025-06-04 20:00:03,354 - novaops.startup - ERROR - ❌ Missing required environment variables:
+2025-06-04 20:00:03,354 - novaops.startup - ERROR -    - SUPABASE_ANON_KEY
+2025-06-04 20:00:03,354 - novaops.startup - ERROR -    - NOTION_DATABASE_ID
+2025-06-04 20:00:03,354 - novaops.startup - INFO - 🔍 Checking core modules...
+2025-06-04 20:00:03,354 - novaops.startup - INFO - ✅ Found module: core.brain
+2025-06-04 20:00:03,354 - novaops.startup - INFO - ✅ Found module: core.task_manager
+2025-06-04 20:00:03,354 - novaops.startup - INFO - ✅ Found module: core.llm
+2025-06-04 20:00:03,354 - novaops.startup - INFO - ✅ Found module: core.memory
+2025-06-04 20:00:03,355 - novaops.startup - ERROR - ❌ Missing module: core.hallucination_detection
+2025-06-04 20:00:03,355 - novaops.startup - ERROR -    Error: No module named 'core.hallucination_detection'
+2025-06-04 20:00:03,359 - novaops.startup - ERROR - ❌ Unexpected error: 'type' object is not subscriptable
+2025-06-04 20:00:03,359 - novaops.startup - ERROR - 'type' object is not subscriptable
+Traceback (most recent call last):
+  File "start_novaops.py", line 319, in main
+    await startup.start()
+  File "start_novaops.py", line 298, in start
+    await self.check_core_modules()
+  File "start_novaops.py", line 160, in check_core_modules
+    __import__(module)
+  File "C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\core\decision_engine.py", line 49, in <module>
+    class DecisionEngine:
+  File "C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\core\decision_engine.py", line 251, in DecisionEngine
+    ) -> tuple[Dict[str, Any], ConfidenceLevel, str]:
+TypeError: 'type' object is not subscriptable
+2025-06-04 20:02:40,276 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 20:02:40,724 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 20:02:41,072 - novaops.core.llm - INFO - LangChain available
+2025-06-04 20:02:41,072 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 20:02:41,389 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 20:02:41,395 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 20:02:41,399 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 20:02:41,401 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:02:41,402 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:02:41,402 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:02:41,402 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:02:41,403 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:02:41,404 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:02:41,404 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:02:41,405 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:02:41,405 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:02:41,405 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:02:41,406 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:02:41,406 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:02:41,407 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:02:41,407 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:02:41,408 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 20:02:41,408 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:02:41,408 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:02:41,409 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:02:41,409 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:02:41,410 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:02:41,410 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:02:41,411 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:02:41,411 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:02:41,411 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:02:41,412 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:02:41,412 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:02:41,412 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:02:41,413 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:02:41,413 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:02:41,413 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 20:02:41,413 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:02:41,413 - novaops.core.permissions - WARNING - Ownership matrix not found in knowledge base, using defaults
+2025-06-04 20:02:41,414 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/founder_roles
+2025-06-04 20:02:41,414 - novaops.core.permissions - WARNING - Founder roles not found in knowledge base, using defaults
+2025-06-04 20:02:41,414 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 20:02:41,414 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 20:02:41,555 - novaops.startup - INFO - 🚀 Starting NovaOps system...
+2025-06-04 20:02:41,555 - novaops.startup - INFO - 📦 Checking dependencies...
+2025-06-04 20:02:41,555 - novaops.startup - INFO - ✅ Found package: nextcord
+2025-06-04 20:02:41,556 - novaops.startup - ERROR - ❌ Missing package: python-dotenv
+2025-06-04 20:02:41,556 - novaops.startup - INFO - ✅ Found package: aiohttp
+2025-06-04 20:02:41,556 - novaops.startup - INFO - ✅ Found package: aiofiles
+2025-06-04 20:02:41,556 - novaops.startup - INFO - ✅ Found package: supabase
+2025-06-04 20:02:41,561 - novaops.startup - INFO - ✅ Found package: notion-client
+2025-06-04 20:02:41,561 - novaops.startup - INFO - ✅ Found package: numpy
+2025-06-04 20:02:41,571 - novaops.startup - INFO - ✅ Found package: scipy
+2025-06-04 20:02:42,493 - novaops.startup - INFO - ✅ Found package: sounddevice
+2025-06-04 20:02:42,496 - novaops.startup - INFO - ✅ Found package: soundfile
+2025-06-04 20:02:42,496 - novaops.startup - ERROR - ❌ Some required packages are missing!
+2025-06-04 20:02:42,496 - novaops.startup - ERROR -    Run: pip install -r requirements.txt
+2025-06-04 20:02:42,496 - novaops.startup - INFO - 📁 Setting up directories...
+2025-06-04 20:02:42,497 - novaops.startup - INFO - ✅ Ensured directory exists: logs
+2025-06-04 20:02:42,497 - novaops.startup - INFO - ✅ Ensured directory exists: data
+2025-06-04 20:02:42,497 - novaops.startup - INFO - ✅ Ensured directory exists: data/tasks
+2025-06-04 20:02:42,497 - novaops.startup - INFO - ✅ Ensured directory exists: data/meetings
+2025-06-04 20:02:42,497 - novaops.startup - INFO - ✅ Ensured directory exists: data/memory
+2025-06-04 20:02:42,497 - novaops.startup - INFO - ✅ Ensured directory exists: models
+2025-06-04 20:02:42,497 - novaops.startup - INFO - ✅ Ensured directory exists: backups
+2025-06-04 20:02:42,497 - novaops.startup - INFO - ✅ Ensured directory exists: novaops_data
+2025-06-04 20:02:42,497 - novaops.startup - INFO - 🔍 Checking environment variables...
+2025-06-04 20:02:42,504 - novaops.startup - INFO - ✅ Loaded environment from .env file
+2025-06-04 20:02:42,504 - novaops.startup - ERROR - ❌ Missing required environment variables:
+2025-06-04 20:02:42,504 - novaops.startup - ERROR -    - SUPABASE_ANON_KEY
+2025-06-04 20:02:42,504 - novaops.startup - ERROR -    - NOTION_DATABASE_ID
+2025-06-04 20:02:42,504 - novaops.startup - INFO - 🔍 Checking core modules...
+2025-06-04 20:02:42,504 - novaops.startup - INFO - ✅ Found module: core.brain
+2025-06-04 20:02:42,504 - novaops.startup - INFO - ✅ Found module: core.task_manager
+2025-06-04 20:02:42,504 - novaops.startup - INFO - ✅ Found module: core.llm
+2025-06-04 20:02:42,504 - novaops.startup - INFO - ✅ Found module: core.memory
+2025-06-04 20:02:42,505 - novaops.startup - ERROR - ❌ Missing module: core.hallucination_detection
+2025-06-04 20:02:42,506 - novaops.startup - ERROR -    Error: No module named 'core.hallucination_detection'
+2025-06-04 20:02:42,506 - novaops.startup - ERROR - ❌ Unexpected error: 'type' object is not subscriptable
+2025-06-04 20:02:42,506 - novaops.startup - ERROR - 'type' object is not subscriptable
+Traceback (most recent call last):
+  File "start_novaops.py", line 319, in main
+    await startup.start()
+  File "start_novaops.py", line 298, in start
+    await self.check_core_modules()
+  File "start_novaops.py", line 160, in check_core_modules
+    __import__(module)
+  File "C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\core\decision_engine.py", line 49, in <module>
+    class DecisionEngine:
+  File "C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\core\decision_engine.py", line 251, in DecisionEngine
+    ) -> tuple[Dict[str, Any], ConfidenceLevel, str]:
+TypeError: 'type' object is not subscriptable
+2025-06-04 20:07:04,712 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 20:07:05,174 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 20:07:05,517 - novaops.core.llm - INFO - LangChain available
+2025-06-04 20:07:05,517 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 20:07:05,714 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 20:07:05,720 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 20:07:05,723 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 20:07:05,724 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:07:05,725 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:07:05,725 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:07:05,725 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:07:05,725 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:07:05,727 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:07:05,727 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:07:05,728 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:07:05,728 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:07:05,728 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:07:05,728 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:07:05,729 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:07:05,729 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:07:05,730 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:07:05,730 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 20:07:05,731 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:07:05,731 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:07:05,731 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:07:05,733 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:07:05,734 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:07:05,734 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:07:05,735 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:07:05,736 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:07:05,736 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:07:05,736 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:07:05,737 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:07:05,737 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:07:05,738 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:07:05,738 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:07:05,738 - novaops.core.knowledge - INFO - Loaded 13 knowledge documents
+2025-06-04 20:07:05,739 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:07:05,739 - novaops.core.permissions - WARNING - Ownership matrix not found in knowledge base, using defaults
+2025-06-04 20:07:05,739 - novaops.core.knowledge - ERROR - Document not found: 06_legal_and_compliance/founder_roles
+2025-06-04 20:07:05,739 - novaops.core.permissions - WARNING - Founder roles not found in knowledge base, using defaults
+2025-06-04 20:07:05,739 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 20:07:05,740 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 20:07:05,886 - novaops.startup - INFO - 🚀 Starting NovaOps system...
+2025-06-04 20:07:05,887 - novaops.startup - INFO - 📦 Checking dependencies...
+2025-06-04 20:07:05,887 - novaops.startup - INFO - ✅ Found package: nextcord
+2025-06-04 20:07:05,887 - novaops.startup - ERROR - ❌ Missing package: python-dotenv
+2025-06-04 20:07:05,887 - novaops.startup - INFO - ✅ Found package: aiohttp
+2025-06-04 20:07:05,887 - novaops.startup - INFO - ✅ Found package: aiofiles
+2025-06-04 20:07:05,887 - novaops.startup - INFO - ✅ Found package: supabase
+2025-06-04 20:07:05,891 - novaops.startup - INFO - ✅ Found package: notion-client
+2025-06-04 20:07:05,891 - novaops.startup - INFO - ✅ Found package: numpy
+2025-06-04 20:07:05,900 - novaops.startup - INFO - ✅ Found package: scipy
+2025-06-04 20:07:06,820 - novaops.startup - INFO - ✅ Found package: sounddevice
+2025-06-04 20:07:06,823 - novaops.startup - INFO - ✅ Found package: soundfile
+2025-06-04 20:07:06,823 - novaops.startup - ERROR - ❌ Some required packages are missing!
+2025-06-04 20:07:06,823 - novaops.startup - ERROR -    Run: pip install -r requirements.txt
+2025-06-04 20:07:06,823 - novaops.startup - INFO - 📁 Setting up directories...
+2025-06-04 20:07:06,823 - novaops.startup - INFO - ✅ Ensured directory exists: logs
+2025-06-04 20:07:06,823 - novaops.startup - INFO - ✅ Ensured directory exists: data
+2025-06-04 20:07:06,823 - novaops.startup - INFO - ✅ Ensured directory exists: data/tasks
+2025-06-04 20:07:06,823 - novaops.startup - INFO - ✅ Ensured directory exists: data/meetings
+2025-06-04 20:07:06,823 - novaops.startup - INFO - ✅ Ensured directory exists: data/memory
+2025-06-04 20:07:06,823 - novaops.startup - INFO - ✅ Ensured directory exists: models
+2025-06-04 20:07:06,824 - novaops.startup - INFO - ✅ Ensured directory exists: backups
+2025-06-04 20:07:06,824 - novaops.startup - INFO - ✅ Ensured directory exists: novaops_data
+2025-06-04 20:07:06,824 - novaops.startup - INFO - 🔍 Checking environment variables...
+2025-06-04 20:07:06,829 - novaops.startup - INFO - ✅ Loaded environment from .env file
+2025-06-04 20:07:06,829 - novaops.startup - ERROR - ❌ Missing required environment variables:
+2025-06-04 20:07:06,829 - novaops.startup - ERROR -    - SUPABASE_ANON_KEY
+2025-06-04 20:07:06,829 - novaops.startup - ERROR -    - NOTION_DATABASE_ID
+2025-06-04 20:07:06,829 - novaops.startup - INFO - 🔍 Checking core modules...
+2025-06-04 20:07:06,829 - novaops.startup - INFO - ✅ Found module: core.brain
+2025-06-04 20:07:06,829 - novaops.startup - INFO - ✅ Found module: core.task_manager
+2025-06-04 20:07:06,829 - novaops.startup - INFO - ✅ Found module: core.llm
+2025-06-04 20:07:06,829 - novaops.startup - INFO - ✅ Found module: core.memory
+2025-06-04 20:07:06,830 - novaops.startup - ERROR - ❌ Missing module: core.hallucination_detection
+2025-06-04 20:07:06,830 - novaops.startup - ERROR -    Error: No module named 'core.hallucination_detection'
+2025-06-04 20:07:06,831 - novaops.startup - ERROR - ❌ Unexpected error: 'type' object is not subscriptable
+2025-06-04 20:07:06,831 - novaops.startup - ERROR - 'type' object is not subscriptable
+Traceback (most recent call last):
+  File "start_novaops.py", line 319, in main
+    await startup.start()
+  File "start_novaops.py", line 298, in start
+    await self.check_core_modules()
+  File "start_novaops.py", line 160, in check_core_modules
+    __import__(module)
+  File "C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\core\decision_engine.py", line 49, in <module>
+    class DecisionEngine:
+  File "C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\core\decision_engine.py", line 251, in DecisionEngine
+    ) -> tuple[Dict[str, Any], ConfidenceLevel, str]:
+TypeError: 'type' object is not subscriptable
+2025-06-04 20:21:43,461 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 20:21:43,924 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 20:21:44,270 - novaops.core.llm - INFO - LangChain available
+2025-06-04 20:21:44,270 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 20:21:44,470 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 20:21:44,476 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 20:21:44,479 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 20:21:44,480 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:21:44,481 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:21:44,481 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:21:44,481 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:21:44,482 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:21:44,483 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:21:44,483 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:21:44,485 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:21:44,486 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:21:44,486 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:21:44,486 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:21:44,487 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:21:44,487 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 20:21:44,488 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:21:44,488 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:21:44,488 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:21:44,488 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 20:21:44,488 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:21:44,489 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:21:44,489 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:21:44,489 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:21:44,490 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:21:44,490 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:21:44,491 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:21:44,491 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:21:44,491 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:21:44,491 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:21:44,492 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:21:44,493 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:21:44,494 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 20:21:44,494 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:21:44,494 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:21:44,495 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:21:44,495 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 20:21:44,495 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 20:21:44,495 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 20:21:44,495 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 20:21:44,495 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 20:21:44,653 - novaops.startup - INFO - 🚀 Starting NovaOps system...
+2025-06-04 20:21:44,654 - novaops.startup - INFO - 📦 Checking dependencies...
+2025-06-04 20:21:44,654 - novaops.startup - INFO - ✅ Found package: nextcord
+2025-06-04 20:21:44,654 - novaops.startup - ERROR - ❌ Missing package: python-dotenv
+2025-06-04 20:21:44,654 - novaops.startup - INFO - ✅ Found package: aiohttp
+2025-06-04 20:21:44,654 - novaops.startup - INFO - ✅ Found package: aiofiles
+2025-06-04 20:21:44,654 - novaops.startup - INFO - ✅ Found package: supabase
+2025-06-04 20:21:44,659 - novaops.startup - INFO - ✅ Found package: notion-client
+2025-06-04 20:21:44,659 - novaops.startup - INFO - ✅ Found package: numpy
+2025-06-04 20:21:44,669 - novaops.startup - INFO - ✅ Found package: scipy
+2025-06-04 20:21:45,587 - novaops.startup - INFO - ✅ Found package: sounddevice
+2025-06-04 20:21:45,593 - novaops.startup - INFO - ✅ Found package: soundfile
+2025-06-04 20:21:45,593 - novaops.startup - ERROR - ❌ Some required packages are missing!
+2025-06-04 20:21:45,593 - novaops.startup - ERROR -    Run: pip install -r requirements.txt
+2025-06-04 20:21:45,593 - novaops.startup - INFO - 📁 Setting up directories...
+2025-06-04 20:21:45,593 - novaops.startup - INFO - ✅ Ensured directory exists: logs
+2025-06-04 20:21:45,593 - novaops.startup - INFO - ✅ Ensured directory exists: data
+2025-06-04 20:21:45,593 - novaops.startup - INFO - ✅ Ensured directory exists: data/tasks
+2025-06-04 20:21:45,593 - novaops.startup - INFO - ✅ Ensured directory exists: data/meetings
+2025-06-04 20:21:45,594 - novaops.startup - INFO - ✅ Ensured directory exists: data/memory
+2025-06-04 20:21:45,594 - novaops.startup - INFO - ✅ Ensured directory exists: models
+2025-06-04 20:21:45,594 - novaops.startup - INFO - ✅ Ensured directory exists: backups
+2025-06-04 20:21:45,594 - novaops.startup - INFO - ✅ Ensured directory exists: novaops_data
+2025-06-04 20:21:45,594 - novaops.startup - INFO - 🔍 Checking environment variables...
+2025-06-04 20:21:45,599 - novaops.startup - INFO - ✅ Loaded environment from .env file
+2025-06-04 20:21:45,599 - novaops.startup - ERROR - ❌ Missing required environment variables:
+2025-06-04 20:21:45,599 - novaops.startup - ERROR -    - SUPABASE_ANON_KEY
+2025-06-04 20:21:45,599 - novaops.startup - ERROR -    - NOTION_DATABASE_ID
+2025-06-04 20:21:45,599 - novaops.startup - INFO - 🔍 Checking core modules...
+2025-06-04 20:21:45,599 - novaops.startup - INFO - ✅ Found module: core.brain
+2025-06-04 20:21:45,599 - novaops.startup - INFO - ✅ Found module: core.task_manager
+2025-06-04 20:21:45,599 - novaops.startup - INFO - ✅ Found module: core.llm
+2025-06-04 20:21:45,599 - novaops.startup - INFO - ✅ Found module: core.memory
+2025-06-04 20:21:45,600 - novaops.startup - ERROR - ❌ Missing module: core.hallucination_detection
+2025-06-04 20:21:45,600 - novaops.startup - ERROR -    Error: No module named 'core.hallucination_detection'
+2025-06-04 20:21:45,602 - novaops.startup - ERROR - ❌ Unexpected error: 'type' object is not subscriptable
+2025-06-04 20:21:45,602 - novaops.startup - ERROR - 'type' object is not subscriptable
+Traceback (most recent call last):
+  File "start_novaops.py", line 319, in main
+    await startup.start()
+  File "start_novaops.py", line 298, in start
+    await self.check_core_modules()
+  File "start_novaops.py", line 160, in check_core_modules
+    __import__(module)
+  File "C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\core\decision_engine.py", line 49, in <module>
+    class DecisionEngine:
+  File "C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\core\decision_engine.py", line 251, in DecisionEngine
+    ) -> tuple[Dict[str, Any], ConfidenceLevel, str]:
+TypeError: 'type' object is not subscriptable
+2025-06-04 20:27:38,864 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 20:27:39,314 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 20:27:39,659 - novaops.core.llm - INFO - LangChain available
+2025-06-04 20:27:39,659 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 20:27:39,991 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 20:27:39,997 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 20:27:40,000 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 20:27:40,002 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:27:40,003 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:27:40,003 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:27:40,003 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:27:40,004 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:27:40,004 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:27:40,005 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:27:40,005 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:27:40,005 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:27:40,005 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:27:40,007 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:27:40,007 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:27:40,007 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 20:27:40,007 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:27:40,007 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:27:40,008 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:27:40,008 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 20:27:40,008 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:27:40,009 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:27:40,009 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:27:40,009 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:27:40,009 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:27:40,010 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:27:40,010 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:27:40,010 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:27:40,011 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:27:40,011 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:27:40,011 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:27:40,012 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:27:40,012 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 20:27:40,012 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:27:40,012 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:27:40,012 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:27:40,013 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 20:27:40,013 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 20:27:40,013 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 20:27:40,013 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 20:27:40,014 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 20:27:40,162 - novaops.startup - INFO - 🚀 Starting NovaOps system...
+2025-06-04 20:27:40,163 - novaops.startup - INFO - 📦 Checking dependencies...
+2025-06-04 20:27:40,163 - novaops.startup - INFO - ✅ Found package: nextcord
+2025-06-04 20:27:40,163 - novaops.startup - ERROR - ❌ Missing package: python-dotenv
+2025-06-04 20:27:40,163 - novaops.startup - INFO - ✅ Found package: aiohttp
+2025-06-04 20:27:40,163 - novaops.startup - INFO - ✅ Found package: aiofiles
+2025-06-04 20:27:40,163 - novaops.startup - INFO - ✅ Found package: supabase
+2025-06-04 20:27:40,166 - novaops.startup - INFO - ✅ Found package: notion-client
+2025-06-04 20:27:40,167 - novaops.startup - INFO - ✅ Found package: numpy
+2025-06-04 20:27:40,176 - novaops.startup - INFO - ✅ Found package: scipy
+2025-06-04 20:27:41,102 - novaops.startup - INFO - ✅ Found package: sounddevice
+2025-06-04 20:27:41,108 - novaops.startup - INFO - ✅ Found package: soundfile
+2025-06-04 20:27:41,108 - novaops.startup - ERROR - ❌ Some required packages are missing!
+2025-06-04 20:27:41,108 - novaops.startup - ERROR -    Run: pip install -r requirements.txt
+2025-06-04 20:27:41,108 - novaops.startup - INFO - 📁 Setting up directories...
+2025-06-04 20:27:41,108 - novaops.startup - INFO - ✅ Ensured directory exists: logs
+2025-06-04 20:27:41,108 - novaops.startup - INFO - ✅ Ensured directory exists: data
+2025-06-04 20:27:41,109 - novaops.startup - INFO - ✅ Ensured directory exists: data/tasks
+2025-06-04 20:27:41,109 - novaops.startup - INFO - ✅ Ensured directory exists: data/meetings
+2025-06-04 20:27:41,109 - novaops.startup - INFO - ✅ Ensured directory exists: data/memory
+2025-06-04 20:27:41,109 - novaops.startup - INFO - ✅ Ensured directory exists: models
+2025-06-04 20:27:41,109 - novaops.startup - INFO - ✅ Ensured directory exists: backups
+2025-06-04 20:27:41,109 - novaops.startup - INFO - ✅ Ensured directory exists: novaops_data
+2025-06-04 20:27:41,109 - novaops.startup - INFO - 🔍 Checking environment variables...
+2025-06-04 20:27:41,113 - novaops.startup - INFO - ✅ Loaded environment from .env file
+2025-06-04 20:27:41,113 - novaops.startup - ERROR - ❌ Missing required environment variables:
+2025-06-04 20:27:41,113 - novaops.startup - ERROR -    - SUPABASE_ANON_KEY
+2025-06-04 20:27:41,113 - novaops.startup - ERROR -    - NOTION_DATABASE_ID
+2025-06-04 20:27:41,114 - novaops.startup - INFO - 🔍 Checking core modules...
+2025-06-04 20:27:41,114 - novaops.startup - INFO - ✅ Found module: core.brain
+2025-06-04 20:27:41,114 - novaops.startup - INFO - ✅ Found module: core.task_manager
+2025-06-04 20:27:41,114 - novaops.startup - INFO - ✅ Found module: core.llm
+2025-06-04 20:27:41,114 - novaops.startup - INFO - ✅ Found module: core.memory
+2025-06-04 20:27:41,115 - novaops.startup - ERROR - ❌ Missing module: core.hallucination_detection
+2025-06-04 20:27:41,115 - novaops.startup - ERROR -    Error: No module named 'core.hallucination_detection'
+2025-06-04 20:27:41,116 - novaops.startup - ERROR - ❌ Unexpected error: 'type' object is not subscriptable
+2025-06-04 20:27:41,116 - novaops.startup - ERROR - 'type' object is not subscriptable
+Traceback (most recent call last):
+  File "start_novaops.py", line 319, in main
+    await startup.start()
+  File "start_novaops.py", line 298, in start
+    await self.check_core_modules()
+  File "start_novaops.py", line 160, in check_core_modules
+    __import__(module)
+  File "C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\core\decision_engine.py", line 49, in <module>
+    class DecisionEngine:
+  File "C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\core\decision_engine.py", line 251, in DecisionEngine
+    ) -> tuple[Dict[str, Any], ConfidenceLevel, str]:
+TypeError: 'type' object is not subscriptable
+2025-06-04 20:29:18,142 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 20:29:18,649 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 20:29:18,996 - novaops.core.llm - INFO - LangChain available
+2025-06-04 20:29:18,997 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 20:29:19,253 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 20:29:19,259 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 20:29:19,264 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 20:29:19,266 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:29:19,266 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:29:19,266 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:29:19,268 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:29:19,268 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:29:19,269 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:29:19,269 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:29:19,270 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:29:19,270 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:29:19,270 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:29:19,271 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:29:19,271 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:29:19,272 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 20:29:19,272 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:29:19,272 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:29:19,273 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:29:19,273 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 20:29:19,273 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:29:19,274 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:29:19,274 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:29:19,274 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:29:19,275 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:29:19,275 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:29:19,275 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:29:19,276 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:29:19,276 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:29:19,276 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:29:19,276 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:29:19,277 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:29:19,277 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 20:29:19,278 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:29:19,278 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:29:19,279 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:29:19,280 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 20:29:19,280 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 20:29:19,281 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 20:29:19,281 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 20:29:19,281 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 20:29:19,431 - novaops.startup - INFO - 🚀 Starting NovaOps system...
+2025-06-04 20:29:19,431 - novaops.startup - INFO - 📦 Checking dependencies...
+2025-06-04 20:29:19,431 - novaops.startup - INFO - ✅ Found package: nextcord
+2025-06-04 20:29:19,432 - novaops.startup - ERROR - ❌ Missing package: python-dotenv
+2025-06-04 20:29:19,432 - novaops.startup - INFO - ✅ Found package: aiohttp
+2025-06-04 20:29:19,432 - novaops.startup - INFO - ✅ Found package: aiofiles
+2025-06-04 20:29:19,433 - novaops.startup - INFO - ✅ Found package: supabase
+2025-06-04 20:29:19,438 - novaops.startup - INFO - ✅ Found package: notion-client
+2025-06-04 20:29:19,439 - novaops.startup - INFO - ✅ Found package: numpy
+2025-06-04 20:29:19,447 - novaops.startup - INFO - ✅ Found package: scipy
+2025-06-04 20:29:20,370 - novaops.startup - INFO - ✅ Found package: sounddevice
+2025-06-04 20:29:20,374 - novaops.startup - INFO - ✅ Found package: soundfile
+2025-06-04 20:29:20,374 - novaops.startup - ERROR - ❌ Some required packages are missing!
+2025-06-04 20:29:20,374 - novaops.startup - ERROR -    Run: pip install -r requirements.txt
+2025-06-04 20:29:20,374 - novaops.startup - INFO - 📁 Setting up directories...
+2025-06-04 20:29:20,375 - novaops.startup - INFO - ✅ Ensured directory exists: logs
+2025-06-04 20:29:20,375 - novaops.startup - INFO - ✅ Ensured directory exists: data
+2025-06-04 20:29:20,375 - novaops.startup - INFO - ✅ Ensured directory exists: data/tasks
+2025-06-04 20:29:20,375 - novaops.startup - INFO - ✅ Ensured directory exists: data/meetings
+2025-06-04 20:29:20,375 - novaops.startup - INFO - ✅ Ensured directory exists: data/memory
+2025-06-04 20:29:20,375 - novaops.startup - INFO - ✅ Ensured directory exists: models
+2025-06-04 20:29:20,375 - novaops.startup - INFO - ✅ Ensured directory exists: backups
+2025-06-04 20:29:20,375 - novaops.startup - INFO - ✅ Ensured directory exists: novaops_data
+2025-06-04 20:29:20,375 - novaops.startup - INFO - 🔍 Checking environment variables...
+2025-06-04 20:29:20,380 - novaops.startup - INFO - ✅ Loaded environment from .env file
+2025-06-04 20:29:20,381 - novaops.startup - ERROR - ❌ Missing required environment variables:
+2025-06-04 20:29:20,381 - novaops.startup - ERROR -    - SUPABASE_ANON_KEY
+2025-06-04 20:29:20,381 - novaops.startup - ERROR -    - NOTION_DATABASE_ID
+2025-06-04 20:29:20,381 - novaops.startup - INFO - 🔍 Checking core modules...
+2025-06-04 20:29:20,381 - novaops.startup - INFO - ✅ Found module: core.brain
+2025-06-04 20:29:20,381 - novaops.startup - INFO - ✅ Found module: core.task_manager
+2025-06-04 20:29:20,381 - novaops.startup - INFO - ✅ Found module: core.llm
+2025-06-04 20:29:20,381 - novaops.startup - INFO - ✅ Found module: core.memory
+2025-06-04 20:29:20,381 - novaops.startup - ERROR - ❌ Missing module: core.hallucination_detection
+2025-06-04 20:29:20,381 - novaops.startup - ERROR -    Error: No module named 'core.hallucination_detection'
+2025-06-04 20:29:20,386 - novaops.startup - INFO - ✅ Found module: core.decision_engine
+2025-06-04 20:29:20,387 - novaops.core.security - INFO - Security Manager initialized
+2025-06-04 20:29:20,387 - novaops.startup - INFO - ✅ Found module: core.security
+2025-06-04 20:29:20,387 - novaops.startup - INFO - ✅ Found module: core.diagnostics_engine
+2025-06-04 20:29:20,387 - novaops.startup - ERROR - ❌ Some core modules are missing!
+2025-06-04 20:29:20,387 - novaops.startup - ERROR - ❌ Startup checks failed!
+2025-06-04 20:32:15,226 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 20:32:15,697 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 20:32:16,040 - novaops.core.llm - INFO - LangChain available
+2025-06-04 20:32:16,041 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 20:32:16,429 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 20:32:16,434 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 20:32:16,438 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 20:32:16,439 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:32:16,441 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:32:16,441 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:32:16,441 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:32:16,442 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:32:16,442 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:32:16,442 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:32:16,443 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:32:16,443 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:32:16,443 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:32:16,443 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:32:16,444 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:32:16,444 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 20:32:16,444 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:32:16,445 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:32:16,445 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:32:16,445 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 20:32:16,445 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:32:16,446 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:32:16,446 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:32:16,446 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:32:16,447 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:32:16,447 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:32:16,447 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:32:16,448 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:32:16,448 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:32:16,448 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:32:16,449 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:32:16,449 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:32:16,450 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 20:32:16,450 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:32:16,450 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:32:16,451 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:32:16,451 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 20:32:16,452 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 20:32:16,453 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 20:32:16,453 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 20:32:16,454 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 20:32:16,599 - novaops.startup - INFO - 🚀 Starting NovaOps system...
+2025-06-04 20:32:16,599 - novaops.startup - INFO - 📦 Checking dependencies...
+2025-06-04 20:32:16,601 - novaops.startup - INFO - ✅ Found package: nextcord
+2025-06-04 20:32:16,601 - novaops.startup - ERROR - ❌ Missing package: python-dotenv
+2025-06-04 20:32:16,602 - novaops.startup - INFO - ✅ Found package: aiohttp
+2025-06-04 20:32:16,602 - novaops.startup - INFO - ✅ Found package: aiofiles
+2025-06-04 20:32:16,602 - novaops.startup - INFO - ✅ Found package: supabase
+2025-06-04 20:32:16,608 - novaops.startup - INFO - ✅ Found package: notion-client
+2025-06-04 20:32:16,608 - novaops.startup - INFO - ✅ Found package: numpy
+2025-06-04 20:32:16,617 - novaops.startup - INFO - ✅ Found package: scipy
+2025-06-04 20:32:17,544 - novaops.startup - INFO - ✅ Found package: sounddevice
+2025-06-04 20:32:17,549 - novaops.startup - INFO - ✅ Found package: soundfile
+2025-06-04 20:32:17,549 - novaops.startup - ERROR - ❌ Some required packages are missing!
+2025-06-04 20:32:17,549 - novaops.startup - ERROR -    Run: pip install -r requirements.txt
+2025-06-04 20:32:17,549 - novaops.startup - INFO - 📁 Setting up directories...
+2025-06-04 20:32:17,549 - novaops.startup - INFO - ✅ Ensured directory exists: logs
+2025-06-04 20:32:17,550 - novaops.startup - INFO - ✅ Ensured directory exists: data
+2025-06-04 20:32:17,550 - novaops.startup - INFO - ✅ Ensured directory exists: data/tasks
+2025-06-04 20:32:17,550 - novaops.startup - INFO - ✅ Ensured directory exists: data/meetings
+2025-06-04 20:32:17,550 - novaops.startup - INFO - ✅ Ensured directory exists: data/memory
+2025-06-04 20:32:17,550 - novaops.startup - INFO - ✅ Ensured directory exists: models
+2025-06-04 20:32:17,550 - novaops.startup - INFO - ✅ Ensured directory exists: backups
+2025-06-04 20:32:17,550 - novaops.startup - INFO - ✅ Ensured directory exists: novaops_data
+2025-06-04 20:32:17,550 - novaops.startup - INFO - 🔍 Checking environment variables...
+2025-06-04 20:32:17,557 - novaops.startup - INFO - ✅ Loaded environment from .env file
+2025-06-04 20:32:17,557 - novaops.startup - ERROR - ❌ Missing required environment variables:
+2025-06-04 20:32:17,557 - novaops.startup - ERROR -    - SUPABASE_ANON_KEY
+2025-06-04 20:32:17,557 - novaops.startup - ERROR -    - NOTION_DATABASE_ID
+2025-06-04 20:32:17,557 - novaops.startup - INFO - 🔍 Checking core modules...
+2025-06-04 20:32:17,557 - novaops.startup - INFO - ✅ Found module: core.brain
+2025-06-04 20:32:17,557 - novaops.startup - INFO - ✅ Found module: core.task_manager
+2025-06-04 20:32:17,558 - novaops.startup - INFO - ✅ Found module: core.llm
+2025-06-04 20:32:17,558 - novaops.startup - INFO - ✅ Found module: core.memory
+2025-06-04 20:32:17,558 - novaops.startup - ERROR - ❌ Missing module: core.hallucination_detection
+2025-06-04 20:32:17,559 - novaops.startup - ERROR -    Error: No module named 'core.hallucination_detection'
+2025-06-04 20:32:17,559 - novaops.startup - INFO - ✅ Found module: core.decision_engine
+2025-06-04 20:32:17,561 - novaops.core.security - INFO - Security Manager initialized
+2025-06-04 20:32:17,561 - novaops.startup - INFO - ✅ Found module: core.security
+2025-06-04 20:32:17,561 - novaops.startup - INFO - ✅ Found module: core.diagnostics_engine
+2025-06-04 20:32:17,561 - novaops.startup - ERROR - ❌ Some core modules are missing!
+2025-06-04 20:32:17,561 - novaops.startup - ERROR - ❌ Startup checks failed!
+2025-06-04 20:37:34,169 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 20:37:34,692 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 20:37:35,057 - novaops.core.llm - INFO - LangChain available
+2025-06-04 20:37:35,058 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 20:37:35,360 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 20:37:35,366 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 20:37:35,371 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 20:37:35,374 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:37:35,375 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:37:35,376 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:37:35,376 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:37:35,377 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:37:35,377 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:37:35,377 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:37:35,378 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:37:35,378 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:37:35,378 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:37:35,379 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:37:35,379 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:37:35,380 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 20:37:35,380 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:37:35,380 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:37:35,380 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:37:35,380 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 20:37:35,381 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:37:35,381 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:37:35,382 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:37:35,382 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:37:35,382 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:37:35,383 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:37:35,383 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:37:35,383 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:37:35,383 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:37:35,383 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:37:35,383 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:37:35,384 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:37:35,384 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 20:37:35,384 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:37:35,384 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:37:35,385 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:37:35,385 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 20:37:35,386 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 20:37:35,386 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 20:37:35,386 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 20:37:35,387 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 20:37:35,543 - novaops.startup - INFO - 🚀 Starting NovaOps system...
+2025-06-04 20:37:35,544 - novaops.startup - INFO - 📦 Checking dependencies...
+2025-06-04 20:37:35,544 - novaops.startup - INFO - ✅ Found package: nextcord
+2025-06-04 20:37:35,545 - novaops.startup - ERROR - ❌ Missing package: python-dotenv
+2025-06-04 20:37:35,545 - novaops.startup - INFO - ✅ Found package: aiohttp
+2025-06-04 20:37:35,545 - novaops.startup - INFO - ✅ Found package: aiofiles
+2025-06-04 20:37:35,545 - novaops.startup - INFO - ✅ Found package: supabase
+2025-06-04 20:37:35,551 - novaops.startup - INFO - ✅ Found package: notion-client
+2025-06-04 20:37:35,552 - novaops.startup - INFO - ✅ Found package: numpy
+2025-06-04 20:37:35,565 - novaops.startup - INFO - ✅ Found package: scipy
+2025-06-04 20:37:36,318 - novaops.startup - INFO - ✅ Found package: sounddevice
+2025-06-04 20:37:36,323 - novaops.startup - INFO - ✅ Found package: soundfile
+2025-06-04 20:37:36,323 - novaops.startup - ERROR - ❌ Some required packages are missing!
+2025-06-04 20:37:36,323 - novaops.startup - ERROR -    Run: pip install -r requirements.txt
+2025-06-04 20:37:36,323 - novaops.startup - INFO - 📁 Setting up directories...
+2025-06-04 20:37:36,323 - novaops.startup - INFO - ✅ Ensured directory exists: logs
+2025-06-04 20:37:36,324 - novaops.startup - INFO - ✅ Ensured directory exists: data
+2025-06-04 20:37:36,324 - novaops.startup - INFO - ✅ Ensured directory exists: data/tasks
+2025-06-04 20:37:36,324 - novaops.startup - INFO - ✅ Ensured directory exists: data/meetings
+2025-06-04 20:37:36,324 - novaops.startup - INFO - ✅ Ensured directory exists: data/memory
+2025-06-04 20:37:36,324 - novaops.startup - INFO - ✅ Ensured directory exists: models
+2025-06-04 20:37:36,324 - novaops.startup - INFO - ✅ Ensured directory exists: backups
+2025-06-04 20:37:36,324 - novaops.startup - INFO - ✅ Ensured directory exists: novaops_data
+2025-06-04 20:37:36,324 - novaops.startup - INFO - 🔍 Checking environment variables...
+2025-06-04 20:37:36,329 - novaops.startup - INFO - ✅ Loaded environment from .env file
+2025-06-04 20:37:36,329 - novaops.startup - ERROR - ❌ Missing required environment variables:
+2025-06-04 20:37:36,329 - novaops.startup - ERROR -    - SUPABASE_ANON_KEY
+2025-06-04 20:37:36,329 - novaops.startup - ERROR -    - NOTION_DATABASE_ID
+2025-06-04 20:37:36,329 - novaops.startup - INFO - 🔍 Checking core modules...
+2025-06-04 20:37:36,329 - novaops.startup - INFO - ✅ Found module: core.brain
+2025-06-04 20:37:36,329 - novaops.startup - INFO - ✅ Found module: core.task_manager
+2025-06-04 20:37:36,329 - novaops.startup - INFO - ✅ Found module: core.llm
+2025-06-04 20:37:36,329 - novaops.startup - INFO - ✅ Found module: core.memory
+2025-06-04 20:37:36,329 - novaops.startup - INFO - ✅ Found module: core.hallucination_manager
+2025-06-04 20:37:36,331 - novaops.startup - INFO - ✅ Found module: core.decision_engine
+2025-06-04 20:37:36,332 - novaops.core.security - INFO - Security Manager initialized
+2025-06-04 20:37:36,332 - novaops.startup - INFO - ✅ Found module: core.security
+2025-06-04 20:37:36,332 - novaops.startup - INFO - ✅ Found module: core.diagnostics_engine
+2025-06-04 20:37:36,332 - novaops.startup - INFO - ✅ All core modules are available
+2025-06-04 20:37:36,333 - novaops.startup - ERROR - ❌ Startup checks failed!
+2025-06-04 20:38:17,044 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 20:38:17,539 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 20:38:17,995 - novaops.core.llm - INFO - LangChain available
+2025-06-04 20:38:17,995 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 20:38:18,328 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 20:38:18,334 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 20:38:18,341 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 20:38:18,341 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:38:18,342 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:38:18,343 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:38:18,343 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:38:18,344 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:38:18,344 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:38:18,345 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:38:18,345 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:38:18,345 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:38:18,347 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:38:18,347 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:38:18,348 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:38:18,348 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 20:38:18,348 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:38:18,349 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:38:18,349 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:38:18,349 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 20:38:18,350 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 20:38:18,350 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 20:38:18,350 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 20:38:18,351 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 20:38:18,351 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 20:38:18,352 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 20:38:18,352 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 20:38:18,352 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 20:38:18,352 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 20:38:18,352 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 20:38:18,352 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 20:38:18,354 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 20:38:18,354 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 20:38:18,355 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 20:38:18,355 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 20:38:18,356 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 20:38:18,356 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 20:38:18,357 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 20:38:18,358 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 20:38:18,358 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 20:38:18,358 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 20:38:18,528 - novaops.startup - INFO - 🚀 Starting NovaOps system...
+2025-06-04 20:38:18,528 - novaops.startup - INFO - 📦 Checking dependencies...
+2025-06-04 20:38:18,528 - novaops.startup - INFO - ✅ Found package: nextcord
+2025-06-04 20:38:18,529 - novaops.startup - ERROR - ❌ Missing package: python-dotenv
+2025-06-04 20:38:18,529 - novaops.startup - INFO - ✅ Found package: aiohttp
+2025-06-04 20:38:18,529 - novaops.startup - INFO - ✅ Found package: aiofiles
+2025-06-04 20:38:18,529 - novaops.startup - INFO - ✅ Found package: supabase
+2025-06-04 20:38:18,533 - novaops.startup - INFO - ✅ Found package: notion-client
+2025-06-04 20:38:18,533 - novaops.startup - INFO - ✅ Found package: numpy
+2025-06-04 20:38:18,545 - novaops.startup - INFO - ✅ Found package: scipy
+2025-06-04 20:38:19,475 - novaops.startup - INFO - ✅ Found package: sounddevice
+2025-06-04 20:38:19,479 - novaops.startup - INFO - ✅ Found package: soundfile
+2025-06-04 20:38:19,479 - novaops.startup - ERROR - ❌ Some required packages are missing!
+2025-06-04 20:38:19,479 - novaops.startup - ERROR -    Run: pip install -r requirements.txt
+2025-06-04 20:38:19,479 - novaops.startup - INFO - 📁 Setting up directories...
+2025-06-04 20:38:19,480 - novaops.startup - INFO - ✅ Ensured directory exists: logs
+2025-06-04 20:38:19,480 - novaops.startup - INFO - ✅ Ensured directory exists: data
+2025-06-04 20:38:19,480 - novaops.startup - INFO - ✅ Ensured directory exists: data/tasks
+2025-06-04 20:38:19,480 - novaops.startup - INFO - ✅ Ensured directory exists: data/meetings
+2025-06-04 20:38:19,480 - novaops.startup - INFO - ✅ Ensured directory exists: data/memory
+2025-06-04 20:38:19,480 - novaops.startup - INFO - ✅ Ensured directory exists: models
+2025-06-04 20:38:19,480 - novaops.startup - INFO - ✅ Ensured directory exists: backups
+2025-06-04 20:38:19,480 - novaops.startup - INFO - ✅ Ensured directory exists: novaops_data
+2025-06-04 20:38:19,480 - novaops.startup - INFO - 🔍 Checking environment variables...
+2025-06-04 20:38:19,486 - novaops.startup - INFO - ✅ Loaded environment from .env file
+2025-06-04 20:38:19,486 - novaops.startup - ERROR - ❌ Missing required environment variables:
+2025-06-04 20:38:19,486 - novaops.startup - ERROR -    - SUPABASE_ANON_KEY
+2025-06-04 20:38:19,486 - novaops.startup - ERROR -    - NOTION_DATABASE_ID
+2025-06-04 20:38:19,486 - novaops.startup - INFO - 🔍 Checking core modules...
+2025-06-04 20:38:19,486 - novaops.startup - INFO - ✅ Found module: core.brain
+2025-06-04 20:38:19,486 - novaops.startup - INFO - ✅ Found module: core.task_manager
+2025-06-04 20:38:19,486 - novaops.startup - INFO - ✅ Found module: core.llm
+2025-06-04 20:38:19,486 - novaops.startup - INFO - ✅ Found module: core.memory
+2025-06-04 20:38:19,486 - novaops.startup - INFO - ✅ Found module: core.hallucination_manager
+2025-06-04 20:38:19,488 - novaops.startup - INFO - ✅ Found module: core.decision_engine
+2025-06-04 20:38:19,489 - novaops.core.security - INFO - Security Manager initialized
+2025-06-04 20:38:19,489 - novaops.startup - INFO - ✅ Found module: core.security
+2025-06-04 20:38:19,489 - novaops.startup - INFO - ✅ Found module: core.diagnostics_engine
+2025-06-04 20:38:19,489 - novaops.startup - INFO - ✅ All core modules are available
+2025-06-04 20:38:19,489 - novaops.startup - ERROR - ❌ Startup checks failed!
+2025-06-04 23:43:40,661 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 23:43:41,450 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 23:43:41,996 - novaops.core.llm - INFO - LangChain available
+2025-06-04 23:43:41,997 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 23:43:42,207 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 23:43:42,217 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 23:43:42,233 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 23:43:42,238 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:43:42,241 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:43:42,242 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:43:42,242 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:43:42,243 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:43:42,244 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:43:42,244 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:43:42,245 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:43:42,246 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:43:42,246 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:43:42,247 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:43:42,247 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:43:42,248 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:43:42,248 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:43:42,248 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:43:42,249 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:43:42,249 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:43:42,249 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:43:42,250 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:43:42,250 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:43:42,250 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:43:42,251 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:43:42,251 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:43:42,251 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:43:42,252 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:43:42,252 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:43:42,252 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:43:42,252 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:43:42,255 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:43:42,255 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:43:42,255 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:43:42,255 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:43:42,256 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:43:42,256 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:43:42,256 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 23:43:42,256 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 23:43:42,256 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 23:43:42,256 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 23:43:47,510 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-06-04 23:43:48,230 - novaops.circuit_breaker - INFO - Circuit breaker 'test_excluded' initialized
+2025-06-04 23:43:48,256 - novaops.circuit_breaker - INFO - Circuit breaker 'test_registry' initialized
+2025-06-04 23:43:48,379 - knowledge_test - INFO - Testing Knowledge Manager...
+2025-06-04 23:43:48,380 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:43:48,380 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:43:48,381 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:43:48,381 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:43:48,382 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:43:48,384 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:43:48,384 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:43:48,384 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:43:48,385 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:43:48,385 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:43:48,386 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:43:48,386 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:43:48,386 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:43:48,387 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:43:48,387 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:43:48,387 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:43:48,388 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:43:48,388 - knowledge_test - INFO - Found 6 knowledge categories: ['00_manifest', '01_mysticonnect_core', '02_ops_intelligence', '03_prompt_protocols', '04_security_and_resilience', '06_legal_and_compliance']
+2025-06-04 23:43:48,388 - knowledge_test - INFO - Category '00_manifest' has 3 documents: ['fail_safe_rules', 'novaops_identity', 'superuser_map']
+2025-06-04 23:43:48,388 - knowledge_test - INFO - Category '01_mysticonnect_core' has 1 documents: ['post_launch_goals']
+2025-06-04 23:43:48,388 - knowledge_test - INFO - Category '02_ops_intelligence' has 2 documents: ['agent_index', 'decision_tree_samples']
+2025-06-04 23:43:48,388 - knowledge_test - INFO - Category '03_prompt_protocols' has 3 documents: ['mysticonnect_insight_prompts', 'report_response_templates', 'task_creation_prompts']
+2025-06-04 23:43:48,388 - knowledge_test - INFO - Category '04_security_and_resilience' has 1 documents: ['infra_security']
+2025-06-04 23:43:48,388 - knowledge_test - INFO - Category '06_legal_and_compliance' has 5 documents: ['contracts_and_terms', 'founder_roles', 'llc_structure', 'ownership_matrix', 'privilege_map']
+2025-06-04 23:43:48,388 - knowledge_test - INFO - Successfully loaded document: 00_manifest/fail_safe_rules
+2025-06-04 23:43:48,388 - knowledge_test - INFO - Document preview: # Fail-Safe Rules – NovaOps Emergency Recovery System
+
+This file defines how NovaOps detects, handles, and recovers from **critical failures**, includ...
+2025-06-04 23:43:48,388 - knowledge_test - INFO - Q&A bank has 0 entries
+2025-06-04 23:43:48,390 - knowledge_test - INFO - Search for 'MystiConnect' returned 11 results
+2025-06-04 23:43:48,390 - knowledge_test - INFO - Result 1: 06_legal_and_compliance/llc_structure (Relevance: 11)
+2025-06-04 23:43:48,390 - knowledge_test - INFO - Preview: # 🔐 entity structure – mysticonnect legal framework (final ownership revision)
+
+this 
+2025-06-04 23:43:48,390 - knowledge_test - INFO - Result 2: 01_mysticonnect_core/post_launch_goals (Relevance: 8)
+2025-06-04 23:43:48,390 - knowledge_test - INFO - Preview: # post-launch goals – mysticonnect roadmap (july 7, 2025 → july 2026)
+
+this document
+2025-06-04 23:43:48,390 - knowledge_test - INFO - Result 3: 00_manifest/novaops_identity (Relevance: 4)
+2025-06-04 23:43:48,390 - knowledge_test - INFO - Preview: pp ecosystem, business operations, and mission of mysticonnect.
+
+it is the living nervous system behind everythi
+2025-06-04 23:43:48,391 - knowledge_test - INFO - Knowledge Manager testing complete
+2025-06-04 23:43:48,470 - novaops.brain_integration - INFO - [OK] Task Manager loaded
+2025-06-04 23:43:48,470 - novaops.brain_integration - INFO - [OK] Gmail API loaded
+2025-06-04 23:43:48,472 - novaops.finance_controller - WARNING - Plaid package not installed - running without bank sync
+2025-06-04 23:43:48,472 - novaops.finance_controller - INFO - Loaded 5 accounts
+2025-06-04 23:43:48,473 - novaops.finance_controller - INFO - Loaded 8 transactions
+2025-06-04 23:43:48,473 - novaops.finance_controller - INFO - FinanceController initialized
+2025-06-04 23:43:48,473 - novaops.brain_integration - INFO - [OK] Finance Controller loaded
+2025-06-04 23:43:48,473 - novaops.diagnostics_engine - INFO - Registered component: system_cpu (service)
+2025-06-04 23:43:48,473 - novaops.diagnostics_engine - INFO - Registered component: system_memory (service)
+2025-06-04 23:43:48,473 - novaops.diagnostics_engine - INFO - Registered component: system_disk (service)
+2025-06-04 23:43:48,474 - novaops.diagnostics_engine - INFO - Registered component: task_manager (service)
+2025-06-04 23:43:48,474 - novaops.diagnostics_engine - INFO - Registered component: finance_controller (service)
+2025-06-04 23:43:48,474 - novaops.diagnostics_engine - INFO - Registered component: supabase (database)
+2025-06-04 23:43:48,474 - novaops.diagnostics_engine - INFO - Registered component: plaid (integration)
+2025-06-04 23:43:48,474 - novaops.diagnostics_engine - INFO - Registered component: openai (ai_model)
+2025-06-04 23:43:48,474 - novaops.diagnostics_engine - INFO - DiagnosticsEngine initialized
+2025-06-04 23:43:48,474 - novaops.brain_integration - INFO - [OK] Diagnostics Engine loaded
+2025-06-04 23:43:48,474 - novaops.legal_tracker - INFO - Loaded 5 entities
+2025-06-04 23:43:48,475 - novaops.legal_tracker - INFO - Loaded 20 requirements
+2025-06-04 23:43:48,475 - novaops.legal_tracker - INFO - LegalTracker initialized
+2025-06-04 23:43:48,475 - novaops.brain_integration - INFO - [OK] Legal Tracker loaded
+2025-06-04 23:43:48,476 - novaops.comms_assistant - INFO - Loaded 5 communications
+2025-06-04 23:43:48,476 - novaops.comms_assistant - INFO - Loaded MystiDNA tone library
+2025-06-04 23:43:48,476 - novaops.comms_assistant - INFO - CommsAssistant initialized
+2025-06-04 23:43:48,477 - novaops.brain_integration - INFO - [OK] Comms Assistant loaded
+2025-06-04 23:43:48,477 - novaops.strategy_reminder - INFO - Loaded 6 strategic goals
+2025-06-04 23:43:48,477 - novaops.strategy_reminder - INFO - Loaded 5 reflections
+2025-06-04 23:43:48,478 - novaops.strategy_reminder - INFO - StrategyReminder initialized
+2025-06-04 23:43:48,478 - novaops.brain_integration - INFO - [OK] Strategy Reminder loaded
+2025-06-04 23:43:48,547 - novaops.global_scanner - INFO - News API client initialized
+2025-06-04 23:43:48,548 - novaops.global_scanner - INFO - Loaded 14 intelligence items
+2025-06-04 23:43:48,548 - novaops.global_scanner - INFO - Loaded 11 scan sources
+2025-06-04 23:43:48,552 - novaops.global_scanner - INFO - GlobalScanner initialized
+2025-06-04 23:43:48,553 - novaops.brain_integration - INFO - [OK] Global Scanner loaded
+2025-06-04 23:43:48,554 - novaops.brand_ai - INFO - Loaded 4 sacred vocabulary terms
+2025-06-04 23:43:48,554 - novaops.brand_ai - INFO - Loaded 0 sacred phrases
+2025-06-04 23:43:48,554 - novaops.brand_ai - INFO - Loaded 0 content templates
+2025-06-04 23:43:48,555 - novaops.brand_ai - INFO - BrandAI initialized
+2025-06-04 23:43:48,556 - novaops.brain_integration - INFO - [OK] Brand Ai loaded
+2025-06-04 23:43:48,562 - novaops.team_mediator - INFO - Loaded 3 team members
+2025-06-04 23:43:48,562 - novaops.team_mediator - INFO - Loaded 0 interactions
+2025-06-04 23:43:48,562 - novaops.team_mediator - INFO - Loaded 0 conflict records
+2025-06-04 23:43:48,562 - novaops.team_mediator - INFO - TeamMediator initialized
+2025-06-04 23:43:48,562 - novaops.brain_integration - INFO - [OK] Team Mediator loaded
+2025-06-04 23:43:48,567 - novaops.spiritual_guardian - INFO - Loaded 3 protected entities
+2025-06-04 23:43:48,569 - novaops.spiritual_guardian - INFO - Loaded 75 energy readings
+2025-06-04 23:43:48,571 - novaops.spiritual_guardian - INFO - SpiritualGuardian initialized - Sacred protection active
+2025-06-04 23:43:48,571 - novaops.brain_integration - INFO - [OK] Spiritual Guardian loaded
+2025-06-04 23:43:48,575 - novaops.healing_protocol - INFO - Loaded 4 healing protocols
+2025-06-04 23:43:48,575 - novaops.healing_protocol - INFO - Loaded 3 healing journeys
+2025-06-04 23:43:48,576 - novaops.healing_protocol - INFO - Loaded 0 healing sessions
+2025-06-04 23:43:48,576 - novaops.healing_protocol - INFO - HealingProtocolEngine initialized - Sacred healing activated
+2025-06-04 23:43:48,576 - novaops.brain_integration - INFO - [OK] Healing Protocol loaded
+2025-06-04 23:43:48,576 - novaops.investor_tracker - INFO - Loaded 3 investors
+2025-06-04 23:43:48,577 - novaops.investor_tracker - INFO - Loaded 0 communications
+2025-06-04 23:43:48,577 - novaops.investor_tracker - INFO - Loaded 0 grant opportunities
+2025-06-04 23:43:48,577 - novaops.investor_tracker - INFO - InvestorTracker initialized
+2025-06-04 23:43:48,577 - novaops.brain_integration - INFO - [OK] Investor Tracker loaded
+2025-06-04 23:43:48,580 - novaops.order_fulfillment - INFO - Loaded 5 orders
+2025-06-04 23:43:48,581 - novaops.order_fulfillment - INFO - Loaded 2 customers
+2025-06-04 23:43:48,585 - novaops.order_fulfillment - INFO - OrderFulfillment initialized
+2025-06-04 23:43:48,585 - novaops.brain_integration - INFO - [OK] Order Fulfillment loaded
+2025-06-04 23:43:48,591 - novaops.purchasing_agent - INFO - Loaded 0 vendors
+2025-06-04 23:43:48,591 - novaops.purchasing_agent - INFO - Loaded 0 products
+2025-06-04 23:43:48,592 - novaops.purchasing_agent - INFO - Loaded 0 purchase orders
+2025-06-04 23:43:48,592 - novaops.purchasing_agent - INFO - PurchasingAgent initialized
+2025-06-04 23:43:48,592 - novaops.brain_integration - INFO - [OK] Purchasing Agent loaded
+2025-06-04 23:43:48,907 - novaops.mystiverse_sync - INFO - Loaded 4 projects
+2025-06-04 23:43:48,907 - novaops.mystiverse_sync - INFO - Loaded 0 resources
+2025-06-04 23:43:48,908 - novaops.mystiverse_sync - INFO - Loaded 10 synergies
+2025-06-04 23:43:48,908 - novaops.mystiverse_sync - INFO - MystiVerseSync initialized
+2025-06-04 23:43:48,908 - novaops.brain_integration - INFO - [OK] Mystiverse Sync loaded
+2025-06-04 23:43:48,909 - novaops.brain_integration - WARNING - ❌ anonova_tracker not available: module 'core.anonova_tracker' has no attribute 'get_anonova_tracker'
+2025-06-04 23:43:48,912 - novaops.lore_archive - INFO - Loaded 5 historical events
+2025-06-04 23:43:48,912 - novaops.lore_archive - INFO - Loaded 6 lore entries
+2025-06-04 23:43:48,912 - novaops.lore_archive - INFO - Loaded 0 timelines
+2025-06-04 23:43:48,914 - novaops.lore_archive - INFO - LoreArchive initialized
+2025-06-04 23:43:48,914 - novaops.brain_integration - INFO - [OK] Lore Archive loaded
+2025-06-04 23:43:48,918 - novaops.war_room - INFO - Loaded 12 business metrics
+2025-06-04 23:43:48,918 - novaops.war_room - ERROR - Failed to load scenarios: 'type'
+2025-06-04 23:43:48,919 - novaops.war_room - INFO - WarRoom initialized
+2025-06-04 23:43:48,919 - novaops.brain_integration - INFO - [OK] War Room loaded
+2025-06-04 23:43:48,920 - novaops.realtime_monitor - INFO - RealtimeMonitor initialized - Executive oversight active
+2025-06-04 23:43:48,920 - novaops.brain_integration - INFO - [OK] Realtime Monitor loaded
+2025-06-04 23:43:48,920 - novaops.brain_integration - INFO - [OK] Decision Engine loaded
+2025-06-04 23:43:48,922 - novaops.security_guardian - ERROR - Failed to load permissions: 
+2025-06-04 23:43:48,922 - novaops.security_guardian - INFO - SecurityGuardian initialized - Protection active
+2025-06-04 23:43:48,922 - novaops.brain_integration - INFO - [OK] Security Guardian loaded
+2025-06-04 23:43:48,923 - novaops.brain_integration - INFO - [OK] Discord Bot registered (external)
+2025-06-04 23:43:48,923 - novaops.brain_integration - INFO - Loaded 36 historical actions
+2025-06-04 23:43:48,923 - novaops.executive_dashboard - INFO - Executive Dashboard initialized - Command center online
+2025-06-04 23:43:48,924 - novaops.decision_engine - INFO - Decision Engine initialized
+2025-06-04 23:43:48,924 - novaops.decision_engine - ERROR - Failed to initialize components: module 'asyncio' has no attribute 'timeout'
+2025-06-04 23:43:48,924 - novaops.decision_engine - ERROR - Failed to initialize components: module 'asyncio' has no attribute 'timeout'
+2025-06-04 23:43:48,924 - asyncio - ERROR - Task exception was never retrieved
+future: <Task finished name='Task-43' coro=<DecisionEngine._init_components() done, defined at C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\core\decision_engine.py:134> exception=ComponentInitError("Component initialization failed: module 'asyncio' has no attribute 'timeout'")>
+Traceback (most recent call last):
+  File "C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\core\decision_engine.py", line 143, in _init_components
+    async with asyncio.timeout(30):
+AttributeError: module 'asyncio' has no attribute 'timeout'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\core\decision_engine.py", line 185, in _init_components
+    raise ComponentInitError(f"Component initialization failed: {e}")
+core.decision_engine.ComponentInitError: Component initialization failed: module 'asyncio' has no attribute 'timeout'
+2025-06-04 23:43:48,930 - novaops.llm_local - INFO - Loading mistral-7b with llama.cpp...
+2025-06-04 23:43:48,931 - novaops.llm_local - INFO - Running on CPU (GPU not available)
+2025-06-04 23:44:07,585 - novaops.llm_local - INFO - Successfully loaded mistral-7b
+2025-06-04 23:44:12,057 - novaops.discord.permissions - INFO - Permission manager initialized
+2025-06-04 23:44:12,070 - novaops.discord.permissions - INFO - Permission manager initialized
+2025-06-04 23:44:12,218 - novaops.discord.permissions - INFO - Permission manager initialized
+2025-06-04 23:44:12,248 - novaops.discord.permissions - INFO - Permission manager initialized
+2025-06-04 23:44:12,266 - novaops.discord.permissions - INFO - Permission manager initialized
+2025-06-04 23:44:13,389 - novaops.discord.permissions - INFO - Permission manager initialized
+2025-06-04 23:44:13,398 - novaops.discord.permissions - INFO - Permission manager initialized
+2025-06-04 23:44:13,401 - novaops.discord.permissions - INFO - Permission manager initialized
+2025-06-04 23:44:13,414 - novaops.discord.permissions - INFO - Permission manager initialized
+2025-06-04 23:44:13,435 - novaops.discord.permissions - INFO - Permission manager initialized
+2025-06-04 23:44:13,484 - novaops.agents.ai_monitor - INFO - AI Monitor initialized with OpenAI client
+2025-06-04 23:44:13,487 - novaops.agents.app_health - INFO - App Health agent initialized with 1 endpoints
+2025-06-04 23:44:13,489 - novaops.agents.bug_tracker - INFO - Bug Tracker agent initialized with 1 repositories
+2025-06-04 23:44:13,492 - novaops.agents.task_master - INFO - Loaded 1 tasks from storage
+2025-06-04 23:44:13,493 - novaops.agents.task_master - INFO - Task Master agent initialized with 1 tasks
+2025-06-04 23:44:13,496 - novaops.agents.ops_commander - INFO - Loaded task plans from storage
+2025-06-04 23:44:13,496 - novaops.agents.ops_commander - INFO - Ops Commander agent initialized with 0 task plans
+2025-06-04 23:44:13,496 - novaops.agents.ops_commander - INFO - Loaded task plans from storage
+2025-06-04 23:44:13,496 - novaops.agents.ops_commander - INFO - Ops Commander agent initialized with 0 task plans
+2025-06-04 23:44:13,502 - novaops.automations.cron - INFO - Loaded schedules from storage
+2025-06-04 23:44:13,502 - novaops.automations.cron - INFO - Cron automation initialized with 0 schedules
+2025-06-04 23:44:13,503 - novaops.automations.cron - INFO - Loaded schedules from storage
+2025-06-04 23:44:13,503 - novaops.automations.cron - INFO - Cron automation initialized with 0 schedules
+2025-06-04 23:44:13,503 - novaops.automations.auto_report - INFO - Auto Report automation initialized
+2025-06-04 23:44:13,504 - novaops.automations.auto_report - INFO - Auto Report automation initialized
+2025-06-04 23:44:13,505 - novaops.automations.scheduler - INFO - Scheduler automation initialized
+2025-06-04 23:44:13,506 - novaops.automations.scheduler - INFO - Scheduler automation initialized
+2025-06-04 23:44:13,521 - novaops.automations.cron - INFO - Loaded schedules from storage
+2025-06-04 23:44:13,522 - novaops.automations.cron - INFO - Cron automation initialized with 0 schedules
+2025-06-04 23:44:13,522 - novaops.automations.cron - INFO - Added new schedule: {'name': 'Daily Report', 'type': 'daily', 'time': '09:00', 'action': 'generate_daily_report'}
+2025-06-04 23:44:13,522 - novaops.automations.cron - INFO - Added new schedule: {'name': 'Weekly Review', 'type': 'weekly', 'day': 'monday', 'time': '10:00', 'action': 'weekly_task_review'}
+2025-06-04 23:44:13,525 - novaops.test - INFO - Testing Core Architecture...
+2025-06-04 23:44:13,525 - novaops.test - INFO - brain.py: ✅ Found and imported
+2025-06-04 23:44:13,526 - novaops.test - INFO - brain_class: ❌ Brain class missing
+2025-06-04 23:44:13,526 - novaops.test - INFO - agents/task_master.py: ✅ Found and imported
+2025-06-04 23:44:13,526 - novaops.test - INFO - agents/ai_monitor.py: ✅ Found and imported
+2025-06-04 23:44:13,526 - novaops.test - INFO - agents/bug_tracker.py: ✅ Found and imported
+2025-06-04 23:44:13,526 - novaops.test - INFO - agents/app_health.py: ✅ Found and imported
+2025-06-04 23:44:13,526 - novaops.test - INFO - agents/ops_commander.py: ✅ Found and imported
+2025-06-04 23:44:13,526 - novaops.test - INFO - automations/cron.py: ✅ Found and imported
+2025-06-04 23:44:13,527 - novaops.test - INFO - automations/auto_report.py: ✅ Found and imported
+2025-06-04 23:44:13,527 - novaops.test - INFO - automations/scheduler.py: ✅ Found and imported
+2025-06-04 23:44:13,527 - novaops.test - INFO - memory/today_plan.md: ✅ Exists
+2025-06-04 23:44:13,527 - novaops.test - INFO - memory/state.json: ✅ Exists
+2025-06-04 23:44:13,527 - novaops.test - INFO - memory/audit_log.md: ✅ Exists
+2025-06-04 23:44:13,527 - novaops.test - INFO - prompt_protocols/anonova_prompts.md: ✅ Valid (529 chars)
+2025-06-04 23:44:13,527 - novaops.test - INFO - prompt_protocols/insight_prompts.md: ✅ Valid (3207 chars)
+2025-06-04 23:44:13,527 - novaops.test - INFO - prompt_protocols/task_creation.md: ✅ Valid (3120 chars)
+2025-06-04 23:44:13,530 - novaops.test - INFO - Testing Discord Integration...
+2025-06-04 23:44:13,533 - novaops.test - INFO - Testing Voice Transcription...
+2025-06-04 23:44:13,538 - novaops.test - INFO - Testing Web UI...
+2025-06-04 23:44:13,540 - novaops.test - INFO - Testing Security & Permissions...
+2025-06-04 23:45:22,930 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 23:45:23,743 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 23:45:24,329 - novaops.core.llm - INFO - LangChain available
+2025-06-04 23:45:24,329 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 23:45:24,562 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 23:45:24,569 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 23:45:24,580 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 23:45:24,584 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:45:24,585 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:45:24,586 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:45:24,587 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:45:24,589 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:45:24,590 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:45:24,591 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:45:24,591 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:45:24,591 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:45:24,592 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:45:24,593 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:45:24,593 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:45:24,594 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:45:24,594 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:45:24,595 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:45:24,595 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:45:24,595 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:45:24,595 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:45:24,596 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:45:24,596 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:45:24,596 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:45:24,596 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:45:24,597 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:45:24,597 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:45:24,597 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:45:24,597 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:45:24,597 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:45:24,597 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:45:24,599 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:45:24,599 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:45:24,599 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:45:24,599 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:45:24,599 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:45:24,599 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:45:24,600 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 23:45:24,600 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 23:45:24,600 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 23:45:24,600 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 23:45:30,702 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-06-04 23:45:30,732 - novaops.circuit_breaker - INFO - Circuit breaker 'test_breaker' initialized
+2025-06-04 23:45:30,733 - novaops.circuit_breaker - INFO - Circuit breaker 'test_breaker' initialized
+2025-06-04 23:46:15,168 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 23:46:15,805 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 23:46:16,271 - novaops.core.llm - INFO - LangChain available
+2025-06-04 23:46:16,272 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 23:46:16,432 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 23:46:16,439 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 23:46:16,446 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 23:46:16,448 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:46:16,449 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:46:16,449 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:46:16,449 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:46:16,449 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:46:16,449 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:46:16,449 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:46:16,450 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:46:16,450 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:46:16,450 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:46:16,450 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:46:16,451 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:46:16,451 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:46:16,451 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:46:16,451 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:46:16,451 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:46:16,451 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:46:16,452 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:46:16,452 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:46:16,453 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:46:16,453 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:46:16,453 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:46:16,453 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:46:16,453 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:46:16,453 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:46:16,453 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:46:16,453 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:46:16,454 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:46:16,454 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:46:16,454 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:46:16,454 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:46:16,454 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:46:16,454 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:46:16,454 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:46:16,455 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 23:46:16,455 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 23:46:16,455 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 23:46:16,455 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 23:46:20,614 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-06-04 23:46:20,631 - novaops.circuit_breaker - INFO - Circuit breaker 'test_breaker' initialized
+2025-06-04 23:46:20,633 - novaops.circuit_breaker - INFO - Circuit breaker 'test_breaker' initialized
+2025-06-04 23:48:10,052 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 23:48:10,690 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 23:48:11,260 - novaops.core.llm - INFO - LangChain available
+2025-06-04 23:48:11,261 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 23:48:11,415 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 23:48:11,426 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 23:48:11,437 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 23:48:11,441 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:48:11,442 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:48:11,442 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:48:11,443 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:48:11,443 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:48:11,444 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:48:11,444 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:48:11,444 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:48:11,444 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:48:11,444 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:48:11,445 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:48:11,446 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:48:11,446 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:48:11,446 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:48:11,446 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:48:11,447 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:48:11,447 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:48:11,447 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:48:11,448 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:48:11,448 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:48:11,448 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:48:11,449 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:48:11,449 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:48:11,449 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:48:11,450 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:48:11,450 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:48:11,450 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:48:11,450 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:48:11,450 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:48:11,452 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:48:11,452 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:48:11,452 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:48:11,452 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:48:11,452 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:48:11,453 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 23:48:11,453 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 23:48:11,453 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 23:48:11,453 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 23:48:16,037 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-06-04 23:48:16,072 - novaops.circuit_breaker - INFO - Circuit breaker 'test_breaker' initialized
+2025-06-04 23:48:16,075 - novaops.circuit_breaker - INFO - Circuit breaker 'test_breaker' initialized
+2025-06-04 23:50:21,487 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 23:50:22,059 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 23:50:22,442 - novaops.core.llm - INFO - LangChain available
+2025-06-04 23:50:22,442 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 23:50:22,642 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 23:50:22,647 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 23:50:22,655 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 23:50:22,659 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:50:22,660 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:50:22,660 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:50:22,661 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:50:22,661 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:50:22,661 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:50:22,661 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:50:22,662 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:50:22,662 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:50:22,662 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:50:22,662 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:50:22,662 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:50:22,663 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:50:22,663 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:50:22,663 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:50:22,663 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:50:22,663 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:50:22,663 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:50:22,664 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:50:22,664 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:50:22,664 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:50:22,664 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:50:22,664 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:50:22,665 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:50:22,665 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:50:22,665 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:50:22,665 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:50:22,665 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:50:22,666 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:50:22,666 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:50:22,666 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:50:22,666 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:50:22,666 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:50:22,666 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:50:22,666 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 23:50:22,666 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 23:50:22,666 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 23:50:22,667 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 23:50:24,477 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-06-04 23:50:24,807 - nextcord.client - INFO - logging in using static token
+2025-06-04 23:50:25,016 - nextcord.client - INFO - Cleaning up tasks.
+2025-06-04 23:50:25,017 - nextcord.client - INFO - Closing the event loop.
+2025-06-04 23:51:40,096 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 23:51:40,652 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 23:51:41,090 - novaops.core.llm - INFO - LangChain available
+2025-06-04 23:51:41,090 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 23:51:41,274 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 23:51:41,282 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 23:51:41,299 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 23:51:41,304 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:51:41,306 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:51:41,306 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:51:41,307 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:51:41,307 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:51:41,307 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:51:41,307 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:51:41,308 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:51:41,308 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:51:41,308 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:51:41,308 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:51:41,308 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:51:41,309 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:51:41,309 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:51:41,309 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:51:41,309 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:51:41,309 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:51:41,309 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:51:41,310 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:51:41,310 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:51:41,310 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:51:41,310 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:51:41,311 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:51:41,311 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:51:41,311 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:51:41,311 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:51:41,311 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:51:41,311 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:51:41,311 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:51:41,311 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:51:41,311 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:51:41,313 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:51:41,313 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:51:41,313 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:51:41,313 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 23:51:41,313 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 23:51:41,313 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 23:51:41,313 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 23:51:43,552 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-06-04 23:51:43,875 - nextcord.client - INFO - logging in using static token
+2025-06-04 23:51:44,040 - nextcord.client - INFO - Cleaning up tasks.
+2025-06-04 23:51:44,041 - nextcord.client - INFO - Closing the event loop.
+2025-06-04 23:52:40,088 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 23:52:40,802 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 23:52:41,283 - novaops.core.llm - INFO - LangChain available
+2025-06-04 23:52:41,284 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 23:52:41,472 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 23:52:41,478 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 23:52:41,486 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 23:52:41,489 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:52:41,489 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:52:41,489 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:52:41,491 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:52:41,491 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:52:41,491 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:52:41,491 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:52:41,492 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:52:41,492 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:52:41,492 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:52:41,492 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:52:41,492 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:52:41,492 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:52:41,492 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:52:41,492 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:52:41,494 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:52:41,494 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:52:41,494 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:52:41,494 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:52:41,494 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:52:41,495 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:52:41,495 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:52:41,495 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:52:41,495 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:52:41,495 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:52:41,496 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:52:41,496 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:52:41,496 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:52:41,496 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:52:41,496 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:52:41,496 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:52:41,496 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:52:41,496 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:52:41,496 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:52:41,496 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 23:52:41,497 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 23:52:41,497 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 23:52:41,497 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 23:52:44,133 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-06-04 23:52:44,419 - nextcord.client - INFO - logging in using static token
+2025-06-04 23:52:44,627 - nextcord.client - INFO - Cleaning up tasks.
+2025-06-04 23:52:44,628 - nextcord.client - INFO - Closing the event loop.
+2025-06-04 23:56:39,259 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 23:56:40,265 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 23:56:40,887 - novaops.core.llm - INFO - LangChain available
+2025-06-04 23:56:40,887 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 23:56:41,051 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 23:56:41,062 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 23:56:41,070 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 23:56:41,075 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:56:41,076 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:56:41,076 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:56:41,076 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:56:41,077 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:56:41,077 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:56:41,077 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:56:41,077 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:56:41,079 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:56:41,079 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:56:41,079 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:56:41,079 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:56:41,080 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:56:41,080 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:56:41,080 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:56:41,080 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:56:41,080 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:56:41,080 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:56:41,081 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:56:41,081 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:56:41,081 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:56:41,082 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:56:41,082 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:56:41,082 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:56:41,082 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:56:41,082 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:56:41,082 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:56:41,082 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:56:41,083 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:56:41,083 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:56:41,083 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:56:41,083 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:56:41,083 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:56:41,083 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:56:41,084 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 23:56:41,084 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 23:56:41,084 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 23:56:41,084 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 23:56:42,494 - nextcord.client - INFO - logging in using static token
+2025-06-04 23:56:42,673 - nextcord.client - INFO - Cleaning up tasks.
+2025-06-04 23:56:42,674 - nextcord.client - INFO - Closing the event loop.
+2025-06-04 23:56:46,955 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-06-04 23:56:49,158 - novaops.agents.ai_monitor - INFO - AI Monitor initialized with OpenAI client
+2025-06-04 23:56:49,162 - novaops.agents.app_health - INFO - App Health agent initialized with 1 endpoints
+2025-06-04 23:56:49,165 - novaops.agents.bug_tracker - INFO - Bug Tracker agent initialized with 1 repositories
+2025-06-04 23:56:49,171 - novaops.agents.task_master - INFO - Loaded 1 tasks from storage
+2025-06-04 23:56:49,172 - novaops.agents.task_master - INFO - Task Master agent initialized with 1 tasks
+2025-06-04 23:56:57,854 - novaops.circuit_breaker - INFO - Circuit breaker 'test_breaker' initialized
+2025-06-04 23:56:57,857 - novaops.circuit_breaker - INFO - Circuit breaker 'test_breaker' initialized
+2025-06-04 23:59:17,954 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-04 23:59:18,605 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-04 23:59:19,055 - novaops.core.llm - INFO - LangChain available
+2025-06-04 23:59:19,055 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-04 23:59:19,244 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-04 23:59:19,252 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-04 23:59:19,259 - novaops.core.memory - INFO - Memory system initialized
+2025-06-04 23:59:19,262 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:59:19,263 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:59:19,263 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:59:19,263 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:59:19,263 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:59:19,263 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:59:19,263 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:59:19,263 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:59:19,264 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:59:19,264 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:59:19,264 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:59:19,265 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:59:19,265 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:59:19,265 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:59:19,265 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:59:19,265 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:59:19,265 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:59:19,266 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-04 23:59:19,266 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-04 23:59:19,267 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-04 23:59:19,267 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-04 23:59:19,267 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-04 23:59:19,267 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-04 23:59:19,267 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-04 23:59:19,268 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-04 23:59:19,268 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-04 23:59:19,268 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-04 23:59:19,268 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-04 23:59:19,269 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-04 23:59:19,269 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-04 23:59:19,269 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-04 23:59:19,269 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-04 23:59:19,269 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-04 23:59:19,269 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-04 23:59:19,269 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-04 23:59:19,269 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-04 23:59:19,270 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-04 23:59:19,270 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-04 23:59:20,413 - nextcord.client - INFO - logging in using static token
+2025-06-04 23:59:20,595 - nextcord.client - INFO - Cleaning up tasks.
+2025-06-04 23:59:20,595 - nextcord.client - INFO - Closing the event loop.
+2025-06-04 23:59:23,897 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-06-04 23:59:26,013 - novaops.agents.ai_monitor - INFO - AI Monitor initialized with OpenAI client
+2025-06-04 23:59:26,014 - novaops.agents.app_health - INFO - App Health agent initialized with 1 endpoints
+2025-06-04 23:59:26,015 - novaops.agents.bug_tracker - INFO - Bug Tracker agent initialized with 1 repositories
+2025-06-04 23:59:26,016 - novaops.agents.task_master - INFO - Loaded 1 tasks from storage
+2025-06-04 23:59:26,016 - novaops.agents.task_master - INFO - Task Master agent initialized with 1 tasks
+2025-06-04 23:59:34,553 - novaops.circuit_breaker - INFO - Circuit breaker 'test_breaker' initialized
+2025-06-04 23:59:34,554 - novaops.circuit_breaker - INFO - Circuit breaker 'test_breaker' initialized
+2025-06-05 00:02:05,658 - novaops.core.llm - INFO - Mistral (llama.cpp) available
+2025-06-05 00:02:06,253 - novaops.core.llm - INFO - OpenAI SDK available
+2025-06-05 00:02:06,663 - novaops.core.llm - INFO - LangChain available
+2025-06-05 00:02:06,663 - novaops.core.llm - INFO - Loading Mistral 7B model and tokenizer...
+2025-06-05 00:02:06,833 - novaops.core.llm - ERROR - Failed to initialize Mistral: data did not match any variant of untagged enum PyPreTokenizerTypeWrapper at line 40 column 3
+2025-06-05 00:02:06,839 - novaops.core.llm - INFO - ✅ OpenAI available as fallback
+2025-06-05 00:02:06,850 - novaops.core.memory - INFO - Memory system initialized
+2025-06-05 00:02:06,852 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-05 00:02:06,853 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-05 00:02:06,853 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-05 00:02:06,853 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-05 00:02:06,853 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-05 00:02:06,853 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-05 00:02:06,853 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-05 00:02:06,853 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-05 00:02:06,854 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-05 00:02:06,854 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-05 00:02:06,854 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-05 00:02:06,854 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-05 00:02:06,854 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-05 00:02:06,854 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-05 00:02:06,854 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-05 00:02:06,854 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-05 00:02:06,854 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-05 00:02:06,854 - novaops.core.knowledge - INFO - Initializing knowledge manager with directory: C:\Users\dylan\OneDrive\Desktop\Mysticonnect AI V!\knowledge
+2025-06-05 00:02:06,856 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/fail_safe_rules
+2025-06-05 00:02:06,856 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/novaops_identity
+2025-06-05 00:02:06,856 - novaops.core.knowledge - INFO - Loaded knowledge file: 00_manifest/superuser_map
+2025-06-05 00:02:06,856 - novaops.core.knowledge - INFO - Loaded knowledge file: 01_mysticonnect_core/post_launch_goals
+2025-06-05 00:02:06,857 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/agent_index
+2025-06-05 00:02:06,857 - novaops.core.knowledge - INFO - Loaded knowledge file: 02_ops_intelligence/decision_tree_samples
+2025-06-05 00:02:06,857 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/mysticonnect_insight_prompts
+2025-06-05 00:02:06,857 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/report_response_templates
+2025-06-05 00:02:06,857 - novaops.core.knowledge - INFO - Loaded knowledge file: 03_prompt_protocols/task_creation_prompts
+2025-06-05 00:02:06,857 - novaops.core.knowledge - INFO - Loaded knowledge file: 04_security_and_resilience/infra_security
+2025-06-05 00:02:06,858 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/contracts_and_terms
+2025-06-05 00:02:06,858 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/founder_roles
+2025-06-05 00:02:06,858 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/llc_structure
+2025-06-05 00:02:06,858 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/ownership_matrix
+2025-06-05 00:02:06,858 - novaops.core.knowledge - INFO - Loaded knowledge file: 06_legal_and_compliance/privilege_map
+2025-06-05 00:02:06,858 - novaops.core.knowledge - INFO - Loaded 15 knowledge documents
+2025-06-05 00:02:06,858 - novaops.core.permissions - INFO - Loaded ownership matrix from knowledge base
+2025-06-05 00:02:06,858 - novaops.core.permissions - INFO - Loaded founder roles from knowledge base
+2025-06-05 00:02:06,858 - novaops.core.permissions - INFO - Loaded superuser map from knowledge base
+2025-06-05 00:02:06,858 - novaops.core.permissions - INFO - Permissions Manager initialized
+2025-06-05 00:02:07,948 - nextcord.client - INFO - logging in using static token
+2025-06-05 00:02:08,103 - nextcord.client - INFO - Cleaning up tasks.
+2025-06-05 00:02:08,104 - nextcord.client - INFO - Closing the event loop.
+2025-06-05 00:02:10,992 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-06-05 00:02:13,102 - novaops.agents.ai_monitor - INFO - AI Monitor initialized with OpenAI client
+2025-06-05 00:02:13,104 - novaops.agents.app_health - INFO - App Health agent initialized with 1 endpoints
+2025-06-05 00:02:13,105 - novaops.agents.bug_tracker - INFO - Bug Tracker agent initialized with 1 repositories
+2025-06-05 00:02:13,106 - novaops.agents.task_master - INFO - Loaded 1 tasks from storage
+2025-06-05 00:02:13,106 - novaops.agents.task_master - INFO - Task Master agent initialized with 1 tasks
+2025-06-05 00:02:21,928 - novaops.circuit_breaker - INFO - Circuit breaker 'test_breaker' initialized
+2025-06-05 00:02:21,931 - novaops.circuit_breaker - INFO - Circuit breaker 'test_breaker' initialized

@@ -32,7 +32,7 @@ except ImportError:
     OPENAI_AVAILABLE = False
     logger.warning("⚠️ openai not available. Install with: pip install openai")
 
-class MeetingTranscriber:
+class Transcriber:
     """Handles meeting transcription and analysis"""
     
     def __init__(self, openai_api_key: str = None):
@@ -342,9 +342,9 @@ class MeetingTranscriber:
 # Global instance
 _transcriber = None
 
-def get_transcriber() -> MeetingTranscriber:
+def get_transcriber() -> Transcriber:
     """Get the global transcriber instance"""
     global _transcriber
     if _transcriber is None:
-        _transcriber = MeetingTranscriber()
+        _transcriber = Transcriber()
     return _transcriber 

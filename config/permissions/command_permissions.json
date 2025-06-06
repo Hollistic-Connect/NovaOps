@@ -1,0 +1,24 @@
+{
+  "commands": [
+    {
+      "name": "test-command",
+      "category": "general",
+      "required_roles": [],
+      "required_permissions": [],
+      "cooldown_seconds": 0,
+      "is_restricted": false
+    },
+    {
+      "name": "restricted-command",
+      "category": "admin",
+      "required_roles": [
+        "super_admin"
+      ],
+      "required_permissions": [
+        "administrator"
+      ],
+      "cooldown_seconds": 0,
+      "is_restricted": true
+    }
+  ]
+}

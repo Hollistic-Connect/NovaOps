@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaOps - Hallucination Detection Dashboard</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Specific hallucination dashboard styles */
+        .hallucination-card {
+            background-color: var(--panel-dark);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--warning);
+            transition: transform 0.2s;
+        }
+        
+        .hallucination-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hallucination-card.reviewed {
+            border-left-color: var(--success);
+        }
+        
+        .confidence-high {
+            color: var(--error);
+            font-weight: bold;
+        }
+        
+        .confidence-medium {
+            color: var(--warning);
+            font-weight: bold;
+        }
+        
+        .confidence-low, .confidence-very_low {
+            color: var(--info);
+        }
+        
+        .hallucination-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .test-area {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--panel-dark);
+            border-radius: 8px;
+        }
+        
+        #test-content {
+            width: 100%;
+            min-height: 100px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        .chart-container {
+            height: 300px;
+            margin-bottom: 30px;
+        }
+        
+        .stats-panels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-panel {
+            background-color: var(--panel-dark);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hallucination-controls {
+                flex-direction: column;
+            }
+            
+            .hallucination-controls > div {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Hallucination Detection Dashboard</h1>
+            <p>Monitor and manage AI hallucinations across the NovaOps system</p>
+        </header>
+        
+        <div class="section">
+            <h2>Hallucination Statistics</h2>
+            <div class="stats-panels">
+                <div class="stat-panel">
+                    <h3>Total Detected</h3>
+                    <div class="stat-value" id="total-count">-</div>
+                </div>
+                <div class="stat-panel">
+                    <h3>Reviewed</h3>
+                    <div class="stat-value" id="reviewed-count">-</div>
+                </div>
+                <div class="stat-panel">
+                    <h3>High Confidence</h3>
+                    <div class="stat-value confidence-high" id="high-confidence-count">-</div>
+                </div>
+                <div class="stat-panel">
+                    <h3>Common Type</h3>
+                    <div class="stat-value" id="common-type">-</div>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="hallucination-types-chart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="detection-methods-chart"></canvas>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Detected Hallucinations</h2>
+            
+            <div class="hallucination-controls">
+                <div class="filters">
+                    <label for="type-filter">Filter by type:</label>
+                    <select id="type-filter" class="select-input">
+                        <option value="">All Types</option>
+                        <option value="factual_error">Factual Error</option>
+                        <option value="logical_inconsistency">Logical Inconsistency</option>
+                        <option value="temporal_error">Temporal Error</option>
+                        <option value="numerical_error">Numerical Error</option>
+                        <option value="entity_error">Entity Error</option>
+                        <option value="source_fabrication">Source Fabrication</option>
+                        <option value="causal_error">Causal Error</option>
+                        <option value="contextual_error">Contextual Error</option>
+                        <option value="unsupported_claim">Unsupported Claim</option>
+                        <option value="instruction_neglect">Instruction Neglect</option>
+                    </select>
+                    
+                    <label for="confidence-filter">Minimum confidence:</label>
+                    <select id="confidence-filter" class="select-input">
+                        <option value="">Any Confidence</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                        <option value="very_low">Very Low</option>
+                    </select>
+                    
+                    <label for="reviewed-filter">Review status:</label>
+                    <select id="reviewed-filter" class="select-input">
+                        <option value="">All</option>
+                        <option value="false">Unreviewed</option>
+                        <option value="true">Reviewed</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <button id="refresh-btn" class="btn btn-primary">Refresh Data</button>
+                </div>
+            </div>
+            
+            <div id="hallucinations-container">
+                <div class="loading">Loading hallucination data...</div>
+            </div>
+        </div>
+        
+        <div class="section test-area">
+            <h2>Test Hallucination Detection</h2>
+            <p>Enter text to test for potential hallucinations:</p>
+            
+            <div class="form-group">
+                <label for="test-content">Content to analyze:</label>
+                <textarea id="test-content" placeholder="Enter content to analyze for hallucinations..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="test-context">Context (optional):</label>
+                <input type="text" id="test-context" placeholder="Optional context to improve detection accuracy" class="text-input">
+            </div>
+            
+            <button id="test-btn" class="btn btn-primary">Analyze for Hallucinations</button>
+            
+            <div id="test-results" class="hidden">
+                <h3>Analysis Results:</h3>
+                <div id="test-results-content"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Charts references
+            let typeChart;
+            let methodChart;
+            
+            // Load initial data
+            loadHallucinationStats();
+            loadHallucinations();
+            
+            // Set up event listeners
+            document.getElementById('refresh-btn').addEventListener('click', function() {
+                loadHallucinationStats();
+                loadHallucinations();
+            });
+            
+            document.getElementById('test-btn').addEventListener('click', testHallucination);
+            
+            // Filter change handlers
+            document.getElementById('type-filter').addEventListener('change', loadHallucinations);
+            document.getElementById('confidence-filter').addEventListener('change', loadHallucinations);
+            document.getElementById('reviewed-filter').addEventListener('change', loadHallucinations);
+            
+            // Function to load hallucination statistics
+            function loadHallucinationStats() {
+                fetch('/api/hallucinations/stats')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            updateStatistics(data.stats);
+                            updateCharts(data.stats);
+                        } else {
+                            console.error('Error loading statistics:', data.error);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Failed to load statistics:', error);
+                    });
+            }
+            
+            // Function to update statistics panels
+            function updateStatistics(stats) {
+                document.getElementById('total-count').textContent = stats.total;
+                document.getElementById('reviewed-count').textContent = 
+                    `${stats.reviewed} (${Math.round(stats.review_percentage)}%)`;
+                
+                // Find high confidence count
+                const highConfidenceCount = stats.by_confidence.high || 0;
+                document.getElementById('high-confidence-count').textContent = highConfidenceCount;
+                
+                // Find most common hallucination type
+                let mostCommonType = '';
+                let maxCount = 0;
+                
+                for (const [type, count] of Object.entries(stats.by_type)) {
+                    if (count > maxCount) {
+                        mostCommonType = type;
+                        maxCount = count;
+                    }
+                }
+                
+                // Format the type name for display
+                const formattedType = mostCommonType
+                    .split('_')
+                    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                    .join(' ');
+                    
+                document.getElementById('common-type').textContent = formattedType;
+            }
+            
+            // Function to update charts
+            function updateCharts(stats) {
+                // Hallucination Types Chart
+                const typeCtx = document.getElementById('hallucination-types-chart').getContext('2d');
+                const typeLabels = Object.keys(stats.by_type).map(key => 
+                    key.split('_')
+                       .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                       .join(' ')
+                );
+                const typeData = Object.values(stats.by_type);
+                
+                if (typeChart) {
+                    typeChart.destroy();
+                }
+                
+                typeChart = new Chart(typeCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: typeLabels,
+                        datasets: [{
+                            label: 'Hallucination Types',
+                            data: typeData,
+                            backgroundColor: 'rgba(56, 189, 248, 0.7)',
+                            borderColor: 'rgba(56, 189, 248, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    precision: 0
+                                }
+                            }
+                        }
+                    }
+                });
+                
+                // Detection Methods Chart
+                const methodCtx = document.getElementById('detection-methods-chart').getContext('2d');
+                const methodLabels = Object.keys(stats.by_method).map(key => 
+                    key.split('_')
+                       .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                       .join(' ')
+                );
+                const methodData = Object.values(stats.by_method);
+                
+                if (methodChart) {
+                    methodChart.destroy();
+                }
+                
+                methodChart = new Chart(methodCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: methodLabels,
+                        datasets: [{
+                            data: methodData,
+                            backgroundColor: [
+                                'rgba(56, 189, 248, 0.7)',
+                                'rgba(34, 197, 94, 0.7)',
+                                'rgba(234, 179, 8, 0.7)',
+                                'rgba(239, 68, 68, 0.7)',
+                                'rgba(168, 85, 247, 0.7)',
+                                'rgba(59, 130, 246, 0.7)',
+                                'rgba(236, 72, 153, 0.7)',
+                                'rgba(20, 184, 166, 0.7)',
+                                'rgba(245, 158, 11, 0.7)',
+                                'rgba(139, 92, 246, 0.7)'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+            
+            // Function to load hallucinations with filtering
+            function loadHallucinations() {
+                const typeFilter = document.getElementById('type-filter').value;
+                const confidenceFilter = document.getElementById('confidence-filter').value;
+                const reviewedFilter = document.getElementById('reviewed-filter').value;
+                
+                let url = '/api/hallucinations?limit=50';
+                if (typeFilter) url += `&type=${typeFilter}`;
+                if (confidenceFilter) url += `&confidence=${confidenceFilter}`;
+                if (reviewedFilter) url += `&reviewed=${reviewedFilter}`;
+                
+                document.getElementById('hallucinations-container').innerHTML = 
+                    '<div class="loading">Loading hallucination data...</div>';
+                
+                fetch(url)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            displayHallucinations(data.records);
+                        } else {
+                            console.error('Error loading hallucinations:', data.error);
+                            document.getElementById('hallucinations-container').innerHTML = 
+                                `<div class="error-message">Error: ${data.error}</div>`;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Failed to load hallucinations:', error);
+                        document.getElementById('hallucinations-container').innerHTML = 
+                            `<div class="error-message">Failed to load data: ${error.message}</div>`;
+                    });
+            }
+            
+            // Function to display hallucinations
+            function displayHallucinations(records) {
+                const container = document.getElementById('hallucinations-container');
+                
+                if (records.length === 0) {
+                    container.innerHTML = '<p>No hallucinations found matching the current filters.</p>';
+                    return;
+                }
+                
+                let html = '';
+                
+                records.forEach(record => {
+                    // Format the hallucination type for display
+                    const formattedType = record.hallucination_type
+                        .split('_')
+                        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                        .join(' ');
+                    
+                    // Format the detection method for display
+                    const formattedMethod = record.detection_method
+                        .split('_')
+                        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                        .join(' ');
+                    
+                    // Format the timestamp
+                    const timestamp = new Date(record.timestamp).toLocaleString();
+                    
+                    html += `
+                        <div class="hallucination-card ${record.reviewed ? 'reviewed' : ''}">
+                            <div class="card-header">
+                                <span class="confidence-${record.confidence}">${record.confidence.toUpperCase()}</span>
+                                <span class="pill">${formattedType}</span>
+                                <span class="pill">${formattedMethod}</span>
+                                ${record.reviewed ? '<span class="pill success">Reviewed</span>' : ''}
+                            </div>
+                            <div class="card-content">
+                                <div class="quote">
+                                    <p>"${record.content}"</p>
+                                </div>
+                                ${record.corrected_content ? 
+                                    `<div class="correction">
+                                        <strong>Correction:</strong>
+                                        <p>${record.corrected_content}</p>
+                                    </div>` : ''}
+                                ${record.review_notes ? 
+                                    `<div class="review-notes">
+                                        <strong>Review Notes:</strong>
+                                        <p>${record.review_notes}</p>
+                                    </div>` : ''}
+                            </div>
+                            <div class="card-footer">
+                                <span>ID: ${record.id}</span>
+                                <span>Detected: ${timestamp}</span>
+                                ${!record.reviewed ? 
+                                    `<button class="btn btn-small" onclick="markReviewed('${record.id}')">
+                                        Mark as Reviewed
+                                    </button>` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            }
+            
+            // Test hallucination detection with user input
+            function testHallucination() {
+                const content = document.getElementById('test-content').value.trim();
+                const context = document.getElementById('test-context').value.trim();
+                
+                if (!content) {
+                    alert('Please enter content to analyze');
+                    return;
+                }
+                
+                document.getElementById('test-btn').disabled = true;
+                document.getElementById('test-btn').textContent = 'Analyzing...';
+                document.getElementById('test-results').classList.add('hidden');
+                
+                fetch('/api/hallucinations/test', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        content: content,
+                        context: context || undefined
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('test-btn').disabled = false;
+                    document.getElementById('test-btn').textContent = 'Analyze for Hallucinations';
+                    
+                    if (data.success) {
+                        displayTestResults(data);
+                    } else {
+                        console.error('Error testing for hallucinations:', data.error);
+                        document.getElementById('test-results').classList.remove('hidden');
+                        document.getElementById('test-results-content').innerHTML = 
+                            `<div class="error-message">Error: ${data.error}</div>`;
+                    }
+                })
+                .catch(error => {
+                    document.getElementById('test-btn').disabled = false;
+                    document.getElementById('test-btn').textContent = 'Analyze for Hallucinations';
+                    document.getElementById('test-results').classList.remove('hidden');
+                    document.getElementById('test-results-content').innerHTML = 
+                        `<div class="error-message">Failed to analyze: ${error.message}</div>`;
+                });
+            }
+            
+            // Display test results
+            function displayTestResults(data) {
+                const resultsContainer = document.getElementById('test-results-content');
+                document.getElementById('test-results').classList.remove('hidden');
+                
+                if (!data.detected) {
+                    resultsContainer.innerHTML = `
+                        <div class="success-message">
+                            <p>No hallucinations detected in the provided content.</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = `
+                    <div class="warning-message">
+                        <p>Detected ${data.records.length} potential hallucination(s) in the content:</p>
+                    </div>
+                `;
+                
+                data.records.forEach(record => {
+                    // Format the hallucination type for display
+                    const formattedType = record.hallucination_type
+                        .split('_')
+                        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                        .join(' ');
+                    
+                    html += `
+                        <div class="hallucination-card">
+                            <div class="card-header">
+                                <span class="confidence-${record.confidence}">${record.confidence.toUpperCase()}</span>
+                                <span class="pill">${formattedType}</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="quote">
+                                    <p>"${record.content}"</p>
+                                </div>
+                                ${record.corrected_content ? 
+                                    `<div class="correction">
+                                        <strong>Correction:</strong>
+                                        <p>${record.corrected_content}</p>
+                                    </div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                resultsContainer.innerHTML = html;
+            }
+        });
+        
+        // Function to mark a hallucination as reviewed
+        function markReviewed(recordId) {
+            const notes = prompt('Enter any review notes (optional):');
+            
+            fetch(`/api/hallucinations/${recordId}/review`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    notes: notes || ''
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Reload the data
+                    document.getElementById('refresh-btn').click();
+                } else {
+                    alert(`Error: ${data.error}`);
+                }
+            })
+            .catch(error => {
+                alert(`Failed to mark as reviewed: ${error.message}`);
+            });
+        }
+    </script>
+</body>
+</html>

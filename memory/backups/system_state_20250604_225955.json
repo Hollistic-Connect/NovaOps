@@ -1,0 +1,12 @@
+{
+  "startup_time": "2025-05-25T00:42:20.391993",
+  "last_update": "2025-05-25T00:42:20.391993",
+  "agents": {},
+  "uptime_seconds": 0.0,
+  "command_count": 0,
+  "last_command": null,
+  "system_mode": "operational",
+  "logs_enabled": true,
+  "insights_enabled": true,
+  "startup_complete": true
+}

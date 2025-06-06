@@ -1,0 +1,24 @@
+{
+    "startup_time": "2025-06-04T20:23:00Z",
+    "last_update": "2025-06-04T20:23:00Z",
+    "agents": {},
+    "uptime_seconds": 0,
+    "command_count": 0,
+    "last_command": null,
+    "system_mode": "normal",
+    "logs_enabled": true,
+    "insights_enabled": true,
+    "status": {
+        "core": "operational",
+        "discord": "initializing",
+        "brain": "operational",
+        "memory": "operational",
+        "security": "operational"
+    },
+    "metrics": {
+        "memory_usage": 0,
+        "cpu_usage": 0,
+        "active_connections": 0,
+        "pending_tasks": 0
+    }
+} 

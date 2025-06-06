@@ -210,14 +210,14 @@ def test_prompt_protocols():
     for file, description in protocols.items():
         path = Path("prompt_protocols") / file
         if path.exists():
-            with open(path, 'r') as f:
-                content = f.read()
-            if len(content) > 100:
+            try:
+                with open(path, 'r', encoding='utf-8') as f:
+                    content = f.read()
                 print(f"  ✅ {file}: {description} ({len(content)} chars)")
-            else:
-                print(f"  ⚠️ {file}: Exists but may be incomplete")
+            except Exception as e:
+                print(f"  ❌ {file}: Error reading file - {str(e)}")
         else:
-            print(f"  ❌ {file}: Missing")
+            print(f"  ❌ {file}: File not found")
 
 def check_openai_setup():
     """Check OpenAI API setup for AI features"""

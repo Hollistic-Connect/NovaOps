@@ -103,3 +103,64 @@ The team adapts rituals, task flow, or marketing based on repeated insights
 Insights are linked with today_plan.md and campaign logs to track influence
 
 Insights are the soul of strategic clarity in NovaOps. They are not to-do items — they are reflections, visions, and guidance points for evolving MystiConnect's consciousness architecture.
+
+# Insight Generation Prompts
+
+## Meeting Analysis
+```
+Analyze the meeting transcript and extract:
+1. Key decisions made
+2. Action items assigned
+3. Important deadlines
+4. Follow-up tasks
+```
+
+## Campaign Analysis
+```
+Review campaign performance and provide:
+1. Key metrics and trends
+2. Areas of improvement
+3. Success factors
+4. Recommendations
+```
+
+## System Insights
+```
+Analyze system behavior and identify:
+1. Usage patterns
+2. Performance bottlenecks
+3. Resource optimization opportunities
+4. Security considerations
+```
+
+## Response Formats
+
+### Meeting Summary
+```
+Decisions:
+- [List key decisions]
+
+Actions:
+- [List action items]
+
+Deadlines:
+- [List important dates]
+
+Follow-up:
+- [List follow-up tasks]
+```
+
+### Campaign Report
+```
+Performance:
+- [List key metrics]
+
+Improvements:
+- [List improvement areas]
+
+Success Factors:
+- [List what worked well]
+
+Next Steps:
+- [List recommendations]
+```

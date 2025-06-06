@@ -12,10 +12,10 @@ from typing import Dict, List, Optional, Any, Union, Callable
 from dataclasses import dataclass, asdict
 from enum import Enum
 from pathlib import Path
-import schedule
-import threading
-import time
+import aioschedule as schedule
+import aiofiles
 import sys
+from contextlib import asynccontextmanager
 
 # Add parent directory to path for imports
 sys.path.append(str(Path(__file__).parent.parent))
@@ -37,6 +37,8 @@ from integrations.gmail_api import get_gmail_api
 from core.strategy_reminder import get_strategy_reminder, StrategyArea, DriftIndicator
 from core.global_scanner import get_global_scanner, SourceType, Relevance
 from core.brand_ai import get_brand_ai, ContentType, ComplianceLevel
+from core.external_validation import get_service_validator, ServiceStatus
+from core.investor_tracker import get_investor_tracker
 
 # Command types
 class CommandType(Enum):
@@ -95,22 +97,33 @@ class ModuleStatus:
             data['last_action'] = data['last_action'].isoformat()
         return data
 
+class DummyModule:
+    """Placeholder module for failed initializations"""
+    
+    def __init__(self, name: str):
+        self.name = name
+        self.error_logged = False
+    
+    def __getattr__(self, name):
+        """Log error on any method call"""
+        if not self.error_logged:
+            logger.error(f"Attempted to use failed module: {self.name}")
+            self.error_logged = True
+        
+        def dummy_method(*args, **kwargs):
+            raise NotImplementedError(f"Module {self.name} failed to initialize")
+        
+        return dummy_method
+
 class NovaOpsBrain:
     """Central brain for NovaOps orchestration"""
     
     def __init__(self):
-        # Module references
-        self.modules = {
-            'task_manager': get_task_manager(),
-            'finance_controller': get_finance_controller(),
-            'diagnostics_engine': get_diagnostics_engine(),
-            'legal_tracker': get_legal_tracker(),
-            'comms_assistant': get_comms_assistant(),
-            'gmail_api': get_gmail_api(),
-            'strategy_reminder': get_strategy_reminder(),
-            'global_scanner': get_global_scanner(),
-            'brand_ai': get_brand_ai()
-        }
+        # Initialize service validator first
+        self.service_validator = None
+        
+        # Module references (will be populated after validation)
+        self.modules = {}
         
         # Storage
         self.data_dir = Path("data/brain")
@@ -118,100 +131,146 @@ class NovaOpsBrain:
         self.automations_file = self.data_dir / "automations.json"
         self.config_file = self.data_dir / "brain_config.json"
         
-        # State
+        # State (async-safe)
+        self._events_lock = asyncio.Lock()
         self.events: List[BrainEvent] = []
         self.automations: Dict[str, Dict[str, Any]] = {}
         self.config: Dict[str, Any] = {}
-        self.scheduler_thread = None
+        self.scheduler_task = None
         self.running = False
         
-        # Command routing
-        self.command_routes = {
-            'task': self._handle_task_command,
-            'finance': self._handle_finance_command,
-            'legal': self._handle_legal_command,
-            'comms': self._handle_comms_command,
-            'strategy': self._handle_strategy_command,
-            'intel': self._handle_intel_command,
-            'brand': self._handle_brand_command,
-            'health': self._handle_health_command
-        }
+        # Command routing (will be populated after validation)
+        self.command_routes = {}
         
         # Initialize
         self._init_storage()
-        self._load_data()
+        asyncio.create_task(self._init_modules())
         self._setup_default_automations()
         
         logger.info("NovaOps Brain initialized")
     
-    def _init_storage(self):
-        """Initialize storage directories"""
-        self.data_dir.mkdir(parents=True, exist_ok=True)
+    async def _init_modules(self):
+        """Initialize and validate all modules"""
+        try:
+            # Initialize service validator
+            self.service_validator = await get_service_validator()
+            
+            # Initialize modules based on service availability
+            modules_config = {
+                'task_manager': {
+                    'factory': get_task_manager,
+                    'required_services': ['supabase', 'notion']
+                },
+                'finance_controller': {
+                    'factory': get_finance_controller,
+                    'required_services': ['stripe', 'supabase']
+                },
+                'diagnostics_engine': {
+                    'factory': get_diagnostics_engine,
+                    'required_services': []
+                },
+                'legal_tracker': {
+                    'factory': get_legal_tracker,
+                    'required_services': ['supabase']
+                },
+                'comms_assistant': {
+                    'factory': get_comms_assistant,
+                    'required_services': ['openai']
+                },
+                'gmail_api': {
+                    'factory': get_gmail_api,
+                    'required_services': ['gmail']
+                },
+                'strategy_reminder': {
+                    'factory': get_strategy_reminder,
+                    'required_services': []
+                },
+                'global_scanner': {
+                    'factory': get_global_scanner,
+                    'required_services': ['openai']
+                },
+                'brand_ai': {
+                    'factory': get_brand_ai,
+                    'required_services': ['openai']
+                },
+                'investor_tracker': {
+                    'factory': get_investor_tracker,
+                    'required_services': ['supabase']
+                }
+            }
+            
+            # Initialize each module
+            for module_name, config in modules_config.items():
+                try:
+                    # Check if required services are available
+                    services_ready = all(
+                        self.service_validator.is_service_ready(service)
+                        for service in config['required_services']
+                    )
+                    
+                    if services_ready:
+                        # Initialize module
+                        module = await config['factory']()
+                        self.modules[module_name] = module
+                        logger.info(f"Initialized {module_name} with all required services")
+                    else:
+                        # Initialize in degraded mode if possible
+                        module = await config['factory']()
+                        self.modules[module_name] = module
+                        logger.warning(f"Initialized {module_name} in degraded mode - some services unavailable")
+                        
+                except Exception as e:
+                    logger.error(f"Failed to initialize {module_name}: {e}")
+                    # Add a dummy module that logs errors
+                    self.modules[module_name] = DummyModule(module_name)
+            
+            # Setup command routes
+            self.command_routes = {
+                'task': self._handle_task_command,
+                'finance': self._handle_finance_command,
+                'legal': self._handle_legal_command,
+                'comms': self._handle_comms_command,
+                'strategy': self._handle_strategy_command,
+                'intel': self._handle_intel_command,
+                'brand': self._handle_brand_command,
+                'health': self._handle_health_command,
+                'investor': self._handle_investor_command
+            }
+            
+            # Load data after modules are initialized
+            await self._load_data()
+            
+        except Exception as e:
+            logger.error(f"Failed to initialize modules: {e}")
+            raise
+
+    async def _handle_investor_command(self, action: str, params: Dict[str, Any]) -> Any:
+        """Handle investor tracking commands"""
+        it = self.modules['investor_tracker']
         
-        for file in [self.events_file, self.automations_file, self.config_file]:
-            if not file.exists():
-                file.write_text('{}')
-    
-    def _load_data(self):
-        """Load brain data"""
-        # Load events
-        try:
-            with open(self.events_file, 'r') as f:
-                content = f.read()
-                if content:
-                    events_data = json.load(f)
-                    for event_data in events_data[-1000:]:  # Keep last 1000 events
-                        event_data['timestamp'] = datetime.fromisoformat(event_data['timestamp'])
-                        self.events.append(BrainEvent(**event_data))
-            logger.info(f"Loaded {len(self.events)} brain events")
-        except Exception as e:
-            logger.error(f"Failed to load events: {e}")
-        
-        # Load automations
-        try:
-            with open(self.automations_file, 'r') as f:
-                content = f.read()
-                if content:
-                    self.automations = json.load(f)
-            logger.info(f"Loaded {len(self.automations)} automations")
-        except Exception as e:
-            logger.error(f"Failed to load automations: {e}")
-        
-        # Load config
-        try:
-            with open(self.config_file, 'r') as f:
-                content = f.read()
-                if content:
-                    self.config = json.load(f)
-            logger.info("Loaded brain configuration")
-        except Exception as e:
-            logger.error(f"Failed to load config: {e}")
-    
-    def _save_events(self):
-        """Save brain events"""
-        try:
-            events_data = [event.to_dict() for event in self.events[-1000:]]
-            with open(self.events_file, 'w') as f:
-                json.dump(events_data, f, indent=2)
-        except Exception as e:
-            logger.error(f"Failed to save events: {e}")
-    
-    def _save_automations(self):
-        """Save automations"""
-        try:
-            with open(self.automations_file, 'w') as f:
-                json.dump(self.automations, f, indent=2)
-        except Exception as e:
-            logger.error(f"Failed to save automations: {e}")
-    
-    def _save_config(self):
-        """Save configuration"""
-        try:
-            with open(self.config_file, 'w') as f:
-                json.dump(self.config, f, indent=2)
-        except Exception as e:
-            logger.error(f"Failed to save config: {e}")
-    
+        if action == 'list':
+            return await it.list_investors()
+        elif action == 'details':
+            investor_id = params.get('investor_id')
+            if not investor_id:
+                raise ValueError("investor_id required")
+            return await it.get_investor_details(investor_id)
+        elif action == 'track':
+            return await it.track_investor(**params)
+        elif action == 'update':
+            investor_id = params.get('investor_id')
+            if not investor_id:
+                raise ValueError("investor_id required")
+            return await it.update_investor(investor_id, **params)
+        elif action == 'metrics':
+            return await it.get_investment_metrics()
+        elif action == 'report':
+            return await it.generate_investor_report()
+        elif action == 'alerts':
+            return await it.get_investor_alerts()
+        else:
+            raise ValueError(f"Unknown investor action: {action}")
+
     def _setup_default_automations(self):
         """Setup default automation schedules"""
         default_automations = {
@@ -244,6 +303,36 @@ class NovaOpsBrain:
                 'schedule': 'weekly',
                 'enabled': True,
                 'actions': ['audit_communications', 'brand_compliance']
+            },
+            'healing_protocol': {
+                'schedule': 'every 4 hours',
+                'enabled': True,
+                'actions': [
+                    'perform_system_healing',
+                    'check_module_health',
+                    'repair_degraded_services',
+                    'optimize_performance'
+                ]
+            },
+            'spiritual_guidance': {
+                'schedule': 'daily 07:00',
+                'enabled': True,
+                'actions': [
+                    'align_spiritual_values',
+                    'check_ethical_alignment',
+                    'maintain_sacred_balance',
+                    'guide_decision_making'
+                ]
+            },
+            'investor_tracking': {
+                'schedule': 'daily 16:00',  # End of trading day
+                'enabled': True,
+                'actions': [
+                    'track_investments',
+                    'update_metrics',
+                    'generate_alerts',
+                    'sync_investor_data'
+                ]
             }
         }
         
@@ -252,9 +341,9 @@ class NovaOpsBrain:
             if auto_type not in self.automations:
                 self.automations[auto_type] = config
         
-        self._save_automations()
+        asyncio.create_task(self._save_automations())
     
-    def _log_event(self, module: str, action: str, data: Dict[str, Any], 
+    async def _log_event(self, module: str, action: str, data: Dict[str, Any], 
                    status: str = "completed", result: Any = None, error: str = None) -> BrainEvent:
         """Log a brain event"""
         event = BrainEvent(
@@ -269,8 +358,9 @@ class NovaOpsBrain:
             error=error
         )
         
-        self.events.append(event)
-        self._save_events()
+        async with self._events_lock:
+            self.events.append(event)
+        await self._save_events()
         
         return event
     
@@ -293,7 +383,7 @@ class NovaOpsBrain:
         if module in self.command_routes:
             try:
                 result = await self.command_routes[module](action, params)
-                self._log_event(module, action, params, "completed", result)
+                await self._log_event(module, action, params, "completed", result)
                 return {
                     'success': True,
                     'module': module,
@@ -301,7 +391,7 @@ class NovaOpsBrain:
                     'result': result
                 }
             except Exception as e:
-                self._log_event(module, action, params, "failed", None, str(e))
+                await self._log_event(module, action, params, "failed", None, str(e))
                 return {
                     'success': False,
                     'error': str(e)
@@ -317,9 +407,17 @@ class NovaOpsBrain:
         tm = self.modules['task_manager']
         
         if action == 'create':
-            return tm.create_task(**params)
+            task = tm.create_task(**params)
+            # Schedule task if it has a due date
+            if task.due_date:
+                await self._schedule_task(task)
+            return task
         elif action == 'update':
-            return tm.update_task(**params)
+            task = tm.update_task(**params)
+            # Update task schedule if due date changed
+            if task.due_date:
+                await self._schedule_task(task, reschedule=True)
+            return task
         elif action == 'list':
             return tm.get_pending_tasks()
         elif action == 'stats':
@@ -465,13 +563,16 @@ class NovaOpsBrain:
         else:
             raise ValueError(f"Unknown health action: {action}")
     
-    def get_module_status(self) -> Dict[str, ModuleStatus]:
+    async def get_module_status(self) -> Dict[str, ModuleStatus]:
         """Get status of all modules"""
         statuses = {}
         
+        async with self._events_lock:
+            local_events = list(self.events)
+
         for name, module in self.modules.items():
             # Get last event for this module
-            module_events = [e for e in self.events if e.module == name]
+            module_events = [e for e in local_events if e.module == name]
             last_action = module_events[-1].timestamp if module_events else None
             
             # Determine health
@@ -489,19 +590,24 @@ class NovaOpsBrain:
                 stats = module.get_task_stats()
                 metrics = {
                     'total_tasks': stats.get('total', 0),
-                    'pending': stats.get('by_status', {}).get('pending', 0)
+                    'pending_tasks': stats.get('by_status', {}).get('pending', 0),
+                    'completed_tasks': stats.get('by_status', {}).get('completed', 0)
                 }
             elif name == 'finance_controller':
                 metrics = {
                     'total_balance': module.get_total_balance(),
-                    'accounts': len(module.accounts)
+                    'pending_transactions': len(module.get_pending_transactions())
                 }
             elif name == 'legal_tracker':
-                status = module.check_compliance_status()
+                compliance = module.check_compliance_status()
                 metrics = {
-                    'entities': len(module.entities),
-                    'requirements': status.get('total_requirements', 0),
-                    'overdue': status.get('overdue', 0)
+                    'compliance_score': compliance.get('compliance_percentage', 100),
+                    'active_alerts': len(module.generate_compliance_alerts())
+                }
+            elif name == 'global_scanner':
+                metrics = {
+                    'active_scans': module.get_active_scan_count(),
+                    'last_scan_items': module.get_last_scan_count()
                 }
             
             statuses[name] = ModuleStatus(
@@ -515,259 +621,369 @@ class NovaOpsBrain:
         return statuses
     
     async def perform_daily_check(self) -> Dict[str, Any]:
-        """Perform comprehensive daily system check"""
-        logger.info("Performing daily system check...")
-        
+        """Perform daily system check"""
         results = {
-            'timestamp': datetime.now().isoformat(),
-            'checks': {}
+            'health': {},
+            'tasks': {},
+            'compliance': {},
+            'timestamp': datetime.now().isoformat()
         }
         
-        # Check each module
-        for module_name in self.modules:
-            try:
-                if module_name == 'task_manager':
-                    overdue = self.modules[module_name].get_overdue_tasks()
-                    results['checks'][module_name] = {
-                        'status': 'ok',
-                        'overdue_tasks': len(overdue)
-                    }
-                elif module_name == 'legal_tracker':
-                    alerts = self.modules[module_name].generate_compliance_alerts()
-                    results['checks'][module_name] = {
-                        'status': 'ok',
-                        'compliance_alerts': len(alerts)
-                    }
-                elif module_name == 'diagnostics_engine':
-                    health = await self.modules[module_name].perform_health_check('system_overall')
-                    results['checks'][module_name] = {
-                        'status': health.status.value if health else 'unknown',
-                        'health_score': health.metrics.get('overall_score', 0) if health else 0
-                    }
-                else:
-                    results['checks'][module_name] = {'status': 'ok'}
-                    
-            except Exception as e:
-                results['checks'][module_name] = {
-                    'status': 'error',
-                    'error': str(e)
-                }
-                logger.error(f"Error checking {module_name}: {e}")
+        # Health check
+        try:
+            health_status = await self.modules['diagnostics_engine'].perform_health_check()
+            results['health'] = health_status
+        except Exception as e:
+            logger.error(f"Health check failed: {e}")
+            results['health'] = {'error': str(e)}
+        
+        # Task review
+        try:
+            task_stats = self.modules['task_manager'].get_task_stats()
+            results['tasks'] = task_stats
+        except Exception as e:
+            logger.error(f"Task review failed: {e}")
+            results['tasks'] = {'error': str(e)}
+        
+        # Compliance check
+        try:
+            compliance_status = self.modules['legal_tracker'].check_compliance_status()
+            results['compliance'] = compliance_status
+        except Exception as e:
+            logger.error(f"Compliance check failed: {e}")
+            results['compliance'] = {'error': str(e)}
         
         # Log event
-        self._log_event('brain', 'daily_check', results)
+        await self._log_event('brain', 'daily_check', results)
         
         return results
     
     async def generate_unified_report(self) -> Dict[str, Any]:
-        """Generate comprehensive system report"""
-        logger.info("Generating unified system report...")
-        
+        """Generate unified system report"""
         report = {
-            'generated_at': datetime.now().isoformat(),
-            'system_status': 'operational',
-            'modules': {},
-            'key_metrics': {},
-            'recent_events': [],
-            'alerts': []
+            'timestamp': datetime.now().isoformat(),
+            'sections': {}
         }
         
-        # Get module statuses
-        statuses = self.get_module_status()
-        for name, status in statuses.items():
-            report['modules'][name] = status.to_dict()
-        
-        # Collect key metrics
+        # Health section
         try:
-            # Financial metrics
-            fc = self.modules['finance_controller']
-            report['key_metrics']['total_balance'] = fc.get_total_balance()
-            
-            # Task metrics
-            tm = self.modules['task_manager']
-            task_stats = tm.get_task_stats()
-            report['key_metrics']['pending_tasks'] = task_stats.get('by_status', {}).get('pending', 0)
-            report['key_metrics']['overdue_tasks'] = len(tm.get_overdue_tasks())
-            
-            # Legal metrics
-            lt = self.modules['legal_tracker']
-            compliance = lt.check_compliance_status()
-            report['key_metrics']['compliance_score'] = compliance.get('compliance_percentage', 100)
-            
-            # Strategic metrics
-            sr = self.modules['strategy_reminder']
-            drift = sr.detect_strategic_drift()
-            report['key_metrics']['strategic_drift'] = drift.get('overall_drift', 'on_track')
-            
-            # Intelligence metrics
-            gs = self.modules['global_scanner']
-            intel_report = gs.generate_intelligence_report()
-            report['key_metrics']['intelligence_items'] = intel_report.get('total_items', 0)
-            report['key_metrics']['critical_intel'] = intel_report.get('last_24h', {}).get('critical', 0)
-            
+            health_report = self.modules['diagnostics_engine'].generate_health_report()
+            report['sections']['health'] = health_report
         except Exception as e:
-            logger.error(f"Error collecting metrics: {e}")
+            logger.error(f"Health report generation failed: {e}")
+            report['sections']['health'] = {'error': str(e)}
         
-        # Recent events
-        report['recent_events'] = [e.to_dict() for e in self.events[-20:]]
-        
-        # Collect all alerts
+        # Financial section
         try:
-            # Diagnostics alerts
-            de = self.modules['diagnostics_engine']
-            health_alerts = de.get_active_alerts()
-            report['alerts'].extend([{
-                'type': 'health',
-                'severity': a.severity.value,
-                'message': a.message
-            } for a in health_alerts])
-            
-            # Legal alerts
-            legal_alerts = lt.generate_compliance_alerts()
-            report['alerts'].extend([{
-                'type': 'compliance',
-                'severity': 'high',
-                'message': alert
-            } for alert in legal_alerts])
-            
+            financial_report = self.modules['finance_controller'].generate_financial_report()
+            report['sections']['finance'] = financial_report
         except Exception as e:
-            logger.error(f"Error collecting alerts: {e}")
+            logger.error(f"Financial report generation failed: {e}")
+            report['sections']['finance'] = {'error': str(e)}
         
-        # Determine overall system status
-        critical_modules = sum(1 for s in statuses.values() if s.health == 'critical')
-        if critical_modules > 0:
-            report['system_status'] = 'degraded'
-        elif len(report['alerts']) > 5:
-            report['system_status'] = 'warning'
+        # Intelligence section
+        try:
+            intel_report = self.modules['global_scanner'].generate_intelligence_report()
+            report['sections']['intelligence'] = intel_report
+        except Exception as e:
+            logger.error(f"Intelligence report generation failed: {e}")
+            report['sections']['intelligence'] = {'error': str(e)}
+        
+        # Brand section
+        try:
+            brand_report = self.modules['brand_ai'].generate_brand_report()
+            report['sections']['brand'] = brand_report
+        except Exception as e:
+            logger.error(f"Brand report generation failed: {e}")
+            report['sections']['brand'] = {'error': str(e)}
+        
+        # Log event
+        await self._log_event('brain', 'unified_report', report)
         
         return report
     
-    def start_automation_scheduler(self):
+    async def start_automation_scheduler(self):
         """Start the automation scheduler"""
         if self.running:
-            logger.warning("Scheduler already running")
             return
         
         self.running = True
+        logger.info("Starting automation scheduler")
         
-        # Schedule automations
+        async def run_job(job_type: str, job_fn: Callable):
+            """Run a scheduled job"""
+            try:
+                logger.info(f"Running scheduled job: {job_type}")
+                result = await job_fn()
+                await self._log_event('scheduler', job_type, {'status': 'completed', 'result': result})
+            except Exception as e:
+                logger.error(f"Scheduled job failed - {job_type}: {e}")
+                await self._log_event('scheduler', job_type, {'status': 'failed', 'error': str(e)})
+
+        # Schedule all automations
         for auto_type, config in self.automations.items():
-            if not config.get('enabled', True):
+            if not config.get('enabled', False):
                 continue
             
-            schedule_time = config.get('schedule', 'daily')
+            schedule_time = config['schedule']
             
             if auto_type == AutomationType.DAILY_CHECK.value:
                 schedule.every().day.at(schedule_time).do(
-                    lambda: asyncio.run(self.perform_daily_check())
+                    lambda: run_job(auto_type, self.perform_daily_check)
                 )
-            elif auto_type == AutomationType.INTELLIGENCE_SCAN.value and schedule_time == 'hourly':
+            elif auto_type == AutomationType.WEEKLY_REPORT.value:
+                schedule.every().monday.at(schedule_time).do(
+                    lambda: run_job(auto_type, self.generate_unified_report)
+                )
+            elif auto_type == 'healing_protocol':
+                schedule.every(4).hours.do(
+                    lambda: run_job(auto_type, self._run_healing_protocol)
+                )
+            elif auto_type == 'spiritual_guidance':
+                schedule.every().day.at(schedule_time).do(
+                    lambda: run_job(auto_type, self._run_spiritual_guidance)
+                )
+            elif auto_type == AutomationType.INTELLIGENCE_SCAN.value:
                 schedule.every().hour.do(
-                    lambda: asyncio.run(self.modules['global_scanner'].perform_scan())
+                    lambda: run_job(auto_type, self._run_intelligence_scan)
                 )
-        
-        # Start scheduler thread
-        def run_scheduler():
+            # Add other automation types here...
+
+        async def run_scheduler():
+            """Run the scheduler loop"""
             while self.running:
-                schedule.run_pending()
-                time.sleep(60)  # Check every minute
-        
-        self.scheduler_thread = threading.Thread(target=run_scheduler, daemon=True)
-        self.scheduler_thread.start()
-        
+                await schedule.run_pending()
+                await asyncio.sleep(1)
+
+        # Start scheduler in background
+        self.scheduler_task = asyncio.create_task(run_scheduler())
         logger.info("Automation scheduler started")
-    
-    def stop_automation_scheduler(self):
+
+    async def stop_automation_scheduler(self):
         """Stop the automation scheduler"""
+        if not self.running:
+            return
+        
         self.running = False
-        if self.scheduler_thread:
-            self.scheduler_thread.join(timeout=5)
+        if self.scheduler_task:
+            self.scheduler_task.cancel()
+            try:
+                await self.scheduler_task
+            except asyncio.CancelledError:
+                pass
+            self.scheduler_task = None
+        
         logger.info("Automation scheduler stopped")
-    
-    def get_brain_stats(self) -> Dict[str, Any]:
-        """Get brain system statistics"""
+
+    async def get_brain_stats(self) -> Dict[str, Any]:
+        """Get brain statistics"""
         stats = {
-            'total_events': len(self.events),
-            'events_last_24h': sum(1 for e in self.events 
-                                 if e.timestamp > datetime.now() - timedelta(hours=24)),
-            'successful_events': sum(1 for e in self.events if e.status == 'completed'),
-            'failed_events': sum(1 for e in self.events if e.status == 'failed'),
-            'active_automations': sum(1 for a in self.automations.values() if a.get('enabled', True)),
-            'modules_active': len(self.modules),
-            'module_health': {}
+            'events_count': len(self.events),
+            'automations_count': len(self.automations),
+            'active_automations': sum(1 for auto in self.automations.values() if auto.get('enabled', False)),
+            'modules': {},
+            'timestamp': datetime.now().isoformat()
         }
         
-        # Module health summary
-        statuses = self.get_module_status()
-        for status in statuses.values():
-            stats['module_health'][status.name] = status.health
+        # Get module statuses
+        module_statuses = await self.get_module_status()
+        for name, status in module_statuses.items():
+            stats['modules'][name] = status.to_dict()
         
         return stats
 
-# Singleton instance
-_brain_instance = None
+    async def _run_healing_protocol(self):
+        """Run the healing protocol"""
+        results = {
+            'timestamp': datetime.now().isoformat(),
+            'healed_modules': [],
+            'optimizations': [],
+            'repairs': []
+        }
+        
+        try:
+            # Get healing protocol module
+            healing = self.modules.get('healing_protocol')
+            if not healing:
+                logger.error("Healing protocol module not available")
+                return results
+            
+            # Check and repair degraded services
+            degraded_services = [
+                name for name, status in self.service_validator.status.items()
+                if status == ServiceStatus.DEGRADED
+            ]
+            
+            for service in degraded_services:
+                repair_result = await healing.repair_service(service)
+                if repair_result.get('success'):
+                    results['repairs'].append({
+                        'service': service,
+                        'action': repair_result.get('action'),
+                        'outcome': repair_result.get('outcome')
+                    })
+            
+            # Run system healing
+            healing_result = await healing.perform_system_healing()
+            results['healed_modules'].extend(healing_result.get('healed_modules', []))
+            
+            # Optimize performance
+            optimization_result = await healing.optimize_performance()
+            results['optimizations'].extend(optimization_result.get('optimizations', []))
+            
+            await self._log_event('healing', 'protocol_run', results)
+            
+        except Exception as e:
+            logger.error(f"Error in healing protocol: {e}")
+            results['error'] = str(e)
+        
+        return results
 
-def get_novaops_brain() -> NovaOpsBrain:
-    """Get the singleton NovaOps Brain instance"""
-    global _brain_instance
-    if _brain_instance is None:
-        _brain_instance = NovaOpsBrain()
-    return _brain_instance
+    async def _run_spiritual_guidance(self):
+        """Run spiritual guidance protocol"""
+        results = {
+            'timestamp': datetime.now().isoformat(),
+            'alignments': [],
+            'guidance': [],
+            'balance': {}
+        }
+        
+        try:
+            # Get spiritual guardian module
+            guardian = self.modules.get('spiritual_guardian')
+            if not guardian:
+                logger.error("Spiritual guardian module not available")
+                return results
+            
+            # Align spiritual values
+            alignment = await guardian.align_spiritual_values()
+            results['alignments'] = alignment.get('alignments', [])
+            
+            # Check ethical alignment
+            ethics = await guardian.check_ethical_alignment()
+            results['guidance'].extend(ethics.get('recommendations', []))
+            
+            # Maintain sacred balance
+            balance = await guardian.maintain_sacred_balance()
+            results['balance'] = balance
+            
+            # Guide decision making
+            guidance = await guardian.guide_decision_making()
+            results['guidance'].extend(guidance.get('guidance', []))
+            
+            await self._log_event('spiritual', 'guidance_run', results)
+            
+        except Exception as e:
+            logger.error(f"Error in spiritual guidance: {e}")
+            results['error'] = str(e)
+        
+        return results
 
-# Test functionality
+    async def _run_intelligence_scan(self):
+        """Run intelligence scan"""
+        results = {
+            'timestamp': datetime.now().isoformat(),
+            'scan_results': []
+        }
+        
+        try:
+            # Get intelligence scanner module
+            gs = self.modules['global_scanner']
+            
+            # Perform scan
+            scan_results = await gs.perform_scan()
+            results['scan_results'] = scan_results
+            
+            await self._log_event('intel', 'scan_run', results)
+            
+        except Exception as e:
+            logger.error(f"Error in intelligence scan: {e}")
+            results['error'] = str(e)
+        
+        return results
+
+    async def _schedule_task(self, task: 'Task', reschedule: bool = False) -> None:
+        """Schedule a task for execution"""
+        if reschedule:
+            # Remove existing schedule if any
+            schedule.clear(str(task.id))
+            
+        # Schedule task reminder and status check
+        schedule.every().day.at("09:00").do(
+            lambda: self._check_task_status(task.id)
+        ).tag(str(task.id))
+        
+        # Schedule additional check closer to due date
+        if task.due_date:
+            due_date = task.due_date
+            reminder_date = due_date - timedelta(days=1)
+            schedule.every().day.at(reminder_date.strftime("%H:%M")).do(
+                lambda: self._send_task_reminder(task.id)
+            ).tag(str(task.id))
+
+    async def _check_task_status(self, task_id: str) -> None:
+        """Check task status and take appropriate action"""
+        tm = self.modules['task_manager']
+        task = tm.get_task(task_id)
+        
+        if not task:
+            return
+            
+        if task.status == TaskStatus.OVERDUE:
+            await self._log_event('task_manager', 'status_check', {
+                'task_id': task_id,
+                'status': 'overdue',
+                'action': 'escalated'
+            })
+            # Trigger escalation workflow
+            await self._handle_task_escalation(task)
+
+    async def _send_task_reminder(self, task_id: str) -> None:
+        """Send reminder for approaching task deadline"""
+        tm = self.modules['task_manager']
+        task = tm.get_task(task_id)
+        
+        if not task:
+            return
+            
+        await self._log_event('task_manager', 'reminder', {
+            'task_id': task_id,
+            'due_date': task.due_date.isoformat() if task.due_date else None
+        })
+        # Trigger reminder notification workflow
+        await self._handle_task_reminder(task)
+
+    async def _handle_task_escalation(self, task: 'Task') -> None:
+        """Handle escalation of overdue tasks"""
+        # Implement escalation logic here
+        pass
+
+    async def _handle_task_reminder(self, task: 'Task') -> None:
+        """Handle task reminder notifications"""
+        # Implement reminder logic here
+        pass
+
+async def get_novaops_brain() -> NovaOpsBrain:
+    """Get or create NovaOps brain instance"""
+    if not hasattr(get_novaops_brain, '_instance'):
+        get_novaops_brain._instance = NovaOpsBrain()
+        await get_novaops_brain._instance._load_data()
+    return get_novaops_brain._instance
+
 async def main():
-    """Test the NovaOps Brain"""
-    brain = get_novaops_brain()
-    
-    print("🧠 NovaOps Brain Test")
-    print("=" * 60)
-    
-    # Test module status
-    print("\n📊 Module Status:")
-    statuses = brain.get_module_status()
-    for name, status in statuses.items():
-        print(f"  {name}: {status.health} - Metrics: {status.metrics}")
-    
-    # Test commands
-    print("\n🎮 Testing Commands:")
-    
-    # Task command
-    result = await brain.execute_command('task.stats')
-    print(f"  Task Stats: {result.get('result', {})}")
-    
-    # Finance command
-    result = await brain.execute_command('finance.balance')
-    print(f"  Total Balance: ${result.get('result', 0):,.2f}")
-    
-    # Legal command
-    result = await brain.execute_command('legal.compliance')
-    print(f"  Compliance Status: {result.get('result', {})}")
-    
-    # Health check
-    result = await brain.execute_command('health.check')
-    health = result.get('result', {})
-    print(f"  System Health: {health.status.value if health and hasattr(health, 'status') else 'Unknown'}")
-    
-    # Daily check
-    print("\n🌅 Performing Daily Check:")
-    daily_results = await brain.perform_daily_check()
-    for module, check in daily_results['checks'].items():
-        print(f"  {module}: {check}")
-    
-    # Generate unified report
-    print("\n📄 Unified System Report:")
-    report = await brain.generate_unified_report()
-    print(f"  System Status: {report['system_status']}")
-    print(f"  Key Metrics: {report['key_metrics']}")
-    print(f"  Active Alerts: {len(report['alerts'])}")
-    
-    # Brain stats
-    print("\n🧠 Brain Statistics:")
-    stats = brain.get_brain_stats()
-    print(f"  Total Events: {stats['total_events']}")
-    print(f"  Events (24h): {stats['events_last_24h']}")
-    print(f"  Success Rate: {stats['successful_events'] / max(stats['total_events'], 1) * 100:.1f}%")
-    print(f"  Active Automations: {stats['active_automations']}")
+    """Main entry point"""
+    try:
+        brain = await get_novaops_brain()
+        await brain.start_automation_scheduler()
+        
+        # Keep running until interrupted
+        while True:
+            await asyncio.sleep(1)
+            
+    except KeyboardInterrupt:
+        logger.info("Shutting down NovaOps Brain")
+        brain = await get_novaops_brain()
+        await brain.stop_automation_scheduler()
 
 if __name__ == "__main__":
     asyncio.run(main())

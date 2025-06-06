@@ -1,33 +1,83 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
 # Virtual Environment
-novaops_env/
 venv/
 env/
-.env/
-__pycache__/
-*.pyc
+ENV/
 
-# IDE files
-.vscode/
+# IDE
 .idea/
+.vscode/
 *.swp
+*.swo
 
-# System files
+# Logs
+*.log
+logs/
+log/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Local development
+*.db
+*.sqlite3
+
+# Operating System
 .DS_Store
 Thumbs.db
+
+# Node (if you have any Node.js components)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Compiled files
+*.pyc
+*.pyo
+*.pyd
+
+# Test coverage
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Jupyter Notebook
+.ipynb_checkpoints
 
 # Large files and binaries
 *.exe
 *.dll
-*.so
 *.dylib
-*.pyd
-
-# Logs and databases
-*.log
-*.sqlite3
-*.db
 
 # Distribution / packaging
-dist/
-build/
 *.egg-info/ 
